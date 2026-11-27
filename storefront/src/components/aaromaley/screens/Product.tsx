@@ -159,7 +159,7 @@ export default function Product({ product: p }: { product: P }) {
             <dl className="spec soft">
               {specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
-            <p className="pdp-offer"><Icon n="tag" s={16} /><span>Use <b>AAROMALEY10</b> for 10% off your first order.<br /><span className="muted sm">Pay online and save {fmt(ONLINE_DISCOUNT)} · Cash on delivery adds {fmt(COD_FEE)}</span></span></p>
+            <p className="pdp-offer"><Icon n="tag" s={16} /><span>Use <b>AAROMALEY10</b> for 10% off your first order.<br /><span className="muted sm">Buy 2, save 5% · Buy 3 or more, save 10%<br />Pay online and save {fmt(ONLINE_DISCOUNT)} · Cash on delivery adds {fmt(COD_FEE)}</span></span></p>
             {/* Below the buttons, so Add to bag stays in the first screen on a laptop. */}
             {similar.length > 0 && <div>
               <div className="lbl"><span>Similar pieces</span></div>

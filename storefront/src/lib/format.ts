@@ -14,6 +14,10 @@ export const FREE_SHIPPING_FROM = 1499;
 // Must match the server: AAROMALEY_COD_FEE and the "₹22 off for paying online" cart rule.
 export const COD_FEE = 40;
 export const ONLINE_DISCOUNT = 22;
+// Multi-buy (Bagisto cart rules "Buy 2, save 5%" and "Buy 3 or more, save 10%"). Not combined with AAROMALEY10.
+export const MULTI_BUY = [{ qty: 2, pct: 5 }, { qty: 3, pct: 10 }] as const;
+/** The multi-buy tier a bag of `qty` pieces reaches (null below 2 pieces). */
+export const multiBuyTier = (qty: number) => [...MULTI_BUY].reverse().find(t => qty >= t.qty) ?? null;
 // Razorpay public key id (safe in the browser); the secret stays on the server.
 export const RAZORPAY_KEY_ID = 'rzp_live_U2tNYAbtTPz7VA';
 /** Price ceilings (incl. GST) used by the "Shop by price" menu, the home collection tabs and footer links. */

@@ -15,6 +15,7 @@ const MESSAGES = [
   '7-day size exchange',
   'Use AAROMALEY10 for 10% off your first order',
   `Pay online and save ${fmt(ONLINE_DISCOUNT)}`,
+  'Buy 2, save 5% · Buy 3 or more, save 10%',
 ];
 
 /** Announcement bar: cycles through the offers, pauses on hover/focus, and sits still for reduced motion. */

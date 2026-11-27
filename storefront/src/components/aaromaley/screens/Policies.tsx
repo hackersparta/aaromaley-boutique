@@ -108,6 +108,7 @@ export function RefundPolicy() {
         <li>Prepaid orders are refunded to the original payment method (UPI, card, net banking or wallet). Your bank may take a few extra days to show it.</li>
         <li>Cash on delivery orders are refunded to your bank account or UPI ID.</li>
         <li>The ₹40 cash-on-delivery fee is not refundable, except when the item arrived damaged, defective or wrong.</li>
+        <li>For orders with a multi-buy discount (buy 2 save 5%, buy 3 or more save 10%), each piece is refunded at the price you actually paid for it after its share of the discount.</li>
         <li>If an item arrives damaged, defective or wrong, we cover the return shipping.</li>
       </ul></S>
       <S h="Cancellations"><p>You can cancel an order before it ships by contacting us. Prepaid orders cancelled before shipping are refunded in full within 7 working days. Once an order has shipped, it can be returned under the policy above.</p></S>

@@ -6,7 +6,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { COD_FEE, fmt, INDIA_STATES, ONLINE_DISCOUNT } from '@/lib/format';
+import { COD_FEE, fmt, INDIA_STATES, multiBuyTier, ONLINE_DISCOUNT } from '@/lib/format';
 import { useStore } from '@/lib/store';
 import type { Address, Cart, PaymentMethod, ShippingRate } from '@/lib/types';
 import { Go, Icon, ProductImage } from '../brand';
@@ -168,7 +168,7 @@ export default function Checkout() {
             : <form className="coupon" onSubmit={applyCoupon}><label htmlFor="cpn2" className="sr-only">Coupon code</label><Input id="cpn2" value={code} onChange={e => setCode(e.target.value)} placeholder="Coupon code" /><button className="btn btn-line btn-sm" style={{ height: 40 }} disabled={bagBusy}>Apply</button></form>}
           <div style={{ display: 'grid', gap: 10 }}>
             <div className="sumr"><span className="muted">Subtotal</span><span>{fmt(cart.subtotal)}</span></div>
-            {couponOff > 0 && <div className="sumr g"><span className="muted">Coupon{cart.coupon ? ` (${cart.coupon})` : ''}</span><span>− {fmt(couponOff)}</span></div>}
+            {couponOff > 0 && <div className="sumr g"><span className="muted">{cart.coupon ? `Coupon (${cart.coupon})` : `Multi-buy discount (${multiBuyTier(cart.lines.reduce((n, l) => n + l.qty, 0))?.pct ?? 0}%)`}</span><span>− {fmt(couponOff)}</span></div>}
             {onlineOff > 0 && <div className="sumr g"><span className="muted">Online payment discount</span><span>− {fmt(onlineOff)}</span></div>}
             <div className={`sumr ${shipOnly === 0 ? 'g' : ''}`}><span className="muted">Shipping</span><span>{shipOnly === null ? 'Next step' : shipOnly ? fmt(shipOnly) : 'FREE'}</span></div>
             {codFee > 0 && <div className="sumr"><span className="muted">Cash on delivery fee</span><span>{fmt(codFee)}</span></div>}

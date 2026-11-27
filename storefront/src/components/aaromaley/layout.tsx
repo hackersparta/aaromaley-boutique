@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { COD_FEE, fabricGroups, fmt, FREE_SHIPPING_FROM, OCCASIONS, ONLINE_DISCOUNT, PRICE_BANDS, topPiece } from '@/lib/format';
+import { COD_FEE, fabricGroups, fmt, FREE_SHIPPING_FROM, MULTI_BUY, multiBuyTier, OCCASIONS, ONLINE_DISCOUNT, PRICE_BANDS, topPiece } from '@/lib/format';
 import { ago, recentBuys, type RecentBuy } from '@/lib/proof';
 import { DARK_ROUTES, pathFor, RM, useStore } from '@/lib/store';
 import type { Product } from '@/lib/types';
@@ -261,6 +261,28 @@ export function Curtain() {
 
 const CART_PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: ['Jewellery'], Kurtis: ['Jewellery', 'Co-ords'], 'Co-ords': ['Kurtis', 'Jewellery'], Jewellery: ['Sarees', 'Lehengas'] };
 
+/** Multi-buy progress: "Add 1 more piece to save 5%" → "5% off applied · add 1 more for 10%" → "10% off applied". */
+function MultiBuyBar({ qty, coupon }: { qty: number; coupon: string | null }) {
+  if (!qty) return null;
+  const top = MULTI_BUY[MULTI_BUY.length - 1];
+  const tier = multiBuyTier(qty);
+  const next = MULTI_BUY.find(t => qty < t.qty);
+  if (coupon) {
+    return tier ? <p className="sm muted mb-note">{coupon} is applied, which saves the same or more than the {tier.pct}% multi-buy offer. Offers don’t combine.</p> : null;
+  }
+  const more = (t: { qty: number; pct: number }) => `Add ${t.qty - qty} more piece${t.qty - qty > 1 ? 's' : ''}`;
+  const msg = !tier ? `${more(next!)} to save ${next!.pct}%`
+    : next ? `${tier.pct}% off applied · ${more(next).toLowerCase()} for ${next.pct}% off`
+    : `${tier.pct}% multi-buy discount applied`;
+  return (
+    <div className="mb-bar">
+      <p className="sm" style={{ fontWeight: 600, color: tier ? 'var(--ok)' : 'var(--ink)' }}>{msg}</p>
+      <div className="meter"><i style={{ width: Math.min(100, (qty / top.qty) * 100) + '%' }} /></div>
+      <div className="mb-steps" aria-hidden="true">{MULTI_BUY.map(t => <span key={t.qty} className={qty >= t.qty ? 'on' : ''} style={{ left: `${(t.qty / top.qty) * 100}%` }}>Buy {t.qty}{t === top ? '+' : ''} · {t.pct}%</span>)}</div>
+    </div>
+  );
+}
+
 export function CartSheet() {
   const { overlay, setOverlay, cart, bag, busy, go, byId, products, addToCart } = useStore();
   const [code, setCode] = useState('');
@@ -309,6 +331,7 @@ export function CartSheet() {
           <div className="p-body" aria-busy={busy}>
             <div><p className="sm" style={{ fontWeight: 600, color: left > 0 ? 'var(--ink)' : 'var(--ok)' }}>{left > 0 ? `Add ${fmt(left)} more for free shipping` : 'You’ve unlocked free shipping'}</p>
               <div className="meter"><i style={{ width: Math.min(100, cart.subtotal / FREE_SHIPPING_FROM * 100) + '%' }} /></div></div>
+            <MultiBuyBar qty={cart.lines.reduce((n, l) => n + l.qty, 0)} coupon={cart.coupon} />
             {cart.lines.map((l, k) => {
               const p = byId(l.productId);
               return (
@@ -359,6 +382,7 @@ export function CartSheet() {
                 <li><div><b>AAROMALEY10</b> — 10% off your first order</div>
                   <button type="button" className="btn btn-line btn-sm" disabled={busy} onClick={applyOffer}>Apply</button></li>
                 <li><div><b>Pay online and save {fmt(ONLINE_DISCOUNT)}</b><span className="muted sm">Taken off automatically when you choose UPI, card or net banking.</span></div></li>
+                <li><div><b>Buy 2, save {MULTI_BUY[0].pct}% · Buy 3 or more, save {MULTI_BUY[1].pct}%</b><span className="muted sm">Applied automatically. Not combined with AAROMALEY10; you get whichever saves more.</span></div></li>
                 <li><div><b>Free shipping above {fmt(FREE_SHIPPING_FROM)}</b><span className="muted sm">Applied automatically.</span></div></li>
               </ul>}
             </>)}
