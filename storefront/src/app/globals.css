@@ -1083,3 +1083,8 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .curtain .arch span{top:63%;translate:0 -50%}
 .curtain.run .arch,.curtain.run .arch span{animation-duration:.62s}
 @media (max-width:900px){.curtain .cm{width:92px;height:84px}}
+
+/* Share on product pages; guest order tracking form */
+.share-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:-4px}
+.share-btn{display:inline-flex;align-items:center;gap:6px}
+.guest-track{display:grid;gap:12px;align-content:start}

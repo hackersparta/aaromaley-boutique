@@ -11,6 +11,7 @@ import { Go, Icon, ProductCard, ProductImage, TagPill } from '../brand';
 import { Crumbs } from '../layout';
 import { FloatingReel } from '../Reels';
 import Affordability from '../Affordability';
+import ShareProduct from '../Share';
 
 /*
  * Product page: decide → buy → reassure.
@@ -146,6 +147,7 @@ export default function Product({ product: p }: { product: P }) {
               <li><Icon n="refresh" s={16} /><span>7-day size exchange</span></li>
               <li><Icon n="lock" s={16} /><span>Secure payments</span></li>
             </ul>
+            <ShareProduct p={p} />
             {goesWith.length > 0 && <div className="gw">
               <div className="lbl"><span>Goes well with</span></div>
               {goesWith.map(x => (

@@ -23,6 +23,7 @@ _Last updated: 28 Nov 2026_
 | 10 | C1 "You may also love" in the bag · C4 "Goes well with" under the buttons · C6 trust row · C11 rotating announcement bar | 28 Nov 2026 |
 | 12 | C9 New arrivals under the homepage banner (8 at a time, "Show more") · C3 "View all offers" in the bag with one-tap AAROMALEY10 · C7 Recently viewed on product pages | 28 Nov 2026 |
 | 13 | C2 Multi-buy: **Buy 2 save 5% · Buy 3+ save 10%**. Automatic, with a bag progress bar. Never combined with AAROMALEY10, always combined with ₹22 online and free shipping. Bagisto rules #4/#5 (backup /root/cart-rules-backup-*.sql). Old nip.io address removed. Empty coupon Apply uses AAROMALEY10. | 28 Nov 2026 |
+| 14 | Guest order tracking on /track (order number + checkout mobile; 8 tries/min; no personal details shown) · C8 Share button on product pages · "Detroit" stock location replaced with the Mugalivakkam dispatch address · page curtain logo centred, 0.6 s | 28 Nov 2026 |
 | 11 | C5 EMI line: built, but **hidden until Razorpay switches on the Affordability Widget** for your account. Card EMI (12 banks) already works at payment. | 28 Nov 2026 |
 
 ---
@@ -141,8 +142,8 @@ Ideas H1–H6 above, plus:
 
 ## 🅿️ Smaller open items
 
-- Guest order tracking (without logging in).
-- Fix the old "Detroit" placeholder address on the stock location in the admin.
+
+
 
 ---
 

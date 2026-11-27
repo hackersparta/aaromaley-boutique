@@ -67,42 +67,87 @@ export function Success({ id }: { id: string }) {
 }
 
 /* ---------------- Track ---------------- */
+type TrackedOrder = Omit<Order, "id">;
+
+/** One order's progress: status steps, courier, AWB link and courier updates. */
+function TrackCard({ o }: { o: TrackedOrder }) {
+  const tr = o.tracking;
+  const base = STATUS[o.status] ?? { label: o.status, pill: '', step: 1 };
+  // Once the parcel is with the courier, its status is the truth (Bagisto calls a shipped prepaid order "completed").
+  const s = tr ? { label: tr.label, pill: tr.code === 'DLV' ? 'ok' : 'wine', step: COURIER_STEP[tr.code] ?? 3 } : base;
+  const cancelled = !tr && o.status === 'canceled';
+  const steps: [string, number][] = [['Order placed', 1], ['Packed', 2], ['Shipped', 3], ['Delivered', 4]];
+  return (
+    <div className="card"><h2 className="h3">Order #{o.number}</h2><p className="muted sm">Placed {when(o.placedAt)} · {fmt(o.total)} · {o.items} {o.items > 1 ? 'items' : 'item'}</p>
+      {cancelled ? <p className="sm"><span className="pill">{s.label}</span> This order was cancelled. Questions? Message us on WhatsApp.</p> : <>
+        {tr && <p className="sm"><b>{tr.courier}</b> · AWB {tr.awb} · <span className={`pill ${tr.code === 'DLV' ? 'ok' : 'wine'}`}>{tr.label}</span>{tr.url && <> · <a href={tr.url} target="_blank" rel="noopener noreferrer"><b>Track on the courier’s site</b></a></>}</p>}
+        <div className="tl">{steps.map(([label, n]) => {
+          const st = s.step >= n ? 'd' : s.step + 1 === n ? 'c' : 'p';
+          return <div key={label} className={`tl-i ${st}`}><span className="tl-dot">{st === 'd' && <Icon n="check" s={14} />}</span><div><b>{label}</b><span>{st === 'd' ? 'Done' : st === 'c' ? 'Up next' : ''}</span></div></div>;
+        })}</div>
+        {tr && tr.events.length > 0 && (
+          <div style={{ display: 'grid', gap: 8 }}>
+            <b className="sm">Courier updates</b>
+            {tr.events.map((e, i) => (
+              <div key={i} className="row between sm" style={{ gap: 12, alignItems: 'flex-start', borderTop: '1px solid var(--line)', paddingTop: 8 }}>
+                <span><b>{e.label}</b>{e.text && e.text !== e.label ? ` · ${e.text}` : ''}{e.place ? <span className="muted"> · {e.place}</span> : null}</span>
+                <span className="muted" style={{ whiteSpace: 'nowrap' }}>{whenTime(e.at)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </>}
+    </div>
+  );
+}
+
+/** Guests: find an order by its number and the mobile number used at checkout. */
+function GuestTrack() {
+  const [order, setOrder] = useState('');
+  const [phone, setPhone] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [found, setFound] = useState<TrackedOrder | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { const q = new URLSearchParams(window.location.search).get('order'); if (q) setOrder(q.replace(/\D/g, '')); }, []);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true); setErr('');
+    try {
+      const r = await fetch('/api/aaromaley/track-order', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ order, phone }) });
+      if (r.status === 429) { setErr('Too many tries. Please wait a minute and try again.'); setFound(null); return; }
+      const j = await r.json();
+      if (!r.ok || j.error) { setErr(j.error ?? 'We couldn’t find that order.'); setFound(null); return; }
+      setFound({ ...j.order, tracking: j.tracking });
+    } catch { setErr('The store is unavailable right now. Please try again.'); } finally { setBusy(false); }
+  }
+  return (
+    <div className="track-grid">
+      <form className="card guest-track" onSubmit={submit}>
+        <b>Ordered without an account?</b>
+        <p className="muted sm">Enter your order number (it’s in your order email and on the confirmation page) and the mobile number you gave at checkout.</p>
+        <div className="field"><Label htmlFor="gt-o">Order number</Label><Input id="gt-o" inputMode="numeric" autoComplete="off" required value={order} onChange={e => setOrder(e.target.value.replace(/\D/g, ''))} placeholder="e.g. 1024" /></div>
+        <div className="field"><Label htmlFor="gt-p">Mobile number</Label><Input id="gt-p" type="tel" inputMode="numeric" autoComplete="tel-national" required value={phone} onChange={e => setPhone(e.target.value)} placeholder="10-digit mobile number" /></div>
+        <button className="btn btn-wine" disabled={busy} style={{ justifySelf: 'start' }}>{busy ? 'Finding your order…' : 'Track order'}</button>
+        {err && <p className="sm" role="alert" style={{ color: 'var(--err)' }}>{err}</p>}
+        <p className="muted sm">Have an account? <Go to="login" className="link sm">Sign in</Go> to see all your orders.</p>
+      </form>
+      {found ? <TrackCard o={found} /> : <div className="card"><b>Where to find your order number</b><p className="muted sm">It’s in the subject of your order confirmation email (“Order #…”), on the thank-you page after you paid, and in our WhatsApp message.</p></div>}
+    </div>
+  );
+}
+
 export function Track() {
   const { loading, customer, orders } = useAccount();
   const latest = orders[0];
-  const tr = latest?.tracking ?? null;
-  const base = latest ? STATUS[latest.status] ?? { label: latest.status, pill: '', step: 1 } : null;
-  // Once the parcel is with the courier, its status is the truth (Bagisto calls a shipped prepaid order "completed").
-  const s = base && tr ? { label: tr.label, pill: tr.code === 'DLV' ? 'ok' : 'wine', step: COURIER_STEP[tr.code] ?? 3 } : base;
-  const steps: [string, number][] = [['Order placed', 1], ['Packed', 2], ['Shipped', 3], ['Delivered', 4]];
   return (
     <section className="screen" data-screen="track"><div className="wrap" style={{ paddingBottom: 80 }}>
       <Crumbs items={[['Home', 'home'], ['Track order']]} />
       <div className="acc-head"><div><h1 className="h1">Track your order</h1><p className="muted">Once your order ships, live courier tracking appears here.</p></div></div>
-      {loading ? <p className="muted">Loading your orders…</p> : !customer ? (
-        <div className="card" style={{ maxWidth: 560 }}><b>Sign in to see your orders</b><p className="muted sm">Ordered as a guest? We send updates for every order on WhatsApp and email.</p><Go to="login" className="btn btn-wine" style={{ justifySelf: 'start' }}>Sign in</Go></div>
-      ) : !latest ? (
+      {loading ? <p className="muted">Loading your orders…</p> : !customer ? <GuestTrack /> : !latest ? (
         <div className="card" style={{ maxWidth: 560 }}><b>No orders yet</b><p className="muted sm">When you place an order it will show up here.</p><Go to="shop" cat="All" className="btn btn-wine" style={{ justifySelf: 'start' }}>Start shopping</Go></div>
       ) : (
         <div className="track-grid">
-          <div className="card"><h2 className="h3">Order #{latest.number}</h2><p className="muted sm">Placed {when(latest.placedAt)} · {fmt(latest.total)} · {latest.items} {latest.items > 1 ? 'items' : 'item'}</p>
-            {tr && <p className="sm"><b>{tr.courier}</b> · AWB {tr.awb} · <span className={`pill ${tr.code === 'DLV' ? 'ok' : 'wine'}`}>{tr.label}</span>{tr.url && <> · <a href={tr.url} target="_blank" rel="noopener noreferrer"><b>Track on the courier’s site</b></a></>}</p>}
-            <div className="tl">{steps.map(([label, n]) => {
-              const st = s && s.step >= n ? 'd' : s && s.step + 1 === n ? 'c' : 'p';
-              return <div key={label} className={`tl-i ${st}`}><span className="tl-dot">{st === 'd' && <Icon n="check" s={14} />}</span><div><b>{label}</b><span>{st === 'd' ? 'Done' : st === 'c' ? 'Up next' : ''}</span></div></div>;
-            })}</div>
-            {tr && tr.events.length > 0 && (
-              <div style={{ display: 'grid', gap: 8 }}>
-                <b className="sm">Courier updates</b>
-                {tr.events.map((e, i) => (
-                  <div key={i} className="row between sm" style={{ gap: 12, alignItems: 'flex-start', borderTop: '1px solid var(--line)', paddingTop: 8 }}>
-                    <span><b>{e.label}</b>{e.text && e.text !== e.label ? ` · ${e.text}` : ''}{e.place ? <span className="muted"> · {e.place}</span> : null}</span>
-                    <span className="muted" style={{ whiteSpace: 'nowrap' }}>{whenTime(e.at)}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <TrackCard o={latest} />
           <div className="card"><h2 className="h3">All orders</h2>
             {orders.map(o => <div key={o.id} className="row between" style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}><span><b>#{o.number}</b> <span className={`pill ${o.tracking ? (o.tracking.code === 'DLV' ? 'ok' : 'wine') : STATUS[o.status]?.pill ?? ''}`}>{o.tracking ? o.tracking.label : STATUS[o.status]?.label ?? o.status}</span></span><span className="muted sm">{when(o.placedAt)} · {fmt(o.total)}</span></div>)}
           </div>

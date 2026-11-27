@@ -49,6 +49,11 @@ Route::get('api/aaromaley/tracking', [CourierController::class, 'tracking'])
     ->middleware('throttle:60,1')
     ->name('aaromaley.tracking');
 
+// Guest order tracking: order number + checkout mobile number. Tight limit against guessing.
+Route::post('api/aaromaley/track-order', [CourierController::class, 'guestTrack'])
+    ->middleware('throttle:8,1')
+    ->name('aaromaley.track-order');
+
 Route::get('razorpay/start', [RazorpayBridgeController::class, 'start'])
     ->middleware(['web', 'throttle:30,1'])
     ->name('aaromaley.razorpay.start');

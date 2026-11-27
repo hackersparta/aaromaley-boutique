@@ -87,6 +87,52 @@ class CourierController
             ->orderByDesc('b.id')->limit(50)
             ->get(['o.increment_id', 'b.courier', 'b.awb', 'b.last_status_code', 'b.last_status_text', 'b.last_status_at', 'b.created_at']);
 
+        return response()->json($this->trackingFrom($rows));
+    }
+
+    /**
+     * POST /api/aaromaley/track-order {order, phone}: order status and courier tracking for shoppers who ordered
+     * as a guest. Both the order number and the mobile number used at checkout must match; nothing personal
+     * (name, address, email) is returned. Strictly rate-limited (see Routes/web.php).
+     */
+    public function guestTrack(Request $request): JsonResponse
+    {
+        $number = preg_replace('/\D/', '', (string) $request->input('order'));
+        $phone = substr(preg_replace('/\D/', '', (string) $request->input('phone')), -10);
+        $notFound = response()->json(['error' => 'We couldn’t find an order with that order number and mobile number.'], 404);
+
+        if ($number === '' || strlen($number) > 12 || strlen($phone) !== 10) {
+            return $notFound;
+        }
+
+        $order = DB::table('orders')->where('increment_id', $number)->first(['id', 'increment_id', 'status', 'grand_total', 'total_qty_ordered', 'created_at']);
+        if (! $order) {
+            return $notFound;
+        }
+
+        $phones = DB::table('addresses')->where('order_id', $order->id)->whereIn('address_type', ['order_billing', 'order_shipping'])
+            ->pluck('phone')->map(fn ($x) => substr(preg_replace('/\D/', '', (string) $x), -10))->all();
+        if (! in_array($phone, $phones, true)) {
+            return $notFound;
+        }
+
+        $rows = DB::table('aaromaley_courier_bookings as b')->join('orders as o', 'o.id', '=', 'b.order_id')
+            ->where('o.id', $order->id)->where('b.status', 'booked')->orderByDesc('b.id')->limit(1)
+            ->get(['o.increment_id', 'b.courier', 'b.awb', 'b.last_status_code', 'b.last_status_text', 'b.last_status_at', 'b.created_at']);
+
+        return response()->json([
+            'order' => [
+                'id' => (int) $order->id, 'number' => (string) $order->increment_id, 'status' => $order->status,
+                'placedAt' => Carbon::parse($order->created_at)->toIso8601String(), 'total' => (float) $order->grand_total,
+                'items' => (int) $order->total_qty_ordered,
+            ],
+            'tracking' => $this->trackingFrom($rows)[$order->increment_id] ?? null,
+        ]);
+    }
+
+    /** @return array<string, array<string, mixed>> courier tracking keyed by order number */
+    protected function trackingFrom($rows): array
+    {
         $out = [];
 
         foreach ($rows as $r) {
@@ -109,6 +155,6 @@ class CourierController
             ];
         }
 
-        return response()->json($out);
+        return $out;
     }
 }
