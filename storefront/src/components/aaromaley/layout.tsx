@@ -284,8 +284,8 @@ export function CartSheet() {
   useEffect(() => { if (open) toast.dismiss(); }, [open]);
   const apply = async (e: FormEvent) => {
     e.preventDefault();
-    if (!code.trim()) return;
-    const c = await bag({ action: 'coupon', code });
+    // Empty box: apply the first-order code we suggest just below it.
+    const c = await bag({ action: 'coupon', code: code.trim() || 'AAROMALEY10' });
     if (c) { toast(`${c.coupon} applied`); setCode(''); }
   };
   const applyOffer = async () => {

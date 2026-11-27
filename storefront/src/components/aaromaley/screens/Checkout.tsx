@@ -88,7 +88,7 @@ export default function Checkout() {
     } catch (err) { toast((err as Error).message); setBusy(false); }
   }
 
-  const applyCoupon = async (e: FormEvent) => { e.preventDefault(); if (code.trim()) { const c = await bag({ action: 'coupon', code }); if (c) toast(`${c.coupon} applied`); } };
+  const applyCoupon = async (e: FormEvent) => { e.preventDefault(); const c = await bag({ action: 'coupon', code: code.trim() || 'AAROMALEY10' }); if (c) { toast(`${c.coupon} applied`); setCode(''); } };
   const shipping = step === 2 ? cart.shipping : null;
   // The server adds the COD fee to the delivery charge and the online discount to the discount; show them apart.
   const method = cart.paymentMethod || pay;
