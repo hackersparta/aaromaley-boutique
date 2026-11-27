@@ -142,8 +142,7 @@ Ideas H1–H6 above, plus:
 
 ## 🅿️ Smaller open items
 
-
-
+- (none right now)
 
 ---
 
