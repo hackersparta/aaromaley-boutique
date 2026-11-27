@@ -20,6 +20,8 @@ _Last updated: 28 Nov 2026_
 | 7 | Shiprocket: pincode check, tracking and booking. **Booking is switched off until go-live** | Nov 2026 |
 | 8 | Phase 1 of the corrections doc: SKU, SAVE badge, "Only N left", "N sold in last 24 hours", "Someone bought" popup, ₹40 COD fee and ₹22 online discount | 27 Nov 2026 |
 | 9 | Phase 2 of the corrections doc: Instagram reels ("Watch and buy" row, full-screen player, floating reel on the matching product page). Checked every 4 hours | 28 Nov 2026 |
+| 10 | C1 "You may also love" in the bag · C4 "Goes well with" under the buttons · C6 trust row · C11 rotating announcement bar | 28 Nov 2026 |
+| 11 | C5 EMI line: built, but **hidden until Razorpay switches on the Affordability Widget** for your account. Card EMI (12 banks) already works at payment. | 28 Nov 2026 |
 
 ---
 
@@ -114,6 +116,10 @@ Ideas H1–H6 above, plus:
 ---
 
 ## ⏳ Waiting on you / to do at go-live
+
+- **EMI line (C5):**
+  - Ask Razorpay to enable the **Affordability Widget**: Dashboard → Affordability Widget, or support. The line then shows by itself.
+  - Optional: enable **Cardless EMI / Pay Later** in Dashboard → Payment methods. All of them are off today.
 
 - **Shiprocket go-live:**
   - Say when, and I'll switch booking on.

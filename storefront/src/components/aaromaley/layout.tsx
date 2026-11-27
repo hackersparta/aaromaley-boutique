@@ -259,9 +259,24 @@ export function Curtain() {
 
 /* ---------------- overlays (shadcn Sheet / Dialog) ---------------- */
 
+const CART_PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: ['Jewellery'], Kurtis: ['Jewellery', 'Co-ords'], 'Co-ords': ['Kurtis', 'Jewellery'], Jewellery: ['Sarees', 'Lehengas'] };
+
 export function CartSheet() {
-  const { overlay, setOverlay, cart, bag, busy, go, byId } = useStore();
+  const { overlay, setOverlay, cart, bag, busy, go, byId, products, addToCart } = useStore();
   const [code, setCode] = useState('');
+  const [sugAdding, setSugAdding] = useState<string | null>(null);
+  const suggestions = useMemo(() => {
+    if (!cart.lines.length) return [] as Product[];
+    const inBag = new Set(cart.lines.map(l => l.productId));
+    const bagCats = new Set(cart.lines.map(l => byId(l.productId)?.cat).filter((c): c is Product['cat'] => !!c));
+    const want = new Set<string>();
+    bagCats.forEach(c => (CART_PAIRS[c] ?? []).forEach(x => want.add(x)));
+    const pool = products.filter(x => x.inStock && x.images.length && !inBag.has(x.id));
+    const first = pool.filter(x => want.has(x.cat));
+    const rest = pool.filter(x => !want.has(x.cat)).sort((a, b) => Number(b.mrp > 0) - Number(a.mrp > 0));
+    return [...first, ...rest].slice(0, 4);
+  }, [cart.lines, products, byId]);
+  const addSuggestion = async (x: Product) => { setSugAdding(String(x.id)); await addToCart(x, null, 1); setSugAdding(null); };
   const open = overlay === 'cart';
   const left = FREE_SHIPPING_FROM - cart.subtotal;
   // The "Added to bag" toast would sit over the checkout button; the open bag already says it.
@@ -312,6 +327,19 @@ export function CartSheet() {
                 </div>
               );
             })}
+            {suggestions.length > 0 && <div className="ymal">
+              <h4 className="lbl"><span>You may also love</span></h4>
+              <div className="ymal-row" role="list">
+                {suggestions.map(x => (
+                  <div className="ymal-card" role="listitem" key={x.id}>
+                    <Go to="product" slug={x.slug} className="ymal-th" ariaLabel={x.name}><ProductImage p={x} /></Go>
+                    <Go to="product" slug={x.slug} className="ymal-n">{x.name}</Go>
+                    <span className="ymal-p">{fmt(x.price)}{x.mrp > 0 && <s>{fmt(x.mrp)}</s>}</span>
+                    <button className="btn btn-line btn-sm" disabled={busy || sugAdding !== null} onClick={() => addSuggestion(x)} aria-label={`Add ${x.name} to bag`}>+ Add</button>
+                  </div>
+                ))}
+              </div>
+            </div>}
             {cart.coupon ? (
               <div className="row between coupon-ok"><span className="row sm"><Icon n="tag" s={18} /><span><b>{cart.coupon} applied</b><br /><span className="ok-t">You save {fmt(cart.discount)}</span></span></span>
                 <button className="link sm" disabled={busy} onClick={() => bag({ action: 'uncoupon' })}>Remove</button></div>

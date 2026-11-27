@@ -14,6 +14,8 @@ export const FREE_SHIPPING_FROM = 1499;
 // Must match the server: AAROMALEY_COD_FEE and the "₹22 off for paying online" cart rule.
 export const COD_FEE = 40;
 export const ONLINE_DISCOUNT = 22;
+// Razorpay public key id (safe in the browser); the secret stays on the server.
+export const RAZORPAY_KEY_ID = 'rzp_live_U2tNYAbtTPz7VA';
 /** Price ceilings (incl. GST) used by the "Shop by price" menu, the home collection tabs and footer links. */
 export const PRICE_BANDS = [2999, 4999, 9999];
 export const SORTS = ['pop', 'new', 'low', 'high', 'rating'];

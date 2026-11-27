@@ -9,6 +9,7 @@ import type { Product as P } from '@/lib/types';
 import { Go, Icon, ProductCard, ProductImage, TagPill } from '../brand';
 import { Crumbs } from '../layout';
 import { FloatingReel } from '../Reels';
+import Affordability from '../Affordability';
 
 /*
  * Product page: decide → buy → reassure.
@@ -45,6 +46,9 @@ export default function Product({ product: p }: { product: P }) {
   const imgCount = Math.max(1, p.images.length);
   const similar = products.filter(x => x.cat === p.cat && x.id !== p.id && x.images.length).slice(0, 8);
   const pair = products.filter(x => (PAIRS[p.cat] ?? []).includes(x.cat)).slice(0, 4);
+  const goesWith = products.filter(x => (PAIRS[p.cat] ?? []).includes(x.cat) && x.id !== p.id && x.inStock && x.images.length).slice(0, 2);
+  const [addingId, setAddingId] = useState<string | null>(null);
+  const addPair = async (x: P) => { setAddingId(String(x.id)); await addToCart(x, null, 1); setAddingId(null); };
 
   // Desktop: the sticky bar shows once the main buttons have scrolled up out of view.
   useEffect(() => {
@@ -107,6 +111,7 @@ export default function Product({ product: p }: { product: P }) {
               {p.tag && <div className="pdp-tags"><TagPill tag={p.tag} /></div>}
               <div className="pbig"><b>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="off">{offP(p)}% off</span><span className="save-badge">SAVE {fmt(p.mrp - p.price)}</span></> : null}</div>
               <p className="muted sm">Price includes GST{p.price >= FREE_SHIPPING_FROM ? '. This piece ships free.' : '.'}</p>
+              {p.inStock && p.price >= 1000 && <Affordability amount={p.price} />}
             </div>
             {p.shortDescription && <p className="info-lede">{p.shortDescription}</p>}
             {fit && <div className="fit">
@@ -130,6 +135,22 @@ export default function Product({ product: p }: { product: P }) {
               <button className="btn btn-line" style={{ color: 'var(--brand)' }} disabled={adding || !p.inStock} onClick={buy}>Buy now</button>
               {heart}
             </div>
+            <ul className="trust-row">
+              <li><Icon n="truck" s={16} /><span>Free shipping above {fmt(FREE_SHIPPING_FROM)}</span></li>
+              <li><Icon n="cash" s={16} /><span>Cash on delivery</span></li>
+              <li><Icon n="refresh" s={16} /><span>7-day size exchange</span></li>
+              <li><Icon n="lock" s={16} /><span>Secure payments</span></li>
+            </ul>
+            {goesWith.length > 0 && <div className="gw">
+              <div className="lbl"><span>Goes well with</span></div>
+              {goesWith.map(x => (
+                <div className="gw-row" key={x.id}>
+                  <Go to="product" slug={x.slug} className="gw-th" ariaLabel={x.name}><ProductImage p={x} /></Go>
+                  <Go to="product" slug={x.slug} className="gw-t"><b>{x.name}</b><span>{fmt(x.price)}{x.mrp > 0 && <s>{fmt(x.mrp)}</s>}</span></Go>
+                  <button className="btn btn-line btn-sm" disabled={addingId !== null} onClick={() => addPair(x)} aria-label={`Add ${x.name} to bag`}>+ Add</button>
+                </div>
+              ))}
+            </div>}
             <dl className="spec soft">
               {specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
