@@ -22,7 +22,7 @@ This repo holds **only our own code**. Bagisto itself comes from its official re
 | `docker/` | PHP image and the internal nginx config. |
 | `deploy/` | Production compose file, host nginx site, Google Drive backup script, install and update scripts. |
 | `logo-work/` | Scripts that made the transparent logo files. |
-| `TASKS.md` | The task and phase list: what's done and what's parked. |
+| `docs/TASKS.md` | The task and phase list: what's done and what's parked. |
 
 ## Everyday operations (on the server)
 

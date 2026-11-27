@@ -3,7 +3,7 @@
 /*
 !/.gitignore
 !/README.md
-!/TASKS.md
+!/docs/
 !/docker/
 !/deploy/
 !/custom/
