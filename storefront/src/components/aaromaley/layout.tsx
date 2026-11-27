@@ -261,6 +261,14 @@ export function Curtain() {
 
 const CART_PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: ['Jewellery'], Kurtis: ['Jewellery', 'Co-ords'], 'Co-ords': ['Kurtis', 'Jewellery'], Jewellery: ['Sarees', 'Lehengas'] };
 
+/** Small "% offer" seal used on the multi-buy milestones (shape after Lucide's badge-percent, ISC licence). */
+const OfferBadge = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="m15 9-6 6M9 9h.01M15 15h.01" />
+  </svg>
+);
+
 /** Multi-buy progress: "Add 1 more piece to save 5%" → "5% off applied · add 1 more for 10%" → "10% off applied". */
 function MultiBuyBar({ qty, coupon }: { qty: number; coupon: string | null }) {
   if (!qty) return null;
@@ -276,9 +284,22 @@ function MultiBuyBar({ qty, coupon }: { qty: number; coupon: string | null }) {
     : `${tier.pct}% multi-buy discount applied`;
   return (
     <div className="mb-bar">
-      <p className="sm" style={{ fontWeight: 600, color: tier ? 'var(--ok)' : 'var(--ink)' }}>{msg}</p>
-      <div className="meter"><i style={{ width: Math.min(100, (qty / top.qty) * 100) + '%' }} /></div>
-      <div className="mb-steps" aria-hidden="true">{MULTI_BUY.map(t => <span key={t.qty} className={qty >= t.qty ? 'on' : ''} style={{ left: `${(t.qty / top.qty) * 100}%` }}>Buy {t.qty}{t === top ? '+' : ''} · {t.pct}%</span>)}</div>
+      <p className="mb-msg" style={{ color: tier ? 'var(--ok)' : 'var(--ink)' }}>{msg}</p>
+      <div className="mb-track" aria-hidden="true">
+        <div className="mb-rail">
+          <i style={{ width: Math.min(100, (qty / top.qty) * 100) + '%' }} />
+          {MULTI_BUY.map(t => {
+            const on = qty >= t.qty;
+            return (
+              <div key={t.qty} className={`mb-stop ${on ? 'on' : ''}`} style={{ left: `${(t.qty / top.qty) * 100}%` }}>
+                <span className="mb-top">{t.qty}{t === top ? '+' : ''} pieces</span>
+                <span className="mb-dot">{on ? <Icon n="check" s={15} /> : <OfferBadge />}</span>
+                <span className="mb-bot">Save {t.pct}%</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

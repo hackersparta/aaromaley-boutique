@@ -1063,3 +1063,17 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .mb-steps span:first-child{transform:translateX(-50%)}
 .mb-steps span.on{color:var(--ok);font-weight:600}
 .mb-note{margin-top:8px}
+
+/* Multi-buy milestones: % seals on the bar that turn into green ticks once reached */
+.mb-msg{margin:0;font-size:13px;font-weight:600;text-align:center}
+.mb-track{padding:30px 34px 28px}
+.mb-rail{position:relative;height:6px;border-radius:3px;background:var(--sand)}
+.mb-rail>i{display:block;height:100%;border-radius:3px;background:var(--brand);transition:width .4s var(--ease)}
+.mb-stop{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.mb-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--gold);color:var(--gold-d);box-shadow:0 2px 6px rgb(11 35 29/.12)}
+.mb-stop.on .mb-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.mb-top,.mb-bot{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:1}
+.mb-top{bottom:calc(100% + 5px);color:var(--muted)}
+.mb-bot{top:calc(100% + 5px);font-weight:600;color:var(--ink)}
+.mb-stop.on .mb-bot{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.mb-rail>i{transition:none}}
