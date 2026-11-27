@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type UIEvent } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { COD_FEE, fmt, FREE_SHIPPING_FROM, offP, ONLINE_DISCOUNT } from '@/lib/format';
+import { pushRecent } from '@/lib/recent';
 import { productStats, type Stats } from '@/lib/proof';
 import { useStore } from '@/lib/store';
 import type { Product as P } from '@/lib/types';
@@ -40,6 +41,9 @@ export default function Product({ product: p }: { product: P }) {
     productStats([p.id]).then(s => { if (live) setStats(s[p.id] ?? null); });
     return () => { live = false; };
   }, [p.id]);
+  // Recently viewed: ids from this browser's storage, read after mount so the server and first client render match.
+  const [recentIds, setRecentIds] = useState<number[]>([]);
+  useEffect(() => { setRecentIds(pushRecent(p.id)); }, [p.id]);
   const [barOn, setBarOn] = useState(false);
   const ctaRef = useRef<HTMLDivElement>(null);
   const w = wish.includes(p.id);
@@ -47,6 +51,7 @@ export default function Product({ product: p }: { product: P }) {
   const similar = products.filter(x => x.cat === p.cat && x.id !== p.id && x.images.length).slice(0, 8);
   const pair = products.filter(x => (PAIRS[p.cat] ?? []).includes(x.cat)).slice(0, 4);
   const goesWith = products.filter(x => (PAIRS[p.cat] ?? []).includes(x.cat) && x.id !== p.id && x.inStock && x.images.length).slice(0, 2);
+  const recent = recentIds.filter(id => id !== p.id).map(id => products.find(x => x.id === id)).filter((x): x is P => !!x && x.images.length > 0).slice(0, 8);
   const [addingId, setAddingId] = useState<string | null>(null);
   const addPair = async (x: P) => { setAddingId(String(x.id)); await addToCart(x, null, 1); setAddingId(null); };
 
@@ -218,6 +223,13 @@ export default function Product({ product: p }: { product: P }) {
         {pair.length > 0 && <div className="sec" style={{ paddingTop: 0 }}>
           <h2 className="h2 sec-title">Pairs well with</h2>
           <div className="grid4">{pair.map(x => <ProductCard key={x.id} p={x} />)}</div>
+        </div>}
+
+        {recent.length > 0 && <div className="sec" style={{ paddingTop: 0 }}>
+          <h2 className="h2 sec-title">Recently viewed</h2>
+          <div className="prow" role="list" aria-label="Recently viewed">
+            {recent.map(x => <div role="listitem" key={x.id}><ProductCard p={x} /></div>)}
+          </div>
         </div>}
       </div>
       <FloatingReel product={p} />

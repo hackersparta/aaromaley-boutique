@@ -264,6 +264,7 @@ const CART_PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: 
 export function CartSheet() {
   const { overlay, setOverlay, cart, bag, busy, go, byId, products, addToCart } = useStore();
   const [code, setCode] = useState('');
+  const [offers, setOffers] = useState(false);
   const [sugAdding, setSugAdding] = useState<string | null>(null);
   const suggestions = useMemo(() => {
     if (!cart.lines.length) return [] as Product[];
@@ -286,6 +287,10 @@ export function CartSheet() {
     if (!code.trim()) return;
     const c = await bag({ action: 'coupon', code });
     if (c) { toast(`${c.coupon} applied`); setCode(''); }
+  };
+  const applyOffer = async () => {
+    const c = await bag({ action: 'coupon', code: 'AAROMALEY10' });
+    if (c) toast(`${c.coupon} applied`);
   };
   return (
     <Sheet open={open} onOpenChange={o => setOverlay(o ? 'cart' : null)}>
@@ -348,6 +353,14 @@ export function CartSheet() {
                 <Input id="cpn" placeholder="Coupon code" value={code} onChange={e => setCode(e.target.value)} />
                 <button className="btn btn-line btn-sm" style={{ height: 40 }} disabled={busy}>Apply</button></form>
               <p className="sm muted" style={{ marginTop: -8 }}>New here? <button className="link sm" onClick={() => setCode('AAROMALEY10')}>AAROMALEY10</button> takes 10% off your first order</p>
+              <button type="button" className="link sm offers-tg" aria-expanded={offers} aria-controls="offers-list" onClick={() => setOffers(v => !v)}>
+                <Icon n="tag" s={16} />View all offers</button>
+              {offers && <ul className="offers" id="offers-list">
+                <li><div><b>AAROMALEY10</b> — 10% off your first order</div>
+                  <button type="button" className="btn btn-line btn-sm" disabled={busy} onClick={applyOffer}>Apply</button></li>
+                <li><div><b>Pay online and save {fmt(ONLINE_DISCOUNT)}</b><span className="muted sm">Taken off automatically when you choose UPI, card or net banking.</span></div></li>
+                <li><div><b>Free shipping above {fmt(FREE_SHIPPING_FROM)}</b><span className="muted sm">Applied automatically.</span></div></li>
+              </ul>}
             </>)}
           </div>
           <div className="p-foot">

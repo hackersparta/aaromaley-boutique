@@ -1047,3 +1047,11 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .announce-msg{display:inline-block;animation:announceIn .45s ease both}
 @keyframes announceIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.announce-msg{animation:none}}
+
+/* --- New arrivals "Show more", cart offers list --- */
+.more-row{display:flex;justify-content:center;margin-top:24px}
+.offers-tg{display:inline-flex;align-items:center;gap:6px;margin-top:-4px}
+.offers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.offers li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.offers li>div{display:grid;gap:2px;min-width:0;font-size:14px}
+.offers li .btn{flex:none}

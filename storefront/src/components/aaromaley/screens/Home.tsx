@@ -99,6 +99,24 @@ function Collections({ tabs }: { tabs: { key: string; label: string; list: Produ
   );
 }
 
+/** New arrivals: a grid that opens 8 more pieces at a time, up to 24, then points to the full shop list. */
+function NewArrivals({ list }: { list: Product[] }) {
+  const [n, setN] = useState(8);
+  const cap = Math.min(list.length, 24);
+  if (!list.length) return null;
+  return (
+    <div className="sec wrap">
+      <SecHead title="New arrivals" intro="Our latest pieces." side={<Go to="shop" cat="All" q="sort=new" className="link">View all</Go>} />
+      <div className="grid4">{list.slice(0, Math.min(n, cap)).map(p => <ProductCard key={p.id} p={p} />)}</div>
+      {(n < cap || list.length > cap) && <div className="more-row">
+        {n < cap
+          ? <button className="btn btn-line" onClick={() => setN(v => v + 8)}>Show more</button>
+          : <Go to="shop" cat="All" q="sort=new" className="btn btn-line">View all new arrivals</Go>}
+      </div>}
+    </div>
+  );
+}
+
 export default function Home() {
   const { products } = useStore();
   const sku = (s?: string) => products.find(p => p.sku === s && p.images.length);
@@ -128,7 +146,9 @@ export default function Home() {
       { key: 'under', label: `Under ${fmt(under)}`, list: top4(products.filter(p => p.price <= under)), to: 'shop', cat: 'All', q: `max=${under}` },
       { key: 'jewel', label: 'Jewellery', list: top4(products.filter(p => p.cat === 'Jewellery')), to: 'shop', cat: 'Jewellery' },
     ].filter(t => t.list.length);
-    return { occasions, fabrics, best, tabs };
+    // Pieces tagged New first, then the most recently added (higher id = added later).
+    const fresh = products.filter(p => p.images.length).sort((a, b) => Number(b.tag === 'New') - Number(a.tag === 'New') || b.id - a.id);
+    return { occasions, fabrics, best, tabs, fresh };
   }, [products, hero, craft, bridal]);
 
   const [feat, ...rest] = data.fabrics;
@@ -148,6 +168,8 @@ export default function Home() {
           {TRUST.map(([ic, t]) => <li key={ic}><Icon n={ic} s={20} />{t}</li>)}
         </ul>
       </div>
+
+      <NewArrivals list={data.fresh} />
 
       {data.occasions.length > 0 && <div className="sec wrap">
         <SecHead title="Shop by occasion" side={<Go to="shop" cat="All" className="link">View all</Go>} />
