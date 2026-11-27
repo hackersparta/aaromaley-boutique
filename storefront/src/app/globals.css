@@ -1077,3 +1077,9 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .mb-bot{top:calc(100% + 5px);font-weight:600;color:var(--ink)}
 .mb-stop.on .mb-bot{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.mb-rail>i{transition:none}}
+
+/* Curtain: logo centred on the screen while the arch covers it (arch is 135vh tall and its top sits at -35vh
+   at that moment, so the screen's middle is 63% down the arch), and a quicker 0.62s run (see lib/store.tsx). */
+.curtain .arch span{top:63%;translate:0 -50%}
+.curtain.run .arch,.curtain.run .arch span{animation-duration:.62s}
+@media (max-width:900px){.curtain .cm{width:92px;height:84px}}

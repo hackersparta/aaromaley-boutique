@@ -75,8 +75,9 @@ function useStoreValue(products: Product[]) {
     timers.current.forEach(clearTimeout);
     setCurtain(c => c + 1);
     timers.current = [
-      window.setTimeout(() => { router.push(href); window.scrollTo(0, 0); }, 500),
-      window.setTimeout(() => setCurtain(0), 1080),
+      // The arch covers the screen at ~46% of its 0.62s run; the next page starts loading then.
+      window.setTimeout(() => { router.push(href); window.scrollTo(0, 0); }, 290),
+      window.setTimeout(() => setCurtain(0), 660),
     ];
   }
 
