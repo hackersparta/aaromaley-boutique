@@ -1,0 +1,45 @@
+# Bagisto behind nginx. Rendered by the nginx image at start-up (envsubst): ${STOREFRONT_URL} comes
+# from docker-compose. Bagisto serves only admin, API, media and payment-gateway callbacks here;
+# its built-in Blade shop is replaced by the Next.js storefront, so shop URLs redirect there.
+server {
+    listen 80;
+    server_name _;
+    root /var/www/html/public;
+    index index.php;
+    client_max_body_size 64M;
+
+    # Re-resolve the PHP container through Docker DNS so `docker compose restart app` doesn't 502.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $php_upstream ${PHP_UPSTREAM};
+
+    # Routes Bagisto must keep answering
+    location ~ ^/(admin|api|storage|cache|razorpay|phonepe|payu|payglocal|paypal|stripe|sanctum|up)(/|$) {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    # Everything else: real files (admin/API assets) are served; shop pages go to the storefront.
+    location / {
+        try_files $uri @storefront;
+    }
+
+    location @storefront {
+        return 302 ${STOREFRONT_URL}$request_uri;
+    }
+
+    # Only reachable through the internal rewrites above (no direct /index.php shop access).
+    location ~ \.php$ {
+        internal;
+        fastcgi_pass $php_upstream;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        fastcgi_read_timeout 300;
+        fastcgi_buffers 16 16k;
+        fastcgi_buffer_size 32k;
+    }
+
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+}

@@ -1,0 +1,52 @@
+# Production: one public origin for both Bagisto and the Next.js storefront.
+# The host nginx terminates HTTPS and forwards everything here. This server:
+#   - sends Bagisto's paths (admin, GraphQL/REST API, media, payment callbacks) to PHP;
+#   - serves real files from Bagisto's public/ (admin assets, product images);
+#   - proxies everything else, including the storefront's own /api/bag|checkout|account routes, to Next.js.
+server {
+    listen 80;
+    server_name _;
+    root /var/www/html/public;
+    index index.php;
+    client_max_body_size 64M;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $php_upstream ${PHP_UPSTREAM};
+    set $storefront ${STOREFRONT_UPSTREAM};
+
+    # The storefront's own route handlers share the /api prefix with Bagisto.
+    location ~ ^/api/(bag|checkout|account)(/|$) {
+        proxy_pass http://$storefront;
+        include /etc/nginx/templates/proxy-headers.inc;
+    }
+
+    location ~ ^/(admin|api|storage|cache|razorpay|phonepe|payu|payglocal|paypal|stripe|sanctum|up)(/|$) {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location / {
+        try_files $uri @storefront;
+    }
+
+    location @storefront {
+        proxy_pass http://$storefront;
+        include /etc/nginx/templates/proxy-headers.inc;
+    }
+
+    location ~ \.php$ {
+        internal;
+        fastcgi_pass $php_upstream;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        fastcgi_param HTTPS on;
+        fastcgi_read_timeout 300;
+        fastcgi_buffers 16 16k;
+        fastcgi_buffer_size 32k;
+    }
+
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+}

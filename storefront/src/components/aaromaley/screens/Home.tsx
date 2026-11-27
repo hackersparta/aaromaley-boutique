@@ -1,0 +1,220 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { fabricGroups, fmt, FREE_SHIPPING_FROM, pieces, PRICE_BANDS, topPiece } from '@/lib/format';
+import { RM, useStore } from '@/lib/store';
+import type { Product } from '@/lib/types';
+import { Go, Icon, ProductCard, ProductImage } from '../brand';
+import { WatchAndBuy } from '../Reels';
+
+/*
+ * Home, structured like a boutique storefront: banner, occasions, bestsellers, fabrics, collections, then the
+ * bridal band (the page's one emerald band), the brand story, customer words and a closing line.
+ * Content sits on soft white cards over the airy page surface; pills for chips and buttons.
+ * Nothing moves by itself except the hero photo settling in on load; rows scroll only when the shopper scrolls them.
+ */
+const CRAFT: [string, string][] = [
+  ['Sourced from the loom', 'Sarees come straight from weavers in Kanchipuram, Varanasi and Chanderi, who are paid when the piece leaves the loom.'],
+  ['Checked by hand', 'Each piece is checked for its zari, colour fastness and length before it is photographed.'],
+  ['Sent ready to wear', 'Gift-ready packing, free shipping above ₹1,499, cash on delivery and a 7-day size exchange.'],
+];
+const WORDS: [string, string][] = [
+  ['The Kanjivaram I wore for my wedding was even more beautiful in person. The packaging felt like a gift.', 'Lakshmi R., Chennai'],
+  ['Ordered on Monday, wore it to Diwali on Thursday. Cash on delivery and the exchange were easy.', 'Ananya K., Bengaluru'],
+  ['Finally a boutique that gets blouse sizing right. The size guide is spot on.', 'Meera S., Hyderabad'],
+];
+const TRUST: [icon: string, text: string][] = [
+  ['cash', 'Cash on delivery across India'], ['truck', `Free shipping above ${fmt(FREE_SHIPPING_FROM)}`], ['refresh', '7-day size exchange'],
+  ['box', 'Ships in 1–2 days from Chennai'], ['needle', 'Blouse stitching on request'],
+];
+type Tile = { label: string; to: string; cat?: string; q?: string; sku?: string; occ?: string; pick?: (l: Product[]) => Product[] };
+const OCCASION_TILES: Tile[] = [
+  { label: 'Wedding', to: 'shop', cat: 'All', q: 'occasion=Wedding', occ: 'Wedding', sku: 'AAR-001' },
+  { label: 'Festive and puja', to: 'shop', cat: 'All', q: 'occasion=Festive', occ: 'Festive', sku: 'AAR-021' },
+  { label: 'Party and sangeet', to: 'shop', cat: 'All', q: 'occasion=Party', occ: 'Party', sku: 'AAR-014' },
+  { label: 'Everyday grace', to: 'shop', cat: 'All', q: 'occasion=Everyday', occ: 'Everyday', sku: 'AAR-004' },
+  { label: 'Bridal', to: 'bridal', sku: 'AAR-020', pick: l => l.filter(p => p.bridal) },
+  { label: 'New in', to: 'shop', cat: 'All', q: 'sort=new', sku: 'AAR-003', pick: l => l.filter(p => p.tag === 'New') },
+];
+const score = (p: Product) => p.n * p.r;
+
+/** Section title on the page surface, a short zari rule under it, and an optional link or controls on the right. */
+function SecHead({ title, intro, side }: { title: string; intro?: string; side?: ReactNode }) {
+  return (
+    <div className="sh">
+      <div><h2 className="h2">{title}</h2><span className="zari" aria-hidden="true" />{intro && <p className="sh-intro">{intro}</p>}</div>
+      {side && <div className="sh-side">{side}</div>}
+    </div>
+  );
+}
+
+/** Bestsellers: a scroll-snap row. Prev and next buttons on desktop; never scrolls on its own. */
+function Row({ list, label }: { list: Product[]; label: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const sync = () => {
+    const el = ref.current; if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(sync, [list]);
+  const by = (dir: number) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: RM ? 'auto' : 'smooth' });
+  return (<>
+    <SecHead title={label} side={<>
+      <div className="row-ctl only-d">
+        <button className="round" aria-label="Previous pieces" disabled={edge.start} onClick={() => by(-1)}><Icon n="back" s={18} /></button>
+        <button className="round" aria-label="Next pieces" disabled={edge.end} onClick={() => by(1)}><Icon n="chev" s={18} /></button>
+      </div>
+      <Go to="shop" cat="All" q="sort=pop" className="link">View all</Go>
+    </>} />
+    <div className="prow" ref={ref} onScroll={sync} role="list" aria-label={label}>
+      {list.map(p => <div role="listitem" key={p.id}><ProductCard p={p} /></div>)}
+    </div>
+  </>);
+}
+
+/** Shop the collection: tab chips switch a 4-up grid in place. Arrow keys move between tabs. */
+function Collections({ tabs }: { tabs: { key: string; label: string; list: Product[]; to: string; cat: string; q?: string }[] }) {
+  const [on, setOn] = useState(0);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const t = tabs[on] ?? tabs[0];
+  if (!t) return null;
+  const keys = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = (on + d + tabs.length) % tabs.length; setOn(n); refs.current[n]?.focus();
+  };
+  return (
+    <div className="sec wrap">
+      <SecHead title="Shop the collection" side={<Go to={t.to} cat={t.cat} q={t.q} className="link">View all</Go>} />
+      <div className="tabs" role="tablist" aria-label="Collections" onKeyDown={keys}>
+        {tabs.map((x, i) => (
+          <button key={x.key} ref={el => { refs.current[i] = el; }} role="tab" id={`tab-${x.key}`} aria-selected={i === on} aria-controls="tabpanel"
+            tabIndex={i === on ? 0 : -1} className={`chip ${i === on ? 'on' : ''}`} onClick={() => setOn(i)}>{x.label}</button>
+        ))}
+      </div>
+      <div className="grid4" role="tabpanel" id="tabpanel" aria-labelledby={`tab-${t.key}`}>
+        {t.list.map(p => <ProductCard key={p.id} p={p} />)}
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const { products } = useStore();
+  const sku = (s?: string) => products.find(p => p.sku === s && p.images.length);
+  const hero = sku('AAR-012'), craft = sku('AAR-023'), bridal = sku('AAR-007');
+
+  const data = useMemo(() => {
+    // Each photo tile shows a different piece where the catalogue allows it.
+    const used = new Set<number>([hero?.id, craft?.id, bridal?.id].filter((x): x is number => !!x));
+    const take = (preferred: Product | undefined, list: Product[]) => {
+      const p = (preferred && !used.has(preferred.id) ? preferred : undefined) ?? topPiece(list.filter(x => !used.has(x.id))) ?? topPiece(list);
+      if (p) used.add(p.id);
+      return p;
+    };
+    const occasions = OCCASION_TILES.map(t => {
+      const list = t.occ ? products.filter(p => p.occ.includes(t.occ!)) : t.pick ? t.pick(products) : products;
+      return { ...t, n: list.length, p: take(products.find(p => p.sku === t.sku && p.images.length), list) };
+    }).filter(o => o.n > 0);
+    // Family order puts Kanchipuram silk in the feature tile; the smallest families drop off past seven.
+    const fabrics = fabricGroups(products).slice(0, 7).map(g => ({ ...g, p: take(undefined, g.items) }));
+    const ranked = [...products].sort((a, b) => Number(b.tag === 'Bestseller') - Number(a.tag === 'Bestseller') || score(b) - score(a));
+    const best = ranked.filter(p => p.images.length).slice(0, 10);
+    const top4 = (l: Product[]) => [...l].sort((a, b) => score(b) - score(a)).slice(0, 4);
+    const under = PRICE_BANDS[1] ?? 4999;
+    const tabs = [
+      { key: 'new', label: 'New in', list: top4(products.filter(p => p.tag === 'New')), to: 'shop', cat: 'All', q: 'sort=new' },
+      { key: 'best', label: 'Bestsellers', list: ranked.slice(0, 4), to: 'shop', cat: 'All', q: 'sort=pop' },
+      { key: 'under', label: `Under ${fmt(under)}`, list: top4(products.filter(p => p.price <= under)), to: 'shop', cat: 'All', q: `max=${under}` },
+      { key: 'jewel', label: 'Jewellery', list: top4(products.filter(p => p.cat === 'Jewellery')), to: 'shop', cat: 'Jewellery' },
+    ].filter(t => t.list.length);
+    return { occasions, fabrics, best, tabs };
+  }, [products, hero, craft, bridal]);
+
+  const [feat, ...rest] = data.fabrics;
+
+  return (
+    <section className="screen" data-screen="home">
+      <div className="wrap h-top">
+        <div className="h-hero">
+          <div className="h-hero-text">
+            <h1><span>Wear elegance.</span><span className="gold-line">Live grace.</span></h1>
+            <p>Handwoven silks, festive kurtis and bridal lehengas, chosen from master weavers across India.</p>
+            <Go to="shop" cat="All" className="btn btn-wine">Shop the collection</Go>
+          </div>
+          <div className="h-hero-photo">{hero && <ProductImage p={hero} eager />}</div>
+        </div>
+        <ul className="trust" aria-label="Shopping with Aaromaley">
+          {TRUST.map(([ic, t]) => <li key={ic}><Icon n={ic} s={20} />{t}</li>)}
+        </ul>
+      </div>
+
+      {data.occasions.length > 0 && <div className="sec wrap">
+        <SecHead title="Shop by occasion" side={<Go to="shop" cat="All" className="link">View all</Go>} />
+        <div className="occ">
+          {data.occasions.map(o => (
+            <Go key={o.label} to={o.to} cat={o.cat} q={o.q} className="occ-tile" ariaLabel={`${o.label}, ${pieces(o.n)}`}>
+              {o.p && <ProductImage p={o.p} />}
+              <span className="glass">{o.label}</span>
+            </Go>
+          ))}
+        </div>
+      </div>}
+
+      {data.best.length > 0 && <div className="sec wrap"><Row list={data.best} label="Bestsellers" /></div>}
+
+      {feat && <div className="sec wrap">
+        <SecHead title="Every weave has its own story" intro="Silk from Kanchipuram, zari from Varanasi, cotton from the handlooms of Chanderi and Kota. Start with the fabric." />
+        <div className="weaves">
+          <Go to="shop" cat="All" q={feat.q} className="wv wv-feat" ariaLabel={`${feat.label}, ${pieces(feat.n)}`}>
+            {feat.p && <ProductImage p={feat.p} />}
+            <span className="glass glass-lg"><b>{feat.label}</b><span>{pieces(feat.n)}</span></span>
+          </Go>
+          {rest.map(g => (
+            <Go key={g.label} to="shop" cat="All" q={g.q} className="wv" ariaLabel={`${g.label}, ${pieces(g.n)}`}>
+              {g.p && <ProductImage p={g.p} />}
+              <span className="glass"><b>{g.label}</b><span>{pieces(g.n)}</span></span>
+            </Go>
+          ))}
+        </div>
+      </div>}
+
+      <WatchAndBuy renderHead={side => <SecHead title="Watch and buy" intro="Straight from our Instagram. Tap a reel to watch it with sound." side={side} />} />
+
+      <Collections tabs={data.tabs} />
+
+      <div className="h-bridal on-dark">
+        {bridal && <div className="h-bridal-photo"><ProductImage p={bridal} /></div>}
+        <div className="wrap h-bridal-in">
+          <h2>The bridal edit</h2>
+          <p>Heirloom silks and lehengas for the wedding, with a stylist who stays with you until the day.</p>
+          <Go to="bridal" className="btn btn-gold">Book a styling session</Go>
+        </div>
+      </div>
+
+      <div className="sec wrap">
+        <div className="story soft">
+          <div className="story-text">
+            <h2 className="h2">From the loom to your wardrobe</h2>
+            <span className="zari" aria-hidden="true" />
+            <div className="story-list">{CRAFT.map(([t, d]) => <div key={t}><b>{t}</b><p>{d}</p></div>)}</div>
+          </div>
+          <div className="story-photo">{craft && <ProductImage p={craft} />}</div>
+        </div>
+      </div>
+
+      <div className="sec wrap">
+        <SecHead title="Customer words" />
+        <div className="h-words">
+          {WORDS.map(([q, who]) => <figure key={who} className="soft"><span className="qmark" aria-hidden="true">“</span><blockquote>{q}</blockquote><figcaption>{who}</figcaption></figure>)}
+        </div>
+        <p className="muted sm" style={{ marginTop: 20 }}>Sample reviews. Replace with real ones after launch.</p>
+      </div>
+
+      <div className="wrap closing">
+        <p>Every saree is woven for someone. Find yours.</p>
+        <Go to="shop" cat="Sarees" className="link">Shop sarees</Go>
+      </div>
+    </section>
+  );
+}

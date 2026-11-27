@@ -1,0 +1,74 @@
+{
+  "_about": "Aaromaley sample launch catalog. Used by AaromaleyCatalogSeeder (products, attributes, reviews) and by the image renderer (c1/c2/z = artwork colours). Prices are selling prices incl. GST; mrp 0 = not discounted.",
+  "products": [
+    { "sku": "AAR-001", "name": "Kanchipuram Silk Saree – Maroon Gold", "cat": "sarees", "fabric": "Kanchipuram silk", "colour": "Red", "occasions": ["Wedding", "Festive"], "price": 8499, "mrp": 10999, "stock": 12, "new": true, "featured": true, "c1": "#9B3442", "c2": "#4E1621", "z": "#D9B36A", "note": "Pure mulberry silk with a contrast gold zari border and a temple-motif pallu." },
+    { "sku": "AAR-002", "name": "Banarasi Katan Silk – Emerald", "cat": "sarees", "fabric": "Banarasi silk", "colour": "Green", "occasions": ["Festive", "Wedding"], "price": 11250, "mrp": 13500, "stock": 8, "c1": "#2F6B5E", "c2": "#163A33", "z": "#D4B46E", "note": "Katan silk woven in Varanasi with kadhwa butis and a heavy floral border." },
+    { "sku": "AAR-003", "name": "Organza Floral Saree – Blush", "cat": "sarees", "fabric": "Organza", "colour": "Pink", "occasions": ["Party", "Festive"], "price": 4799, "mrp": 5999, "stock": 15, "c1": "#EBC9C2", "c2": "#C98B7E", "z": "#F4EEE6", "note": "Featherlight organza with hand-painted florals and a scalloped edge." },
+    { "sku": "AAR-004", "name": "Chanderi Cotton Kurti Set", "cat": "kurtis", "fabric": "Chanderi cotton", "colour": "Green", "occasions": ["Everyday"], "price": 2299, "mrp": 2899, "stock": 25, "c1": "#CBD5BF", "c2": "#8E9C80", "z": "#EFE6CC", "note": "Straight kurta, cotton pants and a Chanderi dupatta with gota trim." },
+    { "sku": "AAR-005", "name": "Mirror Work Lehenga – Plum", "cat": "lehengas", "fabric": "Georgette", "colour": "Purple", "occasions": ["Party", "Wedding"], "price": 12999, "mrp": 15499, "stock": 6, "c1": "#B18AA8", "c2": "#5E3A57", "z": "#E6D3A3", "note": "Hand-set mirror work on a flared georgette skirt with a matching blouse and net dupatta." },
+    { "sku": "AAR-006", "name": "Paithani Silk – Peacock Blue", "cat": "sarees", "fabric": "Paithani silk", "colour": "Blue", "occasions": ["Wedding", "Festive"], "price": 14500, "mrp": 0, "stock": 5, "featured": true, "c1": "#22577A", "c2": "#12324A", "z": "#D8B25C", "note": "Yeola Paithani with a peacock-motif pallu and oblique-square border." },
+    { "sku": "AAR-007", "name": "Kanjivaram Bridal Saree – Wine", "cat": "sarees", "bridal": true, "fabric": "Kanchipuram silk", "colour": "Red", "occasions": ["Wedding"], "price": 18999, "mrp": 22999, "stock": 2, "c1": "#7A2233", "c2": "#2E0B12", "z": "#E0BC6E", "note": "Three-ply korvai silk with a broad bridal border and a zari-heavy muhurtham pallu." },
+    { "sku": "AAR-008", "name": "Linen Co-ord Set – Ivory", "cat": "co-ords", "fabric": "Linen", "colour": "Ivory", "occasions": ["Everyday"], "price": 3199, "mrp": 0, "stock": 15, "new": true, "c1": "#F2EADF", "c2": "#D6C6AE", "z": "#B89A6A", "note": "Relaxed linen shirt and wide-leg pants with hand-stitched kantha detailing." },
+    { "sku": "AAR-009", "name": "Handloom Cotton Saree – Mustard", "cat": "sarees", "fabric": "Handloom cotton", "colour": "Yellow", "occasions": ["Everyday", "Festive"], "price": 1899, "mrp": 0, "stock": 30, "c1": "#E2B24E", "c2": "#A87818", "z": "#6B1F2A", "note": "Soft Bengal handloom with a contrast maroon border, easy to drape all day." },
+    { "sku": "AAR-010", "name": "Chiffon Printed Saree – Sage", "cat": "sarees", "fabric": "Chiffon", "colour": "Green", "occasions": ["Party", "Everyday"], "price": 2499, "mrp": 3199, "stock": 20, "c1": "#BCC9B1", "c2": "#7F927A", "z": "#F1E3C6", "note": "Flowing chiffon with a delicate vine print and a satin border." },
+    { "sku": "AAR-011", "name": "Temple Jhumkas – Antique Gold", "cat": "jewellery", "fabric": "Gold-plated brass", "colour": "Gold", "occasions": ["Festive", "Wedding"], "price": 1499, "mrp": 1899, "stock": 25, "c1": "#3A2A22", "c2": "#1E1512", "z": "#D6AE5E", "note": "Lakshmi-motif jhumkas with kemp stones and pearl drops." },
+    { "sku": "AAR-012", "name": "Bridal Lehenga – Rani Pink", "cat": "lehengas", "bridal": true, "fabric": "Raw silk", "colour": "Pink", "occasions": ["Wedding"], "price": 24999, "mrp": 28999, "stock": 3, "c1": "#C2275E", "c2": "#6E0F33", "z": "#E3C177", "note": "Raw-silk lehenga with zardozi and resham work, double dupatta included." },
+    { "sku": "AAR-013", "name": "Kanchipuram Silk Saree – Mango Yellow", "cat": "sarees", "fabric": "Kanchipuram silk", "colour": "Yellow", "occasions": ["Wedding", "Festive"], "price": 9299, "mrp": 11499, "stock": 9, "new": true, "c1": "#E8B53A", "c2": "#B07A12", "z": "#7A2233", "note": "Bright mango yellow with a contrast wine border — a classic for haldi and pujas." },
+    { "sku": "AAR-014", "name": "Banarasi Georgette Saree – Midnight Blue", "cat": "sarees", "fabric": "Banarasi georgette", "colour": "Blue", "occasions": ["Party", "Festive"], "price": 6499, "mrp": 7999, "stock": 11, "c1": "#2B3A67", "c2": "#141C36", "z": "#C9C2B0", "note": "Lightweight georgette with silver zari jaal, made for evening functions." },
+    { "sku": "AAR-015", "name": "Chanderi Silk-Cotton Saree – Mint", "cat": "sarees", "fabric": "Chanderi silk-cotton", "colour": "Green", "occasions": ["Everyday", "Festive"], "price": 3299, "mrp": 0, "stock": 18, "new": true, "c1": "#CFE3D4", "c2": "#8FB39B", "z": "#D9B36A", "note": "Sheer Chanderi with gold butis and a narrow zari border." },
+    { "sku": "AAR-016", "name": "Mysore Crepe Silk – Ruby", "cat": "sarees", "fabric": "Mysore silk", "colour": "Red", "occasions": ["Festive", "Party"], "price": 7299, "mrp": 8599, "stock": 7, "c1": "#A61C3C", "c2": "#5C0E22", "z": "#E2C27A", "note": "Lustrous crepe silk from Karnataka with a plain body and a zari edge." },
+    { "sku": "AAR-017", "name": "Linen Saree – Ivory Silver Zari", "cat": "sarees", "fabric": "Linen", "colour": "Ivory", "occasions": ["Everyday", "Party"], "price": 3899, "mrp": 4599, "stock": 14, "c1": "#EFE8DC", "c2": "#CFC4B2", "z": "#A9A9A9", "note": "Crisp linen with silver zari tassels — understated and elegant." },
+    { "sku": "AAR-018", "name": "Kota Doria Saree – Rose", "cat": "sarees", "fabric": "Kota doria cotton", "colour": "Pink", "occasions": ["Everyday"], "price": 2199, "mrp": 0, "stock": 22, "c1": "#E9B7C0", "c2": "#C7808F", "z": "#F2E3C8", "note": "Airy checked weave from Kota, ideal for summer and office wear." },
+    { "sku": "AAR-019", "name": "Pochampally Ikat Silk – Teal", "cat": "sarees", "fabric": "Ikat silk", "colour": "Green", "occasions": ["Festive"], "price": 8999, "mrp": 0, "stock": 6, "featured": true, "c1": "#1F6F6F", "c2": "#0E3C3C", "z": "#E8C46A", "note": "Double-ikat silk from Telangana with geometric diamonds across the body." },
+    { "sku": "AAR-020", "name": "Zardozi Bridal Lehenga – Crimson", "cat": "lehengas", "bridal": true, "fabric": "Velvet", "colour": "Red", "occasions": ["Wedding"], "price": 38999, "mrp": 44999, "stock": 2, "featured": true, "c1": "#8E1626", "c2": "#3E0A12", "z": "#E5C47D", "note": "Velvet lehenga with hand zardozi and dabka work, made for the wedding day." },
+    { "sku": "AAR-021", "name": "Gota Patti Lehenga – Marigold", "cat": "lehengas", "fabric": "Chanderi silk", "colour": "Yellow", "occasions": ["Festive", "Wedding"], "price": 15999, "mrp": 18999, "stock": 5, "new": true, "c1": "#F0A830", "c2": "#B76A0C", "z": "#F6E2A8", "note": "Rajasthani gota patti on Chanderi silk — perfect for mehendi and haldi." },
+    { "sku": "AAR-022", "name": "Organza Lehenga – Powder Blue", "cat": "lehengas", "fabric": "Organza", "colour": "Blue", "occasions": ["Party", "Wedding"], "price": 13499, "mrp": 0, "stock": 4, "c1": "#B9CCE4", "c2": "#7E97B8", "z": "#F4F1EA", "note": "Layered organza with pearl and sequin embroidery for receptions." },
+    { "sku": "AAR-023", "name": "Lucknowi Chikankari Kurta – White", "cat": "kurtis", "fabric": "Cotton", "colour": "Ivory", "occasions": ["Everyday", "Festive"], "price": 2799, "mrp": 3299, "stock": 20, "new": true, "c1": "#F7F4EE", "c2": "#DDD5C8", "z": "#C9C0B0", "note": "Hand chikankari from Lucknow on breathable cotton, with a cotton slip." },
+    { "sku": "AAR-024", "name": "Anarkali Kurta Set – Bottle Green", "cat": "kurtis", "fabric": "Rayon silk", "colour": "Green", "occasions": ["Festive"], "price": 3499, "mrp": 4299, "stock": 12, "c1": "#1E5B45", "c2": "#0E3125", "z": "#D9B36A", "note": "Floor-length anarkali with a zari yoke, churidar and organza dupatta." },
+    { "sku": "AAR-025", "name": "Block Print Kurta Set – Indigo", "cat": "kurtis", "fabric": "Cotton", "colour": "Blue", "occasions": ["Everyday"], "price": 1799, "mrp": 0, "stock": 30, "c1": "#3C5A8C", "c2": "#1D2E4F", "z": "#EDE6D6", "note": "Hand block-printed dabu indigo from Bagru with matching pants." },
+    { "sku": "AAR-026", "name": "Silk Kurta Set with Dupatta – Rose Gold", "cat": "kurtis", "fabric": "Art silk", "colour": "Pink", "occasions": ["Festive", "Party"], "price": 4299, "mrp": 5299, "stock": 10, "c1": "#E3B2A2", "c2": "#B27566", "z": "#F2DCA0", "note": "Straight silk kurta with sequin neckline, palazzo and a tissue dupatta." },
+    { "sku": "AAR-027", "name": "Bandhani Kurti – Mustard", "cat": "kurtis", "fabric": "Cotton", "colour": "Yellow", "occasions": ["Everyday", "Festive"], "price": 1599, "mrp": 1999, "stock": 26, "c1": "#E0A936", "c2": "#A6700F", "z": "#B5352E", "note": "Gujarati bandhani tie-dye on soft cotton with a mirror-trim placket." },
+    { "sku": "AAR-028", "name": "Cotton Co-ord Set – Terracotta", "cat": "co-ords", "fabric": "Cotton", "colour": "Red", "occasions": ["Everyday"], "price": 2499, "mrp": 2999, "stock": 18, "c1": "#C1663E", "c2": "#7E3A1E", "z": "#F0D9B5", "note": "Boxy cotton top and straight pants with contrast hand embroidery." },
+    { "sku": "AAR-029", "name": "Silk Co-ord Set – Emerald", "cat": "co-ords", "fabric": "Silk blend", "colour": "Green", "occasions": ["Party", "Festive"], "price": 4999, "mrp": 5999, "stock": 8, "new": true, "c1": "#1F7A5C", "c2": "#0C3F2E", "z": "#E6C77E", "note": "Silk-blend kurti and flared pants with a zari border — festive but easy." },
+    { "sku": "AAR-030", "name": "Printed Co-ord Set – Lilac", "cat": "co-ords", "fabric": "Rayon", "colour": "Purple", "occasions": ["Everyday", "Party"], "price": 2199, "mrp": 0, "stock": 16, "c1": "#C9B3DA", "c2": "#8E73A6", "z": "#F3EAF6", "note": "Floral rayon shirt and pants that travel well and need no ironing." },
+    { "sku": "AAR-031", "name": "Temple Necklace Set – Lakshmi Coin", "cat": "jewellery", "fabric": "Gold-plated brass", "colour": "Gold", "occasions": ["Wedding", "Festive"], "price": 4499, "mrp": 5499, "stock": 8, "featured": true, "c1": "#33241C", "c2": "#170F0B", "z": "#DDB35E", "note": "Kasu mala-style coin necklace with matching earrings, antique finish." },
+    { "sku": "AAR-032", "name": "Kemp Stone Bangles – Set of 4", "cat": "jewellery", "fabric": "Gold-plated brass", "colour": "Red", "occasions": ["Festive", "Wedding"], "price": 2299, "mrp": 0, "stock": 15, "c1": "#40211F", "c2": "#1E0E0D", "z": "#D45A4C", "note": "Traditional kemp-stone kadas in sizes 2.4, 2.6 and 2.8." },
+    { "sku": "AAR-033", "name": "Polki Choker Set – Emerald Drops", "cat": "jewellery", "fabric": "Gold-plated alloy", "colour": "Green", "occasions": ["Wedding", "Party"], "price": 5999, "mrp": 7499, "stock": 5, "new": true, "c1": "#22302A", "c2": "#0F1813", "z": "#5FAE84", "note": "Uncut polki-look stones with emerald-green drops and a matching tikka." },
+    { "sku": "AAR-034", "name": "Pearl Maang Tikka", "cat": "jewellery", "fabric": "Gold-plated brass", "colour": "Ivory", "occasions": ["Wedding", "Festive"], "price": 1299, "mrp": 0, "stock": 20, "c1": "#3B342C", "c2": "#1D1915", "z": "#F1E7D2", "note": "Freshwater-pearl strings on a kundan centre, adjustable chain." },
+    { "sku": "AAR-035", "name": "Oxidised Silver Jhumkas", "cat": "jewellery", "fabric": "Oxidised silver-plated", "colour": "Silver", "occasions": ["Everyday", "Festive"], "price": 899, "mrp": 1199, "stock": 40, "c1": "#2C2E31", "c2": "#141517", "z": "#BFC3C7", "note": "Lightweight oxidised jhumkas that go with cottons and handlooms." },
+    { "sku": "AAR-036", "name": "Kundan Bridal Necklace Set", "cat": "jewellery", "bridal": true, "fabric": "Gold-plated alloy", "colour": "Gold", "occasions": ["Wedding"], "price": 8999, "mrp": 10999, "stock": 3, "c1": "#2E2219", "c2": "#140E09", "z": "#E9C77A", "note": "Layered kundan necklace, earrings and passa for the bridal look." }
+  ],
+  "reviewers": ["Lakshmi R.", "Ananya K.", "Meera S.", "Divya P.", "Fatima N.", "Sowmya V.", "Priyanka D.", "Nandini G.", "Harini M.", "Aishwarya T.", "Kavya B.", "Shalini J.", "Deepa C.", "Ritu A.", "Swathi L.", "Neha P."],
+  "reviews": {
+    "sarees": [
+      ["Even richer in person", "The zari catches the light beautifully. Got so many compliments at the function."],
+      ["Drapes like a dream", "Soft, holds pleats well and the length was perfect for my height."],
+      ["Worth every rupee", "Genuine weave, the Silk Mark tag was there. Packaging felt like a gift."],
+      ["Colour exactly as shown", "I was worried about the colour online but it matched the photos."],
+      ["Lovely, blouse took time", "Saree is beautiful. Blouse stitching took a week extra, but they kept me updated on WhatsApp."]
+    ],
+    "lehengas": [
+      ["Felt like a princess", "The embroidery is so fine and the fall of the skirt is gorgeous."],
+      ["Heavy but comfortable", "Danced all night. The can-can is soft and doesn't scratch."],
+      ["Stylist call was so helpful", "They suggested the right dupatta drape for my reception."],
+      ["Fit was spot on", "Shared my measurements on WhatsApp and it fit perfectly."]
+    ],
+    "kurtis": [
+      ["My new office favourite", "Breathable and the fabric gets softer after washing."],
+      ["Great fit", "True to size, the dupatta is a lovely bonus."],
+      ["Good quality for the price", "Neat stitching and the colours didn't bleed in the first wash."],
+      ["Comfortable all day", "Wore it for a long pooja day and stayed comfortable."]
+    ],
+    "co-ords": [
+      ["Travel-friendly", "Packed it for a trip and it looked fresh without ironing."],
+      ["Chic and easy", "Can dress it up with jhumkas or keep it casual."],
+      ["Lovely fabric", "Soft and breathable, sizing was accurate."]
+    ],
+    "jewellery": [
+      ["Looks like real gold", "The antique finish is beautiful and it didn't irritate my skin."],
+      ["Perfect with my saree", "Matched my Kanjivaram perfectly, light enough to wear for hours."],
+      ["Came in a lovely box", "Gifted it to my sister — she loved it."],
+      ["Good finish", "Stones are set well. Keeping it in the pouch to protect the shine."]
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+<?php
+
+namespace Aaromaley\Core\Providers;
+
+use Aaromaley\Core\Console\Backup;
+use Aaromaley\Core\Console\BusinessCheck;
+use Aaromaley\Core\Console\CourierSync;
+use Aaromaley\Core\Console\DailyReport;
+use Aaromaley\Core\Console\HealthCheck;
+use Aaromaley\Core\Console\InstagramSync;
+use Aaromaley\Core\Payment\CashOnDelivery;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * Aaromaley Boutique customisations for Bagisto. Keep fixes and India-specific
+ * behaviour here rather than editing Bagisto or vendor code.
+ */
+class CoreServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../Config/aaromaley.php', 'aaromaley');
+
+        // Razorpay: same verification, but shoppers return to the storefront (see Http/Controllers).
+        $this->app->bind(\Webkul\Razorpay\Http\Controllers\RazorpayController::class, \Aaromaley\Core\Http\Controllers\RazorpayController::class);
+
+        // Admin "Ship": book the parcel with Shiprocket first (see Http/Controllers/Admin/ShipmentController).
+        $this->app->bind(\Webkul\Admin\Http\Controllers\Sales\ShipmentController::class, \Aaromaley\Core\Http\Controllers\Admin\ShipmentController::class);
+    }
+
+    public function boot(): void
+    {
+        // Cash on Delivery that also resolves the cart from a headless API cart token.
+        config(['payment_methods.cashondelivery.class' => CashOnDelivery::class]);
+
+        // Hand-over from the headless storefront's cart to Razorpay's payment page.
+        $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        // Cash-on-delivery fee on top of the delivery charge (after Bagisto has worked out the totals).
+        \Illuminate\Support\Facades\Event::listen('checkout.cart.collect.totals.after', [\Aaromaley\Core\Listeners\CodFee::class, 'handle']);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([HealthCheck::class, BusinessCheck::class, DailyReport::class, Backup::class, CourierSync::class, InstagramSync::class]);
+        }
+
+        // Monitoring, reports and backups (run by the `scheduler` container: php artisan schedule:work).
+        $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
+            $schedule->command('aaromaley:health-check --quiet-ok')->everyFiveMinutes()->withoutOverlapping();
+            $schedule->command('aaromaley:business-check')->everyFifteenMinutes()->withoutOverlapping();
+            $schedule->command('aaromaley:daily-report')->dailyAt('09:00')->timezone('Asia/Kolkata');
+            $schedule->command('aaromaley:courier-sync')->everyThirtyMinutes()->withoutOverlapping();
+            $schedule->command('aaromaley:instagram-sync')->everyFourHours()->withoutOverlapping(20);
+            $schedule->command('aaromaley:instagram-sync --check-token')->dailyAt('10:00')->timezone('Asia/Kolkata');
+            $schedule->command('aaromaley:backup')->dailyAt('02:00')->timezone('Asia/Kolkata')->withoutOverlapping();
+        });
+    }
+}

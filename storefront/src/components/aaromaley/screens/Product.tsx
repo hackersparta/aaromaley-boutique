@@ -1,0 +1,217 @@
+'use client';
+
+import { useEffect, useRef, useState, type FormEvent, type UIEvent } from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { COD_FEE, fmt, FREE_SHIPPING_FROM, offP, ONLINE_DISCOUNT } from '@/lib/format';
+import { productStats, type Stats } from '@/lib/proof';
+import { useStore } from '@/lib/store';
+import type { Product as P } from '@/lib/types';
+import { Go, Icon, ProductCard, ProductImage, TagPill } from '../brand';
+import { Crumbs } from '../layout';
+import { FloatingReel } from '../Reels';
+
+/*
+ * Product page: decide → buy → reassure.
+ * Desktop: photos stacked on the left, details stay in view on the right.
+ * Mobile: swipeable photos (capped so the name and price show in the first screen),
+ * and a buy bar fixed to the bottom.
+ * Order of details: name, rating, price, what's included or sizing, buttons, delivery check,
+ * then the long-form details.
+ */
+const PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: ['Jewellery'], Kurtis: ['Jewellery', 'Co-ords'], 'Co-ords': ['Kurtis', 'Jewellery'], Jewellery: ['Sarees', 'Lehengas'] };
+
+const MAX_QTY = 10;
+
+export default function Product({ product: p }: { product: P }) {
+  const { products, wish, toggleWish, addToCart, setOverlay, go } = useStore();
+  const [shown, setShown] = useState(0);
+  const [pin, setPin] = useState('');
+  type Delivery = { known: boolean; serviceable: boolean; cod: boolean; days_min: number | null; days_max: number | null };
+  const [pinRes, setPinRes] = useState<{ s: 'loading' | 'invalid' | 'ok' | 'none' | 'unknown'; v: string; d?: Delivery } | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [allReviews, setAllReviews] = useState(false);
+  const [qty, setQty] = useState(1);
+  // Real stock left and real units sold in the last 24 hours (never invented).
+  const [stats, setStats] = useState<Stats | null>(null);
+  useEffect(() => {
+    let live = true;
+    setStats(null);
+    productStats([p.id]).then(s => { if (live) setStats(s[p.id] ?? null); });
+    return () => { live = false; };
+  }, [p.id]);
+  const [barOn, setBarOn] = useState(false);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const w = wish.includes(p.id);
+  const imgCount = Math.max(1, p.images.length);
+  const similar = products.filter(x => x.cat === p.cat && x.id !== p.id && x.images.length).slice(0, 8);
+  const pair = products.filter(x => (PAIRS[p.cat] ?? []).includes(x.cat)).slice(0, 4);
+
+  // Desktop: the sticky bar shows once the main buttons have scrolled up out of view.
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setBarOn(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const check = async (e: FormEvent) => {
+    e.preventDefault();
+    const v = pin.trim();
+    if (!/^[1-9]\d{5}$/.test(v)) { setPinRes({ s: 'invalid', v }); return; }
+    setPinRes({ s: 'loading', v });
+    try {
+      const r = await fetch(`/api/aaromaley/delivery?pincode=${v}`, { headers: { Accept: 'application/json' } });
+      const d: Delivery = await r.json();
+      setPinRes({ s: !r.ok || !d.known ? 'unknown' : d.serviceable ? 'ok' : 'none', v, d });
+    } catch { setPinRes({ s: 'unknown', v }); }
+  };
+  const onSwipe = (e: UIEvent<HTMLDivElement>) => { const el = e.currentTarget; setShown(Math.round(el.scrollLeft / el.clientWidth)); };
+  // The bag API takes a quantity, so the stepper's value goes through in one request.
+  const add = async () => { setAdding(true); await addToCart(p, document.getElementById('pdpMain'), qty); setAdding(false); };
+  const buy = async () => { setAdding(true); const ok = await addToCart(p, null, qty); setAdding(false); if (ok) go('checkout'); };
+  const specs: [string, string][] = [
+    ['Fabric', p.fab || '—'],
+    ['Blouse piece', p.cat === 'Sarees' ? 'Unstitched blouse piece included' : '—'],
+    ['Colour', p.tone || '—'],
+    ['Suitable for', p.occ.length ? p.occ.join(', ') : '—'],
+  ];
+  const heart = <button className={`heart-lg ${w ? 'on' : ''}`} aria-label={w ? 'Remove from wishlist' : 'Save to wishlist'} aria-pressed={w} onClick={e => toggleWish(p.id, e.currentTarget)}><Icon n="heart" /></button>;
+  const fit = p.cat === 'Jewellery' ? null : p.cat === 'Sarees'
+    ? 'Comes with an unstitched blouse piece. Want it stitched? We take your measurements on WhatsApp after you order.'
+    : 'We confirm your size on WhatsApp before dispatch. Free size exchange within 7 days.';
+
+  return (
+    <section className="screen" data-screen="product">
+      <div className="wrap">
+        <Crumbs items={[['Home', 'home'], [p.cat, 'shop', p.cat], [p.name]]} />
+        <div className="pdp">
+          <div className="gal-wrap">
+            <div className="gal" onScroll={onSwipe} aria-label={`${p.name} photos`}>
+              {Array.from({ length: imgCount }, (_, v) => (
+                <div key={v} className="gal-img" id={v === 0 ? 'pdpMain' : undefined}><ProductImage p={p} v={v} eager={v === 0} /></div>
+              ))}
+            </div>
+            {imgCount > 1 && <div className="gal-dots" aria-hidden="true">{Array.from({ length: imgCount }, (_, v) => <i key={v} className={v === shown ? 'on' : ''} />)}</div>}
+          </div>
+
+          <div className="info">
+            <div className="info-head">
+              {p.fab && <p className="eyebrow">{p.fab}</p>}
+              <h1>{p.name}</h1>
+              {stats && stats.sold24h >= 2 && <p className="sold24"><span aria-hidden="true">🔥</span> {stats.sold24h} sold in last 24 hours</p>}
+              <p className="muted sm sku">SKU: {p.sku}</p>
+              {p.n > 0 && <a href="#reviews" className="rating"><span className="rpill">{p.r} ★</span><span>{p.n} {p.n === 1 ? 'review' : 'reviews'}</span></a>}
+            </div>
+            <div>
+              {p.tag && <div className="pdp-tags"><TagPill tag={p.tag} /></div>}
+              <div className="pbig"><b>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="off">{offP(p)}% off</span><span className="save-badge">SAVE {fmt(p.mrp - p.price)}</span></> : null}</div>
+              <p className="muted sm">Price includes GST{p.price >= FREE_SHIPPING_FROM ? '. This piece ships free.' : '.'}</p>
+            </div>
+            {p.shortDescription && <p className="info-lede">{p.shortDescription}</p>}
+            {fit && <div className="fit">
+              <div className="lbl"><span>{p.cat === 'Sarees' ? 'Blouse' : 'Size'}</span><button className="link sm" onClick={() => setOverlay('size')}>Size guide</button></div>
+              <p className="sm muted">{fit}</p>
+            </div>}
+            {p.inStock && stats?.left != null && stats.left > 0 && <div className="stock-left" role="status">
+              <p>Please hurry! Only {stats.left} left in stock</p>
+              <div className="stock-bar"><i style={{ width: Math.max(8, Math.min(100, stats.left * 10)) + '%' }} /></div>
+            </div>}
+            {p.inStock && <div className="qty-card soft">
+              <span id="qtyLbl">Quantity</span>
+              <div className="stepper" role="group" aria-labelledby="qtyLbl">
+                <button aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty(q => Math.max(1, q - 1))}><Icon n="minus" s={16} /></button>
+                <output aria-live="polite">{qty}</output>
+                <button aria-label="Increase quantity" disabled={qty >= MAX_QTY} onClick={() => setQty(q => Math.min(MAX_QTY, q + 1))}><Icon n="plus" s={16} /></button>
+              </div>
+            </div>}
+            <div className="cta-row" ref={ctaRef}>
+              <button className="btn btn-wine" disabled={adding || !p.inStock} onClick={add}><Icon n="bag" s={18} /> {p.inStock ? 'Add to bag' : 'Sold out'}</button>
+              <button className="btn btn-line" style={{ color: 'var(--brand)' }} disabled={adding || !p.inStock} onClick={buy}>Buy now</button>
+              {heart}
+            </div>
+            <dl className="spec soft">
+              {specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <p className="pdp-offer"><Icon n="tag" s={16} /><span>Use <b>AAROMALEY10</b> for 10% off your first order.<br /><span className="muted sm">Pay online and save {fmt(ONLINE_DISCOUNT)} · Cash on delivery adds {fmt(COD_FEE)}</span></span></p>
+            {/* Below the buttons, so Add to bag stays in the first screen on a laptop. */}
+            {similar.length > 0 && <div>
+              <div className="lbl"><span>Similar pieces</span></div>
+              <div className="sim" role="list" aria-label="Similar pieces">
+                {similar.map(x => (
+                  <Go key={x.id} to="product" slug={x.slug} className="sim-card" ariaLabel={`${x.name}, ${fmt(x.price)}`}>
+                    <ProductImage p={x} />
+                    <span className="glass"><b>{x.name}</b><span>{fmt(x.price)}</span></span>
+                  </Go>
+                ))}
+              </div>
+            </div>}
+            <div>
+              <div className="lbl">Check delivery to your pincode</div>
+              <form className="pin" onSubmit={check}><label htmlFor="pinIn" className="sr-only">Pincode</label>
+                <input id="pinIn" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} placeholder="6-digit pincode" /><button>Check</button></form>
+              {pinRes && <div className="pin-res" role="status">
+                {pinRes.s === 'loading' && <div className="muted">Checking {pinRes.v}…</div>}
+                {pinRes.s === 'invalid' && <div style={{ color: 'var(--err)' }}>Enter a valid 6-digit Indian pincode.</div>}
+                {pinRes.s === 'none' && <div style={{ color: 'var(--err)' }}>Sorry, we can’t deliver to {pinRes.v} yet. Message us on WhatsApp and we’ll see what we can do.</div>}
+                {(pinRes.s === 'ok' || pinRes.s === 'unknown') && <>
+                  {/* courier transit days + 1–2 days to pack and dispatch; if the courier can't be asked, our general promise */}
+                  <div className="ok-t"><Icon n="truck" s={16} /> Delivered in about {pinRes.s === 'ok' && pinRes.d?.days_min && pinRes.d.days_max ? `${pinRes.d.days_min + 1}–${pinRes.d.days_max + 2}` : '5–7'} working days to {pinRes.v}</div>
+                  {pinRes.s === 'ok' && pinRes.d && !pinRes.d.cod
+                    ? <div><Icon n="cash" s={16} /> Cash on delivery isn’t available here. Pay online with UPI, card or net banking.</div>
+                    : <div><Icon n="cash" s={16} /> Cash on delivery on orders up to ₹10,000 · {fmt(COD_FEE)} fee</div>}
+                  <div><Icon n="refresh" s={16} /> 7-day size exchange</div>
+                </>}
+              </div>}
+            </div>
+            <Accordion type="multiple" defaultValue={['details']} className="pdp-acc">
+              <AccordionItem value="details"><AccordionTrigger>Product details</AccordionTrigger>
+                <AccordionContent><div className="rich" dangerouslySetInnerHTML={{ __html: p.description || '<p>Details coming soon.</p>' }} /></AccordionContent></AccordionItem>
+              <AccordionItem value="care"><AccordionTrigger>Fabric and care</AccordionTrigger><AccordionContent>Dry clean only for the first three washes. Store wrapped in muslin, away from direct sunlight. Refold every few months to protect the zari.</AccordionContent></AccordionItem>
+              <AccordionItem value="ship"><AccordionTrigger>Shipping and exchange</AccordionTrigger><AccordionContent>Ships in 1–2 days from Chennai. Free shipping above ₹1,499, otherwise ₹99. Size exchange within 7 days of delivery.</AccordionContent></AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+
+        {p.n > 0 && <div className="sec reviews" id="reviews">
+          <h2 className="h2">Reviews</h2>
+          <div className="rv-wrap">
+            <div className="rv-sum">
+              <div className="rv-avg">{p.r.toFixed(1)}<span>★</span></div>
+              <p className="muted sm">{p.n} {p.n === 1 ? 'review' : 'reviews'}</p>
+              {[5, 4, 3, 2, 1].map(st => { const c = p.reviews.filter(r => r.rating === st).length; return (
+                <div key={st} className="rv-bar"><span>{st}★</span><i><b style={{ width: `${(c / p.n) * 100}%` }} /></i><span>{c}</span></div>); })}
+            </div>
+            <ul className="rv-list">
+              {(allReviews ? p.reviews : p.reviews.slice(0, 3)).map(r => (
+                <li key={r.id}>
+                  <div className="rv-head"><span className="rpill">{r.rating} ★</span><b>{r.title}</b></div>
+                  <p>{r.comment}</p>
+                  <p className="muted sm">{r.name}, {new Date(r.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                </li>))}
+              {p.reviews.length > 3 && !allReviews && <li><button className="link" onClick={() => setAllReviews(true)}>Show all {p.reviews.length} reviews</button></li>}
+            </ul>
+          </div>
+        </div>}
+
+        {pair.length > 0 && <div className="sec" style={{ paddingTop: 0 }}>
+          <h2 className="h2 sec-title">Pairs well with</h2>
+          <div className="grid4">{pair.map(x => <ProductCard key={x.id} p={x} />)}</div>
+        </div>}
+      </div>
+      <FloatingReel product={p} />
+      {/* Desktop: appears once the main buttons scroll out of view. Phones keep the buy bar below. */}
+      <div className={`pdp-dock ${barOn ? 'on' : ''}`} aria-hidden={!barOn} inert={!barOn}>
+        <span className="dock-th"><ProductImage p={p} /></span>
+        <div className="dock-t"><b>{p.name}</b><span>{fmt(p.price)}{qty > 1 ? `, quantity ${qty}` : ''}</span></div>
+        <button className="btn btn-wine btn-sm" disabled={adding || !p.inStock} onClick={add}>{p.inStock ? 'Add to bag' : 'Sold out'}</button>
+        <button className="btn btn-line btn-sm" disabled={adding || !p.inStock} onClick={buy}>Buy now</button>
+      </div>
+      <div className="pdp-bar">
+        <div className="bar-price"><b>{fmt(p.price)}</b>{p.mrp ? <span><s>{fmt(p.mrp)}</s> {offP(p)}% off</span> : <span>incl. GST</span>}</div>
+        {heart}
+        <button className="btn btn-wine" disabled={adding || !p.inStock} onClick={add}>{p.inStock ? 'Add to bag' : 'Sold out'}</button>
+      </div>
+    </section>
+  );
+}

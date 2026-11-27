@@ -1,0 +1,31 @@
+# Only Aaromaley's own code is tracked. Everything else in /opt/aaromaley is ignored.
+# Passwords and keys live in .env files on the server and are NEVER committed.
+/*
+!/.gitignore
+!/README.md
+!/TASKS.md
+!/docker/
+!/deploy/
+!/custom/
+!/storefront/
+!/logo-work/
+
+/custom/backend/*
+!/custom/backend/packages/
+!/custom/backend/database/
+!/custom/backend/scripts/
+!/custom/backend/.env.example
+
+/logo-work/*
+!/logo-work/*.mjs
+
+# never
+.env*
+!.env.example
+*.bak-*
+*.tgz
+*.log
+*.pem
+node_modules/
+.next/
+*.tsbuildinfo
