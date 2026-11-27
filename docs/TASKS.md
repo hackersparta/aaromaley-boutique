@@ -56,6 +56,51 @@ We'll go through these one by one.
 
 ---
 
+## 🅿️ Conversion ideas from the benchmark (full comparison, 28 Nov 2026)
+
+These follow the order of the shopper's journey. ⭐ = biggest likely effect on sales.
+
+### Bag (cart)
+- **C1 ⭐ "You may also love" in the bag:** 2–4 matching pieces, each with a one-tap **+ Add**.
+- **C2 ⭐ Buy-more-save-more bar:** for example 2 pieces −5%, 3 pieces −10%, shown as a progress bar in the bag. This is a real discount rule in Bagisto. To decide: the % and whether it stacks with AAROMALEY10.
+- **C3 "View all offers"** in the bag: lists the live coupons (AAROMALEY10, ₹22 online discount).
+
+### Product page
+- **C4 ⭐ "Goes well with":** 2 pieces with + Add, placed right under Add to bag. Today "Pairs well with" sits at the very bottom of the page.
+- **C5 ⭐ EMI / pay-later line under the price,** e.g. "or ₹500/month". Uses Razorpay's free Affordability widget, which shows real EMI and pay-later options from Razorpay.
+- **C6 Trust row next to the buttons:** Free shipping above ₹1,499 · Cash on delivery · 7-day exchange · Secure payment.
+- **C7 "Recently viewed"** row at the bottom of the product page, kept in the browser.
+- **C8 "Share" button** for WhatsApp and copy link.
+
+### Homepage
+Ideas H1–H6 above, plus:
+- **C9 ⭐ "New arrivals" grid right under the banner,** with a SHOW MORE button. Products should be the first thing shoppers see.
+- **C10 Two large "spotlight" photo tiles,** e.g. Celebrity collection / Reception ready. These need real photos.
+- **C11 Rotating announcement bar:** several messages in turn, e.g. free shipping · COD · 7-day exchange · AAROMALEY10.
+- **C12 Review count on the homepage,** e.g. "from N reviews". Only once real reviews exist (see C14).
+
+### Category / shop pages
+- **C13 Reels strip at the top of each category page,** reusing our Instagram reels. Reels tagged with that category's SKUs show first.
+
+### After the order
+- **C14 ⭐ Automatic review request:** an email a few days after Shiprocket marks the order delivered, with a link to rate the piece, plus photo upload. This builds real reviews to replace the samples.
+- **C15 Reward points / cashback** on every purchase, to bring customers back. A bigger build; later.
+
+### Checkout
+- **C16 One-click checkout,** where returning shoppers' addresses fill in by phone number: e.g. Razorpay Magic Checkout (the benchmark uses GoKwik). It costs an extra fee per order, so compare prices first.
+
+### Content, when real products are added
+- **C17 Product names like theirs:** colour first, then the collection name, then the fabric, then the occasion, e.g. "Ivory Gold – Sri Lakshmi – Semi Silk Saree | Wedding Wear". This works for search and for scanning.
+- **C18 Named collections in the menu** (like their "Kumudavalli – Pure Kanjivaram") and "Wholesale / bulk orders on WhatsApp" on product pages.
+
+### ❌ Not copying (against India's 2023 dark-pattern rules, or bad for us)
+- The cart countdown "Hurry! Before out of stock 6m". It's a fake timer.
+- Their "N sold in last N hours", which changes on every reload. Ours uses real sales only.
+- "Pre-booking" without a real delivery date.
+- Very long, heavy pages (about 9,700 px with many add-on apps), which slow phones down.
+
+---
+
 ## 🅿️ Phase 3: virtual try-on
 
 - **How it works:** OpenRouter AI, with email OTP sign-in and a consent step.
