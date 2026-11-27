@@ -120,6 +120,7 @@ Ideas H1–H6 above, plus:
 - **EMI line (C5):**
   - Ask Razorpay to enable the **Affordability Widget**: Dashboard → Affordability Widget, or support. The line then shows by itself.
   - Optional: enable **Cardless EMI / Pay Later** in Dashboard → Payment methods. All of them are off today.
+  - **28 Nov 2026:** you enabled these in the dashboard, but Razorpay's API still reports them as off. **Support ticket raised.** When they reply, re-check with me; no code change is needed.
 
 - **Shiprocket go-live:**
   - Say when, and I'll switch booking on.
