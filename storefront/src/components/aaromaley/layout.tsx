@@ -142,8 +142,6 @@ export function Header() {
         </div>
       </div>
     </header>
-    {/* Phones: an always-visible search field under the header; it opens the search sheet. */}
-    <div className="m-search wrap"><button className="search-pill" onClick={() => setOverlay('search')}><Icon n="search" s={18} /><span>Search sarees, lehengas, fabrics…</span></button></div>
   </>);
 }
 

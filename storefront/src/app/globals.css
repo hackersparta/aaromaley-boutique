@@ -641,11 +641,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
 .mm-ft span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .mm-feature:hover b{color:var(--brand)}
 
-/* phones: search field under the header, and the docked tab bar */
-.m-search,.tabbar{display:none}
+/* phones: the docked tab bar (its Search tab opens the search sheet) */
+.tabbar{display:none}
 @media (max-width:900px){
-  .m-search{display:block;padding-block:10px 2px}
-  .m-search .search-pill{width:100%;height:46px;margin:0;background:rgb(255 255 255/.9)}
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgb(255 255 255/.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
   .tabbar>*{display:grid;justify-items:center;align-content:center;gap:3px;height:60px;font-size:11px;font-weight:500;color:var(--muted)}
   .tabbar .ic{color:var(--ink)}
