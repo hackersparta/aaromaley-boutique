@@ -140,9 +140,9 @@ function Collections({ tabs }: { tabs: { key: string; label: string; list: Produ
   );
 }
 
-/** New arrivals: a grid that opens 8 more pieces at a time, up to 24, then points to the full shop list. */
+/** New arrivals: 4 pieces (one row), opening 4 more at a time up to 24, then points to the full shop list. */
 function NewArrivals({ list }: { list: Product[] }) {
-  const [n, setN] = useState(8);
+  const [n, setN] = useState(4);
   const cap = Math.min(list.length, 24);
   if (!list.length) return null;
   return (
@@ -151,7 +151,7 @@ function NewArrivals({ list }: { list: Product[] }) {
       <div className="grid4">{list.slice(0, Math.min(n, cap)).map(p => <ProductCard key={p.id} p={p} />)}</div>
       {(n < cap || list.length > cap) && <div className="more-row">
         {n < cap
-          ? <button className="btn btn-line" onClick={() => setN(v => v + 8)}>Show more</button>
+          ? <button className="btn btn-line" onClick={() => setN(v => v + 4)}>Show more</button>
           : <Go to="shop" cat="All" q="sort=new" className="btn btn-line">View all new arrivals</Go>}
       </div>}
     </div>
