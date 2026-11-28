@@ -38,6 +38,20 @@ class CoreServiceProvider extends ServiceProvider
         // Hand-over from the headless storefront's cart to Razorpay's payment page.
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
 
+        // Guest orders from the headless storefront have no customer name, so every email said "Dear ,".
+        // Take it from the cart's billing address while the order is being created.
+        \Webkul\Sales\Models\Order::creating(function ($order) {
+            if (trim((string) $order->customer_first_name) !== '' || ! $order->cart_id) {
+                return;
+            }
+            $a = \Illuminate\Support\Facades\DB::table('addresses')->where('cart_id', $order->cart_id)
+                ->where('address_type', 'cart_billing')->first(['first_name', 'last_name']);
+            if ($a) {
+                $order->customer_first_name = $a->first_name;
+                $order->customer_last_name = $a->last_name;
+            }
+        });
+
         // Our own copies of some Bagisto shop views (e.g. the order email with the tracking link) win over the core ones.
         $this->app['view']->prependNamespace('shop', __DIR__.'/../Resources/views/shop');
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
