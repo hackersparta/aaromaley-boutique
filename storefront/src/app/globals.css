@@ -869,7 +869,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
   .pdp-dock{display:none}
   .gal{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,5vw,80px))}
   .gal::-webkit-scrollbar{display:none}
-  .gal-img{flex:0 0 100%;scroll-snap-align:start;border-radius:0;box-shadow:none;aspect-ratio:auto;height:min(50svh,125vw)}
+  .gal-img{flex:0 0 100%;scroll-snap-align:start;border-radius:0;box-shadow:none;aspect-ratio:4/5;height:auto} /* same 4:5 shape as the photos: shown whole, never cut */
   .gal-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
   .gal-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}
   .gal-dots i.on{background:var(--ink)}

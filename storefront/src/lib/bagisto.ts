@@ -40,7 +40,7 @@ export async function gql<T = any>(query: string, variables: Record<string, unkn
 const CAT_LABEL: Record<string, string> = { sarees: 'Sarees', lehengas: 'Lehengas', kurtis: 'Kurtis', 'co-ords': 'Co-ords', jewellery: 'Jewellery' };
 
 const PRODUCT_FIELDS = `_id sku name urlKey price specialPrice isSaleable new featured shortDescription description
-  images(first: 4) { edges { node { publicPath position } } }
+  images(first: 12) { edges { node { publicPath position } } }
   categories(first: 5) { edges { node { translation { slug } } } }
   attributeValues(first: 80) { edges { node { value attribute { code } } } }
   reviews(first: 50) { edges { node { _id name title rating comment status createdAt } } }`;
