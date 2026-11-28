@@ -58,6 +58,7 @@ We'll go through these one by one.
 - Stored in two Bagisto image-carousel sections ("Homepage banners - desktop/phone"); the old hero shows until they're published. Preview drafts at /?preview=banners.
 - **29 Nov 2026: banner 1 (Launch sale, desktop) is live**, third version (Gemini, 2000×848) cropped to 1920×735 (67 KB), leaving out Gemini's corner sparkle. An admin upload failed silently because the banner folder was root-owned; fixed, and admin uploads now work. In the admin: Appearance → Themes → Customize → "Homepage banners - desktop (1920x735)" / "- phone (1080x1350)" → image, title (read aloud by screen readers), link → Publish. Tested: tapping it and adding a ₹1,499 piece took ₹149.90 off automatically. Phones show the wide banner until a phone image exists.
 - **Banner 1 phone is live (29 Nov 2026):** 1611×2000 cropped to 1080×1350 (67 KB), leaving out Gemini's sparkle. The banner runs full screen width on desktop and phone.
+- **29 Nov 2026: Winter Sale banner (3 women) is live as banner 1** (→ /shop for now), and New festive collection is banner 2. At your request, banners are **never trimmed**: the desktop slot is now 21:9 (1920×~820) and pictures are shown whole (object-fit contain), so the Gemini sparkle stays. Discounts and the Sale page come when real products and prices are in.
 - 🅿️ **Next banners (agreed 29 Nov 2026):**
   - Banner 1: **Winter Sale, up to 30% off** ("10–30% off on selected sarees"), no end date, emerald and gold.
   - Banner 2: **Buy 2 get 5% off · Buy 3+ get 10% off**.
