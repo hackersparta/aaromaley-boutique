@@ -58,6 +58,11 @@ We'll go through these one by one.
 - Stored in two Bagisto image-carousel sections ("Homepage banners - desktop/phone"); the old hero shows until they're published. Preview drafts at /?preview=banners.
 - **29 Nov 2026: banner 1 (Launch sale, desktop) is live**, third version (Gemini, 2000×848) cropped to 1920×735 (67 KB), leaving out Gemini's corner sparkle. An admin upload failed silently because the banner folder was root-owned; fixed, and admin uploads now work. In the admin: Appearance → Themes → Customize → "Homepage banners - desktop (1920x735)" / "- phone (1080x1350)" → image, title (read aloud by screen readers), link → Publish. Tested: tapping it and adding a ₹1,499 piece took ₹149.90 off automatically. Phones show the wide banner until a phone image exists.
 - **Banner 1 phone is live (29 Nov 2026):** 1611×2000 cropped to 1080×1350 (67 KB), leaving out Gemini's sparkle. The banner runs full screen width on desktop and phone.
+- 🅿️ **Next banners (agreed 29 Nov 2026):**
+  - Banner 1: **Winter Sale, up to 30% off** ("10–30% off on selected sarees"), no end date, emerald and gold.
+  - Banner 2: **Buy 2 get 5% off · Buy 3+ get 10% off**.
+  - Before banner 1 goes live, you set the discounts, I enter them as sale prices and build a Sale page showing only discounted pieces, and the banner links there.
+  - AAROMALEY10 stays and works on every item, sale items included. Multi-buy also works on sale items.
 - ✅ **Banner 2 (New festive collection → /shop) live, 29 Nov 2026:** desktop 1914×822 → 1920×735 (118 KB), phone 1122×1402 → 1080×1350 (140 KB). Both banners now rotate every 5 s. H5 done. Put them in the project folder; I crop, compress and publish them. Admin self-upload still to be checked while you're signed in to Admin → Appearance → Themes.
 - **How:** the banner gets two images: a wide landscape one for computers (about 1920×800) and a tall one for phones (about 1080×1350). The website picks the right one by screen size, so phones don't download the large desktop image.
 - You would upload both from the admin, and could change the banner later without me.
