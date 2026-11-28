@@ -669,13 +669,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
 .h-hero-photo{position:relative;overflow:hidden;background:var(--sand)}
 .h-hero-photo .pimg{animation:settle 1.8s var(--ease) both}
 @keyframes settle{from{opacity:0;transform:scale(1.06)}}
-.trust{list-style:none;margin:14px 0 0;padding:16px 28px;display:flex;justify-content:space-between;gap:12px 28px;font-size:14px;color:var(--ink);background:var(--soft-bg);border:1px solid var(--soft-line);border-radius:var(--r-md);box-shadow:var(--soft-shadow)}
+.trust{margin:14px 0 0;padding:16px 28px;font-size:14px;color:var(--ink);background:var(--soft-bg);border:1px solid var(--soft-line);border-radius:var(--r-md);box-shadow:var(--soft-shadow);overflow:hidden}
+.trust-track{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:12px 28px}
+.trust .dup{display:none}
 .trust li{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .trust .ic{color:var(--brand)}
+/* Narrower screens: the trust row runs sideways on a loop; touch or hover pauses it. */
 @media (max-width:1180px){
-  .trust{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;justify-content:flex-start;padding:13px 18px}
-  .trust::-webkit-scrollbar{display:none}
-  .trust li{scroll-snap-align:start;font-size:13.5px}
+  .trust{padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .trust-track{width:max-content;justify-content:flex-start;gap:0;animation:trustRun 26s linear infinite}
+  .trust li{font-size:13.5px;padding:0 22px}
+  .trust .dup{display:flex}
+  .trust:hover .trust-track,.trust:active .trust-track{animation-play-state:paused}
+}
+@keyframes trustRun{to{transform:translateX(-50%)}}
+@media (max-width:1180px) and (prefers-reduced-motion:reduce){
+  .trust{overflow-x:auto;scrollbar-width:none}
+  .trust-track{animation:none}
+  .trust .dup{display:none}
 }
 
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,2.6vw,32px)}

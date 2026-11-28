@@ -173,9 +173,13 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
           </div>
           <div className="h-hero-photo">{hero && <ProductImage p={hero} eager />}</div>
         </div>}
-        <ul className="trust" aria-label="Shopping with Aaromaley">
-          {TRUST.map(([ic, t]) => <li key={ic}><Icon n={ic} s={20} />{t}</li>)}
-        </ul>
+        {/* On narrower screens the row runs sideways on a loop (the second copy only fills the loop). */}
+        <div className="trust" role="region" aria-label="Shopping with Aaromaley">
+          <ul className="trust-track">
+            {TRUST.map(([ic, t]) => <li key={ic}><Icon n={ic} s={20} />{t}</li>)}
+            {TRUST.map(([ic, t]) => <li key={"dup-" + ic} className="dup" aria-hidden="true"><Icon n={ic} s={20} />{t}</li>)}
+          </ul>
+        </div>
       </div>
 
       <NewArrivals list={data.fresh} />
