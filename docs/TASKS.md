@@ -125,8 +125,8 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 ### When ads or social selling start
 - **T7 Meta Pixel + Conversions API:** for Instagram and Facebook ads.
 - **T8 Instagram / Facebook Shop:** tag products in reels and posts. Uses the T3 product feed.
-- **T9 Uptime alert (free UptimeRobot):** email if the site goes down.
-- **T10 Bing Webmaster Tools:** import from Search Console.
+- ✅ **T9 Uptime alert (done 28 Nov 2026):** UptimeRobot checks every 5 minutes: home, /admin (→ /admin/login), /login and /search (→ /shop); all return 200.
+- ✅ **T10 Bing Webmaster Tools (done 28 Nov 2026):** imported from Search Console. You still need to submit the sitemap there (Sitemaps → https://aaromaleyboutique.com/sitemap.xml).
 - **T11 Cookie and tracking notice, plus a privacy policy update:** expected under the DPDP Act 2023 once trackers are added. Do it together with T1/T5/T7.
 - **T12 WhatsApp order updates (WhatsApp Business API):** "shipped" and "delivered" messages. Paid per message; later.
 
