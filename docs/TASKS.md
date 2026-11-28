@@ -105,7 +105,8 @@ Ideas H1–H6 above, plus:
 
 ### Category / shop pages
 - **Reels rule (agreed 28 Nov 2026):** every Instagram video shows in the homepage row with no tag needed. A product page shows a reel only when its caption has that exact product's SKU (e.g. AAR-035). Linking stays in the caption, not the admin panel. `#nosite` keeps a video off the site. The homepage row shows every reel on the server; the server keeps the newest **100** videos (about 10 MB each, INSTAGRAM_KEEP_REELS), and the sync reads Instagram page by page until it has 100. Older ones drop off automatically.
-- **C13 Reels strip at the top of each category page,** reusing our Instagram reels. Reels tagged with that category's SKUs show first.
+- ✅ **C13 Reels strip at the top of each category page (done 29 Nov 2026):** a "Watch and buy" row under the shop banner on /shop and every category page; reels of that category's pieces come first.
+- ✅ **Reel inside the product photos (done 29 Nov 2026):** when a reel's caption has the product's SKU, it's the last slide of the product gallery ("▶ Watch the reel" label, plays silently on screen, tap for full screen with sound). The floating corner reel stays. Not seen live yet: no reel has a SKU in its caption (the AAR-035 reel hadn't reached Instagram's feed on 29 Nov).
 
 ### After the order
 - **C14 ⭐ Automatic review request:** an email a few days after Shiprocket marks the order delivered, with a link to rate the piece, plus photo upload. This builds real reviews to replace the samples.
