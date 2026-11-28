@@ -126,7 +126,8 @@ function mapCart(c: any): Cart {
   const lines: CartLine[] = (c.items?.edges ?? []).map((e: any) => {
     const n = e.node;
     let image: string | null = null;
-    try { image = JSON.parse(n.baseImage ?? 'null')?.medium_image_url ?? null; } catch { /* no image */ }
+    // The full photo, not Bagisto's 'medium' one, which is a square crop that cuts off heads in portrait photos.
+    try { const b = JSON.parse(n.baseImage ?? 'null'); image = b?.original_image_url ?? b?.medium_image_url ?? null; } catch { /* no image */ }
     // Bagisto builds this URL from the server-to-server host (e.g. https://web/cache/...); keep only the path so browsers load it from our domain.
     if (image) { try { const u = new URL(image); image = u.pathname + u.search; } catch { /* already a path */ } }
     return { itemId: n._id, productId: n.productId, slug: n.productUrlKey, name: n.name, sku: n.sku, qty: n.quantity, unitPrice: n.priceInclTax, lineTotal: n.totalInclTax, image };

@@ -1170,3 +1170,6 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .gal-reel-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 /* C13: "Watch and buy" reels row at the top of the shop and category pages. */
 .shop-reels{margin:clamp(18px,2.4vw,28px) 0 6px}
+
+/* Small product thumbnails (bag, checkout, order placed, search): keep the top of portrait photos (faces) in view. */
+.th .pimg{object-position:50% 15%}
