@@ -42,12 +42,41 @@ const CATEGORY_TILES: [label: string, cat: string][] = [
   ['Sarees', 'Sarees'], ['Lehengas', 'Lehengas'], ['Kurtis and sets', 'Kurtis'], ['Co-ords', 'Co-ords'], ['Jewellery', 'Jewellery'],
 ];
 // H2: price bands, the same ceilings as the header's "Shop by price" menu (PRICE_BANDS 2,999 / 4,999 / 9,999).
-const PRICE_TILES: { top: string; amount: string; min?: number; max?: number }[] = [
-  { top: 'Under', amount: '₹2,999', max: 2999 },
-  { top: '₹3,000 to', amount: '₹4,999', min: 3000, max: 4999 },
-  { top: '₹5,000 to', amount: '₹9,999', min: 5000, max: 9999 },
-  { top: '₹10,000', amount: '& above', min: 10000 },
+const PRICE_TILES: { label: string; min?: number; max?: number }[] = [
+  { label: 'Under ₹2,999', max: 2999 },
+  { label: '₹3,000 – ₹4,999', min: 3000, max: 4999 },
+  { label: '₹5,000 – ₹9,999', min: 5000, max: 9999 },
+  { label: '₹10,000 & above', min: 10000 },
 ];
+type PriceTileData = { label: string; q: string; n: number; items: Product[] };
+
+/**
+ * H2 price tile: a photo tile that fades through up to five real pieces from its price range, one every 3 s.
+ * Each tile starts at a different moment; it pauses under a finger or mouse and stays still for reduced motion.
+ */
+function PriceTile({ t, delay }: { t: PriceTileData; delay: number }) {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const n = t.items.length;
+  useEffect(() => {
+    if (n < 2 || hold || RM) return;
+    let every: number | undefined;
+    const start = window.setTimeout(() => {
+      setI(k => (k + 1) % n);
+      every = window.setInterval(() => setI(k => (k + 1) % n), 3000);
+    }, delay);
+    return () => { window.clearTimeout(start); window.clearInterval(every); };
+  }, [n, hold, delay]);
+  return (
+    <div className="price-cell" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+      onTouchStart={() => setHold(true)} onTouchEnd={() => setHold(false)}>
+      <Go to="shop" cat="All" q={t.q} className="occ-tile price-tile" ariaLabel={`${t.label}, ${pieces(t.n)}`}>
+        {t.items.map((p, k) => <span key={p.id} className={`pt-img ${k === i ? 'on' : ''}`} aria-hidden="true"><ProductImage p={p} /></span>)}
+        <span className="glass"><b>{t.label}</b><span>{pieces(t.n)}</span></span>
+      </Go>
+    </div>
+  );
+}
 const score = (p: Product) => p.n * p.r;
 
 /** Section title on the page surface, a short zari rule under it, and an optional link or controls on the right. */
@@ -153,11 +182,14 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       const list = products.filter(p => p.cat === cat);
       return { label, cat, n: list.length, p: take(undefined, list) };
     }).filter(c => c.n > 0);
-    const prices = PRICE_TILES.map(t => ({
-      ...t,
-      n: products.filter(p => p.price >= (t.min ?? 0) && p.price <= (t.max ?? Infinity)).length,
-      q: [t.min ? `min=${t.min}` : '', t.max ? `max=${t.max}` : ''].filter(Boolean).join('&'),
-    })).filter(t => t.n > 0);
+    // Up to five best-rated pieces per band with photos, preferring ones not already shown in the tiles above.
+    const prices: PriceTileData[] = PRICE_TILES.map(t => {
+      const list = products.filter(p => p.price >= (t.min ?? 0) && p.price <= (t.max ?? Infinity));
+      const ranked = list.filter(p => p.images.length).sort((a, b) => score(b) - score(a));
+      const items = [...ranked.filter(p => !used.has(p.id)), ...ranked.filter(p => used.has(p.id))].slice(0, 5);
+      if (items[0]) used.add(items[0].id);
+      return { label: t.label, n: list.length, items, q: [t.min ? `min=${t.min}` : '', t.max ? `max=${t.max}` : ''].filter(Boolean).join('&') };
+    }).filter(t => t.n > 0);
     const occasions = OCCASION_TILES.map(t => {
       const list = t.occ ? products.filter(p => p.occ.includes(t.occ!)) : t.pick ? t.pick(products) : products;
       return { ...t, n: list.length, p: take(products.find(p => p.sku === t.sku && p.images.length), list) };
@@ -219,13 +251,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       {data.prices.length > 0 && <div className="sec wrap">
         <SecHead title="Shop by price" side={<Go to="shop" cat="All" q="sort=low" className="link">View all</Go>} />
         <div className="price-tiles">
-          {data.prices.map(t => (
-            <Go key={t.amount + t.top} to="shop" cat="All" q={t.q} className="price-tile" ariaLabel={`${t.top} ${t.amount}, ${pieces(t.n)}`}>
-              <span className="pt-top">{t.top}</span>
-              <span className="pt-amt">{t.amount}</span>
-              <span className="pt-n">{pieces(t.n)}</span>
-            </Go>
-          ))}
+          {data.prices.map((t, k) => <PriceTile key={t.label} t={t} delay={800 + k * 750} />)}
         </div>
       </div>}
 
