@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type UIEvent } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { COD_FEE, fmt, FREE_SHIPPING_FROM, offP, ONLINE_DISCOUNT } from '@/lib/format';
+import { COD_FEE, fmt, FREE_SHIPPING_FROM, ONLINE_DISCOUNT } from '@/lib/format';
 import { pushRecent } from '@/lib/recent';
 import { productStats, type Stats } from '@/lib/proof';
 import { useStore } from '@/lib/store';
@@ -130,7 +130,7 @@ export default function Product({ product: p }: { product: P }) {
             </div>
             <div>
               {p.tag && <div className="pdp-tags"><TagPill tag={p.tag} /></div>}
-              <div className="pbig"><b>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="off">{offP(p)}% off</span><span className="save-badge">SAVE {fmt(p.mrp - p.price)}</span></> : null}</div>
+              <div className="pbig"><b>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="save-badge">Save {fmt(p.mrp - p.price)}</span></> : null}</div>
               <p className="muted sm">Price includes GST{p.price >= FREE_SHIPPING_FROM ? '. This piece ships free.' : '.'}</p>
               {p.inStock && p.price >= 1000 && <Affordability amount={p.price} />}
             </div>
@@ -261,7 +261,7 @@ export default function Product({ product: p }: { product: P }) {
         <button className="btn btn-line btn-sm" disabled={adding || !p.inStock} onClick={buy}>Buy now</button>
       </div>
       <div className="pdp-bar">
-        <div className="bar-price"><b>{fmt(p.price)}</b>{p.mrp ? <span><s>{fmt(p.mrp)}</s> {offP(p)}% off</span> : <span>incl. GST</span>}</div>
+        <div className="bar-price"><b>{fmt(p.price)}</b>{p.mrp ? <span><s>{fmt(p.mrp)}</s> <em className="bar-save">Save {fmt(p.mrp - p.price)}</em></span> : <span>incl. GST</span>}</div>
         {heart}
         <button className="btn btn-wine" disabled={adding || !p.inStock} onClick={add}>{p.inStock ? 'Add to bag' : 'Sold out'}</button>
       </div>

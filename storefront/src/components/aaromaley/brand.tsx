@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
-import { fmt, offP } from '@/lib/format';
+import { fmt } from '@/lib/format';
 import { MARK_SVG } from '@/lib/mark';
 import { pathFor, useStore } from '@/lib/store';
 import type { Product } from '@/lib/types';
@@ -90,7 +90,7 @@ export function Price({ p, qty = 1 }: { p: Product; qty?: number }) {
   return (
     <div className="price">
       {fmt(p.price * qty)}
-      {p.mrp ? <><s>{fmt(p.mrp * qty)}</s><span className="off">{offP(p)}% off</span></> : null}
+      {p.mrp ? <><s>{fmt(p.mrp * qty)}</s><span className="save-badge">Save {fmt((p.mrp - p.price) * qty)}</span></> : null}
     </div>
   );
 }

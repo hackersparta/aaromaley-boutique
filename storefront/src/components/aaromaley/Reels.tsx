@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject, type TouchEvent } from 'react';
-import { fmt, offP } from '@/lib/format';
+import { fmt } from '@/lib/format';
 import { canAutoplay, fetchReels, type Reel } from '@/lib/reels';
 import { RM, useStore } from '@/lib/store';
 import type { Product } from '@/lib/types';
@@ -39,7 +39,7 @@ function ProductMini({ p, onNavigate }: { p: Product; onNavigate?: () => void })
   return (
     <Go to="product" slug={p.slug} className="reel-prod" ariaLabel={`${p.name}, ${fmt(p.price)}`} onNavigate={onNavigate}>
       <span className="reel-prod-th"><ProductImage p={p} /></span>
-      <span className="reel-prod-t"><b>{p.name}</b><span>{fmt(p.price)}{p.mrp ? <> <s>{fmt(p.mrp)}</s> <em>{offP(p)}% off</em></> : null}</span></span>
+      <span className="reel-prod-t"><b>{p.name}</b><span>{fmt(p.price)}{p.mrp ? <> <s>{fmt(p.mrp)}</s> <em>Save {fmt(p.mrp - p.price)}</em></> : null}</span></span>
     </Go>
   );
 }
