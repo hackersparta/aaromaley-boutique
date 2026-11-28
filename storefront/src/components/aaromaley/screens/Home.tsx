@@ -163,8 +163,9 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
 
   return (
     <section className="screen" data-screen="home">
+      {banners.length > 0 && <HeroSlider banners={banners} />}
       <div className="wrap h-top">
-        {banners.length > 0 ? <HeroSlider banners={banners} /> : <div className="h-hero">
+        {banners.length === 0 && <div className="h-hero">
           <div className="h-hero-text">
             <h1><span>Wear elegance.</span><span className="gold-line">Live grace.</span></h1>
             <p>Handwoven silks, festive kurtis and bridal lehengas, chosen from master weavers across India.</p>
