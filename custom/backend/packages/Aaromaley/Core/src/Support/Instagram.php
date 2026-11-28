@@ -40,6 +40,44 @@ class Instagram
     }
 
     /**
+     * The newest $want videos/reels, newest first. Reads the post list page by page (50 posts a page, photos
+     * included) until it has enough videos or runs out of posts; at most $maxPages pages per run.
+     *
+     * @return array<int, array<string, mixed>>
+     *
+     * @throws \RuntimeException with Meta's error message (nothing is returned half-read)
+     */
+    public function videos(int $want, int $maxPages = 10): array
+    {
+        $out = [];
+        $url = self::GRAPH.'/'.config('aaromaley.instagram.account_id').'/media';
+        $query = [
+            'fields'       => 'id,media_type,media_product_type,caption,permalink,timestamp,thumbnail_url,media_url',
+            'limit'        => 50,
+            'access_token' => config('aaromaley.instagram.token'),
+        ];
+
+        for ($page = 0; $page < $maxPages && $url; $page++) {
+            $r = Http::timeout(30)->retry(2, 2000, throw: false)->get($url, $query);
+            if (! $r->successful()) {
+                throw new \RuntimeException($this->reason($r));
+            }
+            foreach ($r->json('data') ?? [] as $m) {
+                if (($m['media_product_type'] ?? '') === 'REELS' || ($m['media_type'] ?? '') === 'VIDEO') {
+                    $out[] = $m;
+                }
+            }
+            if (count($out) >= $want) {
+                break;
+            }
+            $url = $r->json('paging.next');   // already carries the fields, limit and token
+            $query = [];
+        }
+
+        return array_slice($out, 0, $want);
+    }
+
+    /**
      * Token health from Meta's debug_token: is_valid, expires_at (0 = never), data_access_expires_at.
      *
      * @return array<string, mixed>|null null when the app id/secret are missing

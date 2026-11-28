@@ -247,7 +247,7 @@ class StorefrontController
             $all = array_values(array_filter($all, fn ($r) => in_array($pid, $r['productIds'], true)));
         }
 
-        $limit = max(1, min(20, (int) $request->query('limit', 10)));
+        $limit = max(1, min(100, (int) $request->query('limit', 10)));
 
         return response()->json(array_slice($all, 0, $limit))->header('Cache-Control', 'public, max-age=60');
     }

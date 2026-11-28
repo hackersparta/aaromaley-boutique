@@ -10,7 +10,7 @@ import { Go, Icon, ProductImage } from './brand';
 
 /*
  * Instagram reels, pulled onto our server automatically (nothing is uploaded by hand):
- *  - WatchAndBuy: the homepage row. Cards play silently while on screen; ‹ › scroll the row.
+ *  - WatchAndBuy: the homepage row with every reel on the server (newest 100). Cards play silently while on screen; ‹ › scroll the row.
  *  - ReelPlayer: full-screen player with sound, ‹ › (or swipe) for the previous/next reel, and the
  *    product from the caption's SKU with Add to bag.
  *  - FloatingReel: a small reel in the corner of a product page, only when a reel's caption has that product's SKU.
@@ -67,7 +67,7 @@ export function WatchAndBuy({ renderHead }: { renderHead: (side: ReactNode) => R
   const [open, setOpen] = useState<number | null>(null);
   const row = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
-  useEffect(() => { let live = true; fetchReels({ limit: 10 }).then(l => { if (live) setReels(l); }); return () => { live = false; }; }, []);
+  useEffect(() => { let live = true; fetchReels({ limit: 100 }).then(l => { if (live) setReels(l); }); return () => { live = false; }; }, []);
   const sync = () => {
     const el = row.current; if (!el) return;
     setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });

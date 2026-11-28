@@ -54,7 +54,7 @@ class InstagramSync extends Command
     protected function sync(Instagram $ig, Notifier $notify): int
     {
         try {
-            $media = $ig->media(50);
+            $media = $ig->videos(max(1, (int) config('aaromaley.instagram.keep', 100)));
         } catch (\Throwable $e) {
             $notify->alert('instagram-sync', Notifier::WARNING, 'Instagram reels are not updating',
                 "The website could not read your Instagram reels.\nMeta said: {$e->getMessage()}\n\nThe reels already on the website stay as they are.");
@@ -63,7 +63,7 @@ class InstagramSync extends Command
             return self::FAILURE;
         }
 
-        $keep = max(1, (int) config('aaromaley.instagram.keep', 20));
+        $keep = max(1, (int) config('aaromaley.instagram.keep', 100));
         $reels = array_slice(array_values(array_filter($media, fn ($m) => ($m['media_product_type'] ?? '') === 'REELS'
             || ($m['media_type'] ?? '') === 'VIDEO')), 0, $keep);
 

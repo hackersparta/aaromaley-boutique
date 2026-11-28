@@ -50,7 +50,7 @@ return [
         'app_secret' => env('META_APP_SECRET'),
         'account_id' => env('INSTAGRAM_ACCOUNT_ID'),
         'token'      => env('INSTAGRAM_ACCESS_TOKEN'),
-        'keep'       => (int) env('INSTAGRAM_KEEP_REELS', 20), // newest reels kept on the server
+        'keep'       => (int) env('INSTAGRAM_KEEP_REELS', 100), // newest reels kept on the server (about 10 MB each)
     ],
 
     'alerts' => [
