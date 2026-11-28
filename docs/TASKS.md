@@ -115,7 +115,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 
 ### ⭐ Must-haves
 - ✅ **T1 Microsoft Clarity (done 28 Nov 2026):** project zkpdpdfuyy is live on every page. Checkout, sign-in, account, tracking, order-success and review screens are masked. With it, part of **T11**: a cookie notice (OK / No thanks; Clarity stays cookie-free until OK) and a privacy policy section "Cookies and site analytics".
-- **T2 Google Search Console:** verify the domain and submit the sitemap. ⏳ Needed from you: one DNS TXT record in Hostinger (I give the exact line).
+- ✅ **T2 Google Search Console (verified 28 Nov 2026):** Domain property aaromaleyboutique.com, verified by a DNS TXT record in Hostinger (keep that record). Sitemap: 50 pages, all load. ⏳ You: submit `sitemap.xml` under Sitemaps. Open idea: add canonical tags to pages (none today).
 - **T3 Google Merchant Center (free product listings):** products in Google Shopping and image results. I build an automatic product feed and add shipping and return details to each product. ⏳ Needed from you: a Merchant Center account and business details.
 - **T4 Google Business Profile:** Google Maps listing with phone, photos and Google reviews. ⏳ Needed from you: create it at business.google.com and complete Google's address verification.
 - **T5 Google Analytics 4 with sales tracking:** visitors, sources (Instagram, Google, WhatsApp), and view → add to bag → checkout → purchase. ⏳ Needed from you: a GA4 measurement ID.
