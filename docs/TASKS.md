@@ -51,7 +51,12 @@ We'll go through these one by one.
 - A collection page plus a homepage tile, like the benchmark's "Celebrity collection".
 - To decide: whether you have real celebrity or influencer photos and permission to use them. We must not use anyone's photo or name without permission.
 
-### H5. Separate main banner for desktop and mobile
+### H5. Separate main banner for desktop and mobile — 🔨 slider built 28 Nov 2026, ⏳ waiting for your images
+- Built and tested with stand-in images: 2 banners, a new one every 5 s (pauses on touch/hover; still for reduced motion), dots, swipe. Phones load only the phone image.
+- Decided: **text inside the image** (not written by the site). Banner 1 = Launch sale, 10% off your first order (no coupon code on it), small line "Wear elegance. Live grace."; banner 2 = New festive collection → /shop.
+- Sizes: desktop **1920×735**, phone **1080×1350**. Banner 1 links to /shop?offer=AAROMALEY10, which applies the code after the first add to bag.
+- Stored in two Bagisto image-carousel sections ("Homepage banners - desktop/phone"); the old hero shows until they're published. Preview drafts at /?preview=banners.
+- ⏳ Send the 4 images (put them in the project folder); I crop, compress and publish them. Admin self-upload still to be checked while you're signed in to Admin → Appearance → Themes.
 - **How:** the banner gets two images: a wide landscape one for computers (about 1920×800) and a tall one for phones (about 1080×1350). The website picks the right one by screen size, so phones don't download the large desktop image.
 - You would upload both from the admin, and could change the banner later without me.
 - To decide: whether one banner or a slider of several, and whether each banner has its own button and link.
