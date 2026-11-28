@@ -8,6 +8,7 @@ use Aaromaley\Core\Console\CourierSync;
 use Aaromaley\Core\Console\DailyReport;
 use Aaromaley\Core\Console\HealthCheck;
 use Aaromaley\Core\Console\InstagramSync;
+use Aaromaley\Core\Console\ReviewRequests;
 use Aaromaley\Core\Payment\CashOnDelivery;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
@@ -42,7 +43,7 @@ class CoreServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Event::listen('checkout.cart.collect.totals.after', [\Aaromaley\Core\Listeners\CodFee::class, 'handle']);
 
         if ($this->app->runningInConsole()) {
-            $this->commands([HealthCheck::class, BusinessCheck::class, DailyReport::class, Backup::class, CourierSync::class, InstagramSync::class]);
+            $this->commands([HealthCheck::class, BusinessCheck::class, DailyReport::class, Backup::class, CourierSync::class, InstagramSync::class, ReviewRequests::class]);
         }
 
         // Monitoring, reports and backups (run by the `scheduler` container: php artisan schedule:work).
@@ -53,6 +54,7 @@ class CoreServiceProvider extends ServiceProvider
             $schedule->command('aaromaley:courier-sync')->everyThirtyMinutes()->withoutOverlapping();
             $schedule->command('aaromaley:instagram-sync')->everyFourHours()->withoutOverlapping(20);
             $schedule->command('aaromaley:instagram-sync --check-token')->dailyAt('10:00')->timezone('Asia/Kolkata');
+            $schedule->command('aaromaley:review-requests')->dailyAt('11:00')->timezone('Asia/Kolkata')->withoutOverlapping();
             $schedule->command('aaromaley:backup')->dailyAt('02:00')->timezone('Asia/Kolkata')->withoutOverlapping();
         });
     }

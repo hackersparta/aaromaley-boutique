@@ -33,6 +33,14 @@ export default function Product({ product: p }: { product: P }) {
   const [pinRes, setPinRes] = useState<{ s: 'loading' | 'invalid' | 'ok' | 'none' | 'unknown'; v: string; d?: Delivery } | null>(null);
   const [adding, setAdding] = useState(false);
   const [allReviews, setAllReviews] = useState(false);
+  // Customers' photos on approved reviews (sent from the "rate your purchase" page).
+  const [rvPhotos, setRvPhotos] = useState<Record<string, string[]>>({});
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/aaromaley/review-photos?product=${p.id}`, { headers: { Accept: 'application/json' } })
+      .then(r => (r.ok ? r.json() : {})).then(j => { if (live) setRvPhotos(j); }).catch(() => {});
+    return () => { live = false; };
+  }, [p.id]);
   const [qty, setQty] = useState(1);
   // Real stock left and real units sold in the last 24 hours (never invented).
   const [stats, setStats] = useState<Stats | null>(null);
@@ -215,6 +223,9 @@ export default function Product({ product: p }: { product: P }) {
                 <li key={r.id}>
                   <div className="rv-head"><span className="rpill">{r.rating} ★</span><b>{r.title}</b></div>
                   <p>{r.comment}</p>
+                  {(rvPhotos[r.id] ?? []).length > 0 && <div className="rv-photos">{rvPhotos[r.id].map((u, k) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer"><img src={u} alt={`Customer photo ${k + 1} from ${r.name}`} loading="lazy" /></a>))}</div>}
                   <p className="muted sm">{r.name}, {new Date(r.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                 </li>))}
               {p.reviews.length > 3 && !allReviews && <li><button className="link" onClick={() => setAllReviews(true)}>Show all {p.reviews.length} reviews</button></li>}

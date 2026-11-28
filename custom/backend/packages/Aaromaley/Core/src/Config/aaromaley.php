@@ -36,6 +36,14 @@ return [
         'package'         => ['length' => 30, 'breadth' => 25, 'height' => 5], // cm
     ],
 
+    // "Rate your purchase" emails (Console/ReviewRequests, daily 11:00 IST). Orders placed before send_from are skipped.
+    'reviews' => [
+        'enabled'                => filter_var(env('AAROMALEY_REVIEW_EMAILS', true), FILTER_VALIDATE_BOOLEAN),
+        'days_after_delivery'    => (int) env('AAROMALEY_REVIEW_DAYS', 3),        // after Shiprocket says delivered
+        'days_after_manual_ship' => (int) env('AAROMALEY_REVIEW_MANUAL_DAYS', 8), // shipped by hand: no delivery scan
+        'send_from'              => env('AAROMALEY_REVIEW_FROM', '2026-11-28 00:00:00'),
+    ],
+
     // Instagram reels on the website (Facebook Page token; secrets live in .env.production).
     'instagram' => [
         'app_id'     => env('META_APP_ID'),

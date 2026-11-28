@@ -49,6 +49,14 @@ Route::get('api/aaromaley/tracking', [CourierController::class, 'tracking'])
     ->middleware('throttle:60,1')
     ->name('aaromaley.tracking');
 
+// "Rate your purchase": review page data and submission (token from the email), and approved review photos.
+Route::get('api/aaromaley/review/{token}', [\Aaromaley\Core\Http\Controllers\ReviewController::class, 'show'])
+    ->middleware('throttle:60,1')->where('token', '[A-Za-z0-9]{20,64}')->name('aaromaley.review.show');
+Route::post('api/aaromaley/review/{token}', [\Aaromaley\Core\Http\Controllers\ReviewController::class, 'store'])
+    ->middleware('throttle:20,1')->where('token', '[A-Za-z0-9]{20,64}')->name('aaromaley.review.store');
+Route::get('api/aaromaley/review-photos', [\Aaromaley\Core\Http\Controllers\ReviewController::class, 'photos'])
+    ->middleware('throttle:120,1')->name('aaromaley.review.photos');
+
 // Guest order tracking: order number + checkout mobile number. Tight limit against guessing.
 Route::post('api/aaromaley/track-order', [CourierController::class, 'guestTrack'])
     ->middleware('throttle:8,1')
