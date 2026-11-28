@@ -112,6 +112,7 @@ Ideas H1–H6 above, plus:
 
 Today the site has no tracking at all. Product pages already tell Google the name, price, SKU and stock.
 Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Google's verification takes days).
+**Decision 28 Nov 2026: T3 and T4 go last.** Do them only once the site has real products, real photos and real reviews, so Google doesn't suspend the accounts. Before applying, check against Google's rules: contact details, return/shipping policies and the business address must match everywhere, and there must be no sample products or reviews.
 
 ### ⭐ Must-haves
 - ✅ **T1 Microsoft Clarity (done 28 Nov 2026):** project zkpdpdfuyy is live on every page. Checkout, sign-in, account, tracking, order-success and review screens are masked. With it, part of **T11**: a cookie notice (OK / No thanks; Clarity stays cookie-free until OK) and a privacy policy section "Cookies and site analytics".
