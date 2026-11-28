@@ -1146,3 +1146,19 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
   .hb.has-m{aspect-ratio:1080/1346}
 }
 @media (prefers-reduced-motion:reduce){.hb-slide,.hb-slide.on{transition:none}}
+
+/* H1 Shop by category: five photo tiles in a row; on phones a sideways row you swipe. */
+.cat-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+@media (max-width:900px){
+  .cat-tiles{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .cat-tiles::-webkit-scrollbar{display:none}
+  .cat-tiles .occ-tile{scroll-snap-align:start;aspect-ratio:3/4}
+}
+/* H2 Shop by price: emerald cards with gold lettering (no photos). */
+.price-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.price-tile{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:clamp(130px,14vw,180px);padding:18px 12px;border-radius:var(--r-md);background:var(--brand);color:var(--cream);text-align:center;box-shadow:var(--soft-shadow);border:1px solid rgb(201 160 74/.55);outline:1px solid rgb(201 160 74/.35);outline-offset:-8px;transition:transform .3s var(--ease),background .3s}
+.pt-top{font:500 clamp(12px,1vw,14px)/1.2 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pt-amt{font:500 clamp(26px,2.6vw,40px)/1.05 var(--f-d);color:var(--cream)}
+.pt-n{font-size:12.5px;opacity:.75}
+@media (hover:hover){.price-tile:hover{transform:translateY(-3px);background:var(--wine)}}
+@media (max-width:900px){.price-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

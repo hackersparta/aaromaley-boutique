@@ -50,8 +50,8 @@ export function fabricGroups(products: Product[]): FabricGroup[] {
 export const topPiece = (list: Product[]) => list.filter(p => p.images.length).sort((a, b) => b.n * b.r - a.n * a.r)[0];
 export const pieces = (n: number) => `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 
-/** Shop filters read from the URL: ?occasion=Wedding,Festive&fabric=Linen&max=4999&sort=low */
-export type ShopParams = { occasion: string[]; fabric: string[]; max: number | null; sort: string; q: string; key: string };
+/** Shop filters read from the URL: ?occasion=Wedding,Festive&fabric=Linen&min=3000&max=4999&sort=low */
+export type ShopParams = { occasion: string[]; fabric: string[]; min: number | null; max: number | null; sort: string; q: string; key: string };
 
 export function parseShopParams(sp: Record<string, string | string[] | undefined>): ShopParams {
   const one = (k: string) => { const v = sp[k]; return (Array.isArray(v) ? v[0] : v) ?? ''; };
@@ -60,9 +60,11 @@ export function parseShopParams(sp: Record<string, string | string[] | undefined
   const fabric = list('fabric');
   const n = parseInt(one('max'), 10);
   const max = Number.isFinite(n) && n > 0 ? n : null;
+  const lo = parseInt(one('min'), 10);
+  const min = Number.isFinite(lo) && lo > 0 ? lo : null;
   const sort = SORTS.includes(one('sort')) ? one('sort') : 'pop';
   const q = one('q').trim().slice(0, 60);
-  return { occasion, fabric, max, sort, q, key: [occasion.join(','), fabric.join(','), max ?? '', sort, q].join('|') };
+  return { occasion, fabric, min, max, sort, q, key: [occasion.join(','), fabric.join(','), min ?? '', max ?? '', sort, q].join('|') };
 }
 
 /** Bagisto's state codes for India (country_states, country_code = IN). */

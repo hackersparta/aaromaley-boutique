@@ -37,6 +37,17 @@ const OCCASION_TILES: Tile[] = [
   { label: 'Bridal', to: 'bridal', sku: 'AAR-020', pick: l => l.filter(p => p.bridal) },
   { label: 'New in', to: 'shop', cat: 'All', q: 'sort=new', sku: 'AAR-003', pick: l => l.filter(p => p.tag === 'New') },
 ];
+// H1: one photo tile per category (shown only when the category has pieces).
+const CATEGORY_TILES: [label: string, cat: string][] = [
+  ['Sarees', 'Sarees'], ['Lehengas', 'Lehengas'], ['Kurtis and sets', 'Kurtis'], ['Co-ords', 'Co-ords'], ['Jewellery', 'Jewellery'],
+];
+// H2: price bands, the same ceilings as the header's "Shop by price" menu (PRICE_BANDS 2,999 / 4,999 / 9,999).
+const PRICE_TILES: { top: string; amount: string; min?: number; max?: number }[] = [
+  { top: 'Under', amount: '₹2,999', max: 2999 },
+  { top: '₹3,000 to', amount: '₹4,999', min: 3000, max: 4999 },
+  { top: '₹5,000 to', amount: '₹9,999', min: 5000, max: 9999 },
+  { top: '₹10,000', amount: '& above', min: 10000 },
+];
 const score = (p: Product) => p.n * p.r;
 
 /** Section title on the page surface, a short zari rule under it, and an optional link or controls on the right. */
@@ -138,6 +149,15 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       if (p) used.add(p.id);
       return p;
     };
+    const categories = CATEGORY_TILES.map(([label, cat]) => {
+      const list = products.filter(p => p.cat === cat);
+      return { label, cat, n: list.length, p: take(undefined, list) };
+    }).filter(c => c.n > 0);
+    const prices = PRICE_TILES.map(t => ({
+      ...t,
+      n: products.filter(p => p.price >= (t.min ?? 0) && p.price <= (t.max ?? Infinity)).length,
+      q: [t.min ? `min=${t.min}` : '', t.max ? `max=${t.max}` : ''].filter(Boolean).join('&'),
+    })).filter(t => t.n > 0);
     const occasions = OCCASION_TILES.map(t => {
       const list = t.occ ? products.filter(p => p.occ.includes(t.occ!)) : t.pick ? t.pick(products) : products;
       return { ...t, n: list.length, p: take(products.find(p => p.sku === t.sku && p.images.length), list) };
@@ -156,7 +176,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
     ].filter(t => t.list.length);
     // Pieces tagged New first, then the most recently added (higher id = added later).
     const fresh = products.filter(p => p.images.length).sort((a, b) => Number(b.tag === 'New') - Number(a.tag === 'New') || b.id - a.id);
-    return { occasions, fabrics, best, tabs, fresh };
+    return { categories, prices, occasions, fabrics, best, tabs, fresh };
   }, [products, hero, craft, bridal]);
 
   const [feat, ...rest] = data.fabrics;
@@ -183,6 +203,31 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       </div>
 
       <NewArrivals list={data.fresh} />
+
+      {data.categories.length > 0 && <div className="sec wrap">
+        <SecHead title="Shop by category" side={<Go to="shop" cat="All" className="link">View all</Go>} />
+        <div className="cat-tiles">
+          {data.categories.map(c => (
+            <Go key={c.cat} to="shop" cat={c.cat} className="occ-tile" ariaLabel={`${c.label}, ${pieces(c.n)}`}>
+              {c.p && <ProductImage p={c.p} />}
+              <span className="glass">{c.label}</span>
+            </Go>
+          ))}
+        </div>
+      </div>}
+
+      {data.prices.length > 0 && <div className="sec wrap">
+        <SecHead title="Shop by price" side={<Go to="shop" cat="All" q="sort=low" className="link">View all</Go>} />
+        <div className="price-tiles">
+          {data.prices.map(t => (
+            <Go key={t.amount + t.top} to="shop" cat="All" q={t.q} className="price-tile" ariaLabel={`${t.top} ${t.amount}, ${pieces(t.n)}`}>
+              <span className="pt-top">{t.top}</span>
+              <span className="pt-amt">{t.amount}</span>
+              <span className="pt-n">{pieces(t.n)}</span>
+            </Go>
+          ))}
+        </div>
+      </div>}
 
       {data.occasions.length > 0 && <div className="sec wrap">
         <SecHead title="Shop by occasion" side={<Go to="shop" cat="All" className="link">View all</Go>} />

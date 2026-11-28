@@ -33,6 +33,7 @@ export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) 
   const [occ, setOcc] = useState<string[]>(init?.occasion ?? []);
   const [tone, setTone] = useState('');
   const [maxP, setMaxP] = useState(init?.max && init.max < MAXP ? init.max : MAXP);
+  const [minP, setMinP] = useState(init?.min ?? 0); // "from" price (?min=), set by the homepage price tiles
   const [sort, setSort] = useState(init?.sort ?? 'pop');
   const [text, setText] = useState(init?.q ?? ''); // search words from the search box (?q=)
   const [sheet, setSheet] = useState(false);
@@ -43,27 +44,27 @@ export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) 
     const t = window.setTimeout(() => {
       const q = [
         occ.length ? `occasion=${enc(occ)}` : '', fab.length ? `fabric=${enc(fab)}` : '',
-        maxP < MAXP ? `max=${maxP}` : '', sort !== 'pop' ? `sort=${sort}` : '', text ? `q=${encodeURIComponent(text)}` : '',
+        minP > 0 ? `min=${minP}` : '', maxP < MAXP ? `max=${maxP}` : '', sort !== 'pop' ? `sort=${sort}` : '', text ? `q=${encodeURIComponent(text)}` : '',
       ].filter(Boolean).join('&');
       const url = window.location.pathname + (q ? '?' + q : '');
       if (url !== window.location.pathname + window.location.search) window.history.replaceState(null, '', url);
     }, 300);
     return () => window.clearTimeout(t);
-  }, [occ, fab, maxP, sort, MAXP, text]);
+  }, [occ, fab, minP, maxP, sort, MAXP, text]);
 
   const base = useMemo(() => products.filter(p => cat === 'All' || p.cat === cat || (cat === 'Bridal' && p.bridal)), [products, cat]);
   const list = useMemo(() => {
     const words = text.toLowerCase();
-    const l = base.filter(p => (!fab.length || fab.includes(p.fab)) && (!tone || p.tone === tone) && (!occ.length || p.occ.some(o => occ.includes(o))) && p.price <= maxP
+    const l = base.filter(p => (!fab.length || fab.includes(p.fab)) && (!tone || p.tone === tone) && (!occ.length || p.occ.some(o => occ.includes(o))) && p.price >= minP && p.price <= maxP
       && (!words || (p.name + ' ' + p.fab + ' ' + p.cat + ' ' + p.occ.join(' ')).toLowerCase().includes(words)));
     const so: Record<string, (a: Product, b: Product) => number> = {
       low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rating: (a, b) => b.r - a.r,
       new: (a, b) => Number(b.tag === 'New') - Number(a.tag === 'New'), pop: (a, b) => b.n - a.n,
     };
     return [...l].sort(so[sort]);
-  }, [base, fab, tone, occ, maxP, sort, text]);
+  }, [base, fab, tone, occ, minP, maxP, sort, text]);
 
-  const clear = () => { setFab([]); setOcc([]); setTone(''); setMaxP(MAXP); setText(''); };
+  const clear = () => { setFab([]); setOcc([]); setTone(''); setMinP(0); setMaxP(MAXP); setText(''); };
   const toggle = (arr: string[], set: (v: string[]) => void, v: string) => set(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
   const fabCount = (x: string) => base.filter(p => p.fab === x).length;
   // Most-stocked fabrics first; the long tail stays behind 'Show all'.
@@ -73,6 +74,7 @@ export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) 
   const tones = [...new Set(base.map(p => p.tone).filter(Boolean))];
   const chips: [string, () => void][] = [
     ...(text ? [[`“${text}”`, () => setText('')] as [string, () => void]] : []),
+    ...(minP > 0 ? [[`From ${fmt(minP)}`, () => setMinP(0)] as [string, () => void]] : []),
     ...(maxP < MAXP ? [[`Under ${fmt(maxP)}`, () => setMaxP(MAXP)] as [string, () => void]] : []),
     ...fab.map(x => [x, () => toggle(fab, setFab, x)] as [string, () => void]),
     ...(tone ? [[tone, () => setTone('')] as [string, () => void]] : []),
