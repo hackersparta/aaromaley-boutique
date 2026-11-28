@@ -60,14 +60,20 @@ function ReelCard({ r, onOpen, product }: { r: Reel; onOpen: () => void; product
   );
 }
 
-/** Homepage "Watch and Buy". renderHead draws the page's usual section title with the arrow buttons. */
-export function WatchAndBuy({ renderHead }: { renderHead: (side: ReactNode) => ReactNode }) {
+/**
+ * "Watch and Buy" row (homepage, and the top of the shop/category pages). renderHead draws the section title with
+ * the arrow buttons; prefer puts matching reels first (e.g. reels of this category's pieces); className replaces
+ * the homepage section wrapper.
+ */
+export function WatchAndBuy({ renderHead, prefer, className = 'sec wrap' }: { renderHead: (side: ReactNode) => ReactNode; prefer?: (r: Reel) => boolean; className?: string }) {
   const { byId } = useStore();
   const [reels, setReels] = useState<Reel[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const row = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
-  useEffect(() => { let live = true; fetchReels({ limit: 100 }).then(l => { if (live) setReels(l); }); return () => { live = false; }; }, []);
+  const [all, setAll] = useState<Reel[]>([]);
+  useEffect(() => { let live = true; fetchReels({ limit: 100 }).then(l => { if (live) setAll(l); }); return () => { live = false; }; }, []);
+  useEffect(() => { setReels(prefer ? [...all.filter(prefer), ...all.filter(r => !prefer(r))] : all); }, [all, prefer]);
   const sync = () => {
     const el = row.current; if (!el) return;
     setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
@@ -77,7 +83,7 @@ export function WatchAndBuy({ renderHead }: { renderHead: (side: ReactNode) => R
   const by = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.8, behavior: RM ? 'auto' : 'smooth' });
   const first = (r: Reel) => r.productIds.map(byId).find((p): p is Product => !!p);
   return (
-    <div className="sec wrap">
+    <div className={className}>
       {renderHead(<>
         <div className="row-ctl">
           <button className="round" aria-label="Previous reels" disabled={edge.start} onClick={() => by(-1)}><Icon n="back" s={18} /></button>
@@ -212,6 +218,36 @@ export function FloatingReel({ product }: { product: Product }) {
         <span className="reel-play" aria-hidden="true"><Icon n="play" s={14} /></span>
       </button>
       <button className="freel-x" onClick={close} aria-label="Hide the reel"><Icon n="x" s={14} /></button>
+    </div>
+    {open && <ReelPlayer reels={reels} start={0} onClose={() => setOpen(false)} />}
+  </>);
+}
+
+/**
+ * The product's own reel as the last slide of the product photo gallery (only when a reel's caption has this
+ * product's SKU). Plays silently while on screen; a tap opens the full-screen player with sound.
+ */
+export function GalleryReel({ product, onFound }: { product: Product; onFound?: (found: boolean) => void }) {
+  const [reels, setReels] = useState<Reel[]>([]);
+  const [open, setOpen] = useState(false);
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    let live = true;
+    setReels([]);
+    fetchReels({ product: product.id, limit: 5 }).then(l => { if (live) { setReels(l); onFound?.(l.length > 0); } });
+    return () => { live = false; };
+  }, [product.id, onFound]);
+  const r = reels[0];
+  useInViewPlay(v, !!r?.video);
+  if (!r) return null;
+  return (<>
+    <div className="gal-img gal-reel">
+      <button className="gal-reel-btn" onClick={() => setOpen(true)} aria-label={`Watch the reel of ${product.name}`}>
+        {r.video
+          ? <video ref={v} src={r.video} poster={r.cover ?? undefined} muted loop playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
+          : r.cover && <img src={r.cover} alt="" loading="lazy" />}
+        <span className="gal-reel-tag" aria-hidden="true"><Icon n="play" s={14} /> Watch the reel</span>
+      </button>
     </div>
     {open && <ReelPlayer reels={reels} start={0} onClose={() => setOpen(false)} />}
   </>);

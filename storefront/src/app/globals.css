@@ -1161,3 +1161,12 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .price-tile .glass{flex-direction:column;align-items:center;gap:2px}
 @media (max-width:900px){.price-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.price-tile{aspect-ratio:3/4}}
 @media (prefers-reduced-motion:reduce){.price-tile .pt-img{transition:none}}
+
+/* Product gallery: the product's reel as the last slide (GalleryReel). */
+.gal-reel{background:var(--wine)}
+.gal-reel-btn{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.gal-reel-btn video,.gal-reel-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gal-reel-tag{position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgb(11 35 29/.55);border:1px solid rgb(255 255 255/.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 13px/1 var(--f-b)}
+.gal-reel-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+/* C13: "Watch and buy" reels row at the top of the shop and category pages. */
+.shop-reels{margin:clamp(18px,2.4vw,28px) 0 6px}

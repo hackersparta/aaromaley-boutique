@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -10,6 +10,8 @@ import { useStore } from '@/lib/store';
 import type { Product } from '@/lib/types';
 import { Icon, ProductCard, ProductImage } from '../brand';
 import { Crumbs } from '../layout';
+import { WatchAndBuy } from '../Reels';
+import type { Reel } from '@/lib/reels';
 
 const enc = (v: string[]) => v.map(encodeURIComponent).join(',');
 /** One line under the category title in the banner. */
@@ -52,6 +54,9 @@ export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) 
     return () => window.clearTimeout(t);
   }, [occ, fab, minP, maxP, sort, MAXP, text]);
 
+  // Reels of this category's pieces come first in the "Watch and buy" row (C13).
+  const catIds = useMemo(() => new Set(products.filter(p => cat === 'All' || p.cat === cat || (cat === 'Bridal' && p.bridal)).map(p => p.id)), [products, cat]);
+  const prefer = useCallback((r: Reel) => cat !== 'All' && r.productIds.some(id => catIds.has(id)), [cat, catIds]);
   const base = useMemo(() => products.filter(p => cat === 'All' || p.cat === cat || (cat === 'Bridal' && p.bridal)), [products, cat]);
   const list = useMemo(() => {
     const words = text.toLowerCase();
@@ -115,6 +120,8 @@ export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) 
             <p className="shop-count" role="status">{pieces(list.length)}</p>
           </div>
         </div>
+        <WatchAndBuy className="shop-reels" prefer={prefer}
+          renderHead={side => <div className="sh"><div><h2 className="h2">Watch and buy</h2><span className="zari" aria-hidden="true" /></div><div className="sh-side">{side}</div></div>} />
         <div className="chips">{CATS.map(c => <button key={c} className={`chip ${c === cat ? 'on' : ''}`} onClick={() => go('shop', { cat: c })}>{c}</button>)}</div>
         <div className="shop-body">
           <aside className="filters soft only-d-block" aria-label="Filters"><h2 className="filters-h">Filters</h2>{filters}</aside>

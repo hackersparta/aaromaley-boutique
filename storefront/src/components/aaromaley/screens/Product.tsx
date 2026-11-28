@@ -10,7 +10,7 @@ import { productItem, track } from '@/lib/track';
 import type { Product as P } from '@/lib/types';
 import { Go, Icon, ProductCard, ProductImage, TagPill } from '../brand';
 import { Crumbs } from '../layout';
-import { FloatingReel } from '../Reels';
+import { FloatingReel, GalleryReel } from '../Reels';
 import Affordability from '../Affordability';
 import ShareProduct from '../Share';
 
@@ -87,6 +87,10 @@ export default function Product({ product: p }: { product: P }) {
       setPinRes({ s: !r.ok || !d.known ? 'unknown' : d.serviceable ? 'ok' : 'none', v, d });
     } catch { setPinRes({ s: 'unknown', v }); }
   };
+  // The product's reel (caption has its SKU) is added as the last gallery slide.
+  const [hasReel, setHasReel] = useState(false);
+  useEffect(() => { setHasReel(false); }, [p.id]);
+  const slideCount = imgCount + (hasReel ? 1 : 0);
   const onSwipe = (e: UIEvent<HTMLDivElement>) => { const el = e.currentTarget; setShown(Math.round(el.scrollLeft / el.clientWidth)); };
   // The bag API takes a quantity, so the stepper's value goes through in one request.
   const add = async () => { setAdding(true); await addToCart(p, document.getElementById('pdpMain'), qty); setAdding(false); };
@@ -112,8 +116,9 @@ export default function Product({ product: p }: { product: P }) {
               {Array.from({ length: imgCount }, (_, v) => (
                 <div key={v} className="gal-img" id={v === 0 ? 'pdpMain' : undefined}><ProductImage p={p} v={v} eager={v === 0} /></div>
               ))}
+              <GalleryReel product={p} onFound={setHasReel} />
             </div>
-            {imgCount > 1 && <div className="gal-dots" aria-hidden="true">{Array.from({ length: imgCount }, (_, v) => <i key={v} className={v === shown ? 'on' : ''} />)}</div>}
+            {slideCount > 1 && <div className="gal-dots" aria-hidden="true">{Array.from({ length: slideCount }, (_, v) => <i key={v} className={v === shown ? 'on' : ''} />)}</div>}
           </div>
 
           <div className="info">
