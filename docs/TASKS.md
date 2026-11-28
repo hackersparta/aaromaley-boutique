@@ -87,6 +87,7 @@ Ideas H1–H6 above, plus:
 - **C12 Review count on the homepage,** e.g. "from N reviews". Only once real reviews exist (see C14).
 
 ### Category / shop pages
+- **Reels rule (agreed 28 Nov 2026):** every Instagram video shows in the homepage row with no tag needed. A product page shows a reel only when its caption has that exact product's SKU (e.g. AAR-035). Linking stays in the caption, not the admin panel. `#nosite` keeps a video off the site.
 - **C13 Reels strip at the top of each category page,** reusing our Instagram reels. Reels tagged with that category's SKUs show first.
 
 ### After the order
