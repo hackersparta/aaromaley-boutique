@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.name,
     description: p.shortDescription || `${p.name} — Aaromaley Boutique`,
+    alternates: { canonical: `/product/${p.slug}` },
     openGraph: { title: p.name, description: p.shortDescription, images: p.images.slice(0, 1) },
   };
 }
