@@ -83,7 +83,7 @@ These follow the order of the shopper's journey. ⭐ = biggest likely effect on 
 Ideas H1–H6 above, plus:
 - **C9 ⭐ "New arrivals" grid right under the banner,** with a SHOW MORE button. Products should be the first thing shoppers see.
 - **C10 Two large "spotlight" photo tiles,** e.g. Celebrity collection / Reception ready. These need real photos.
-- **C11 Rotating announcement bar:** several messages in turn, e.g. free shipping · COD · 7-day exchange · AAROMALEY10.
+- ✅ **C11 Rotating announcement bar (live since 28 Nov 2026, row 10):** six messages, a new one every 4.5 seconds; it pauses on hover. Each was checked against the live cart rules: free shipping above ₹1,499 · COD across India · 7-day size exchange · AAROMALEY10 · ₹22 off online · Buy 2 save 5% / Buy 3+ save 10%. To change a message, edit MESSAGES in Shell.tsx.
 - **C12 Review count on the homepage,** e.g. "from N reviews". Only once real reviews exist (see C14).
 
 ### Category / shop pages
