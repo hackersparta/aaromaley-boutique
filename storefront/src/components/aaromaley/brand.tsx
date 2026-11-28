@@ -129,7 +129,7 @@ export function ProductCard({ p }: { p: Product }) {
       </div>
       <div className="pc-info">
         <Go to="product" slug={p.slug} className="pc-name">{p.name}</Go>
-        {p.fab && <p className="pc-meta">{p.fab}{p.cat === 'Sarees' ? ', with blouse piece' : ''}</p>}
+        {p.fab && <p className="pc-meta">{p.fab}</p>}
         <div className="pc-rating">{p.n > 0 && <Stars r={p.r} n={p.n} />}</div>
         <Price p={p} />
         <button className="pc-add" aria-label={p.inStock ? `Add ${p.name} to bag` : `${p.name} is sold out`} disabled={!p.inStock}

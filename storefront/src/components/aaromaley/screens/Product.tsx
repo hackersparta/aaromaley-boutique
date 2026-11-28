@@ -97,13 +97,12 @@ export default function Product({ product: p }: { product: P }) {
   const buy = async () => { setAdding(true); const ok = await addToCart(p, null, qty); setAdding(false); if (ok) go('checkout'); };
   const specs: [string, string][] = [
     ['Fabric', p.fab || '—'],
-    ['Blouse piece', p.cat === 'Sarees' ? 'Unstitched blouse piece included' : '—'],
     ['Colour', p.tone || '—'],
     ['Suitable for', p.occ.length ? p.occ.join(', ') : '—'],
   ];
   const heart = <button className={`heart-lg ${w ? 'on' : ''}`} aria-label={w ? 'Remove from wishlist' : 'Save to wishlist'} aria-pressed={w} onClick={e => toggleWish(p.id, e.currentTarget)}><Icon n="heart" /></button>;
-  const fit = p.cat === 'Jewellery' ? null : p.cat === 'Sarees'
-    ? 'Comes with an unstitched blouse piece. Want it stitched? We take your measurements on WhatsApp after you order.'
+  // Sarees: nothing about a blouse unless the product's own description says so (owner's rule, 29 Nov 2026).
+  const fit = p.cat === 'Jewellery' || p.cat === 'Sarees' ? null
     : 'We confirm your size on WhatsApp before dispatch. Free size exchange within 7 days.';
 
   return (

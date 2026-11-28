@@ -17,7 +17,7 @@ const enc = (v: string[]) => v.map(encodeURIComponent).join(',');
 /** One line under the category title in the banner. */
 const BLURB: Record<string, string> = {
   All: 'Handwoven sarees, lehengas, kurtis, co-ords and jewellery, chosen from weavers across India.',
-  Sarees: 'Kanchipuram, Banarasi, Paithani and everyday handloom, each with its blouse piece.',
+  Sarees: 'Silk, tissue and everyday handloom sarees, chosen for every occasion.',
   Lehengas: 'Lehengas for the wedding, the sangeet and every festive evening in between.',
   Kurtis: 'Kurtas and kurta sets in cotton, chikankari and silk, for work days and festive ones.',
   'Co-ords': 'Easy two-piece sets in linen, cotton and silk blends.',
