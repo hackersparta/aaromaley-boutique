@@ -47,7 +47,7 @@ export default function HeroSlider({ banners }: { banners: Banner[] }) {
   };
 
   return (
-    <div className="hb" role="region" aria-roledescription="carousel" aria-label="Offers"
+    <div className={`hb ${banners.every(b => b.mobile) ? "has-m" : ""}`} role="region" aria-roledescription="carousel" aria-label="Offers"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)} onBlurCapture={() => setHold(false)}
       onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>

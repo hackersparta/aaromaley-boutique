@@ -1130,7 +1130,8 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .hb-dots button{display:grid;place-items:center;width:28px;height:28px;padding:0;background:none;border:0;cursor:pointer}
 .hb-dots span{display:block;width:9px;height:9px;border-radius:99px;background:rgb(255 255 255/.75);box-shadow:0 0 0 1px rgb(11 35 29/.25);transition:width .3s var(--ease),background .3s}
 .hb-dots .on span{width:24px;background:var(--gold)}
+/* Phones switch to the tall 4:5 shape only when every banner has a phone image; otherwise they show the wide one. */
 @media (max-width:700px){
-  .hb{aspect-ratio:1080/1350}
+  .hb.has-m{aspect-ratio:1080/1350}
 }
 @media (prefers-reduced-motion:reduce){.hb-slide,.hb-slide.on{transition:none}}
