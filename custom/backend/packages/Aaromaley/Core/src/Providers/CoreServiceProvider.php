@@ -37,6 +37,9 @@ class CoreServiceProvider extends ServiceProvider
 
         // Hand-over from the headless storefront's cart to Razorpay's payment page.
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+
+        // Our own copies of some Bagisto shop views (e.g. the order email with the tracking link) win over the core ones.
+        $this->app['view']->prependNamespace('shop', __DIR__.'/../Resources/views/shop');
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
 
         // Cash-on-delivery fee on top of the delivery charge (after Bagisto has worked out the totals).

@@ -116,6 +116,23 @@ class CourierController
             return $notFound;
         }
 
+        return $this->orderStatus($order);
+    }
+
+    /**
+     * GET /api/aaromaley/track-link/{code}: the order behind a tracking link from the order email (see Support/TrackLink).
+     * Same answer as guestTrack: status, total, items count and courier tracking; never the address or phone.
+     */
+    public function trackLink(string $code): JsonResponse
+    {
+        $order = \Aaromaley\Core\Support\TrackLink::order($code);
+
+        return $order ? $this->orderStatus($order) : response()->json(['error' => 'This tracking link isn’t valid. Please check the link in your order email.'], 404);
+    }
+
+    /** Status, total, items and courier tracking for one order (shared by guestTrack and trackLink). */
+    protected function orderStatus(object $order): JsonResponse
+    {
         $rows = DB::table('aaromaley_courier_bookings as b')->join('orders as o', 'o.id', '=', 'b.order_id')
             ->where('o.id', $order->id)->where('b.status', 'booked')->orderByDesc('b.id')->limit(1)
             ->get(['o.increment_id', 'b.courier', 'b.awb', 'b.last_status_code', 'b.last_status_text', 'b.last_status_at', 'b.created_at']);

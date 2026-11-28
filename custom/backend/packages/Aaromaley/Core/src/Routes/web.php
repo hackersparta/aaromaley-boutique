@@ -55,6 +55,10 @@ Route::get('api/aaromaley/tracking', [CourierController::class, 'tracking'])
     ->name('aaromaley.tracking');
 
 // "Rate your purchase": review page data and submission (token from the email), and approved review photos.
+// Tracking link from the order confirmation email (never expires; status only, no personal details).
+Route::get('api/aaromaley/track-link/{code}', [CourierController::class, 'trackLink'])
+    ->middleware('throttle:60,1')->where('code', '[0-9]{1,12}-[a-f0-9]{24}')->name('aaromaley.track-link');
+
 Route::get('api/aaromaley/review/{token}', [\Aaromaley\Core\Http\Controllers\ReviewController::class, 'show'])
     ->middleware('throttle:60,1')->where('token', '[A-Za-z0-9]{20,64}')->name('aaromaley.review.show');
 Route::post('api/aaromaley/review/{token}', [\Aaromaley\Core\Http\Controllers\ReviewController::class, 'store'])

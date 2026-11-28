@@ -138,6 +138,32 @@ function GuestTrack() {
   );
 }
 
+/** /track/<code>: the tracking link from the order email. Shows that one order; no sign-in or order number needed. */
+export function TrackByLink({ code }: { code: string }) {
+  const [found, setFound] = useState<TrackedOrder | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/aaromaley/track-link/${encodeURIComponent(code)}`, { headers: { Accept: 'application/json' } })
+      .then(async r => {
+        const j = await r.json().catch(() => ({}));
+        if (!live) return;
+        if (!r.ok || j.error) setErr(j.error ?? 'We couldn’t find that order.'); else setFound({ ...j.order, tracking: j.tracking });
+      })
+      .catch(() => { if (live) setErr('The store is unavailable right now. Please try again.'); });
+    return () => { live = false; };
+  }, [code]);
+  return (
+    <section className="screen" data-screen="track" data-clarity-mask="true"><div className="wrap" style={{ paddingBottom: 80 }}>
+      <Crumbs items={[['Home', 'home'], ['Track order']]} />
+      <div className="acc-head"><div><h1 className="h1">Track your order</h1><p className="muted">Once your order ships, live courier tracking appears here.</p></div></div>
+      {found ? <div style={{ maxWidth: 640 }}><TrackCard o={found} /></div>
+        : err ? <div className="card" style={{ maxWidth: 560 }}><b>{err}</b><p className="muted sm">You can also track with your order number and mobile number.</p><Go to="track" className="btn btn-wine" style={{ justifySelf: 'start' }}>Track another way</Go></div>
+        : <p className="muted">Finding your order…</p>}
+    </div></section>
+  );
+}
+
 export function Track() {
   const { loading, customer, orders } = useAccount();
   const latest = orders[0];

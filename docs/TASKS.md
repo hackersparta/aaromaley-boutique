@@ -173,6 +173,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 - **Shiprocket go-live:**
   - Say when, and I'll switch booking on.
   - Check the shipping charge against the box size first: the Shiprocket quote was about ₹150 vs the ₹99 we charge.
+- ✅ **Order email tracking link (29 Nov 2026):** every order confirmation email has a "Track your order" button, and the order number is a link. It opens /track/<order>-<code>: a secure link that never expires, showing status, items and courier tracking only (no address or phone). Order number + mobile on /track stays as a backup. The email greets the customer by the billing name (it said "Dear ," for guest orders), and the contact address is support@aaromaleyboutique.com (was hello@aaromaley.local).
 - **Real products (started 29 Nov 2026):** AAR-S-001 Emerald Royale (tissue silk) and AAR-S-002 Royal Red Tissue Silk are live (₹850, MRP ₹1,133 = 25% off, stock 15 each, 6 photos each). They replaced the samples AAR-001/002. SKU format AAR-S-### for sarees, AAR-C-### for chudidhars. Saree pages no longer mention a blouse unless the description does. Next: replace the remaining sample products and photos.
 - **Real products:** replace the sample products and photos. Suja to confirm the size guide.
 - **YouTube** link for the footer.
