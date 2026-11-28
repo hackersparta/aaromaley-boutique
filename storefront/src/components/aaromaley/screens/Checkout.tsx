@@ -44,11 +44,11 @@ export default function Checkout() {
   const set = (k: keyof Address) => (e: React.ChangeEvent<HTMLInputElement>) => setAddr(a => ({ ...a, [k]: e.target.value }));
 
   if (!cartReady) return (
-    <section className="screen" data-screen="checkout"><div className="wrap nf"><p className="muted">Loading your bag…</p></div></section>
+    <section className="screen" data-screen="checkout" data-clarity-mask="true"><div className="wrap nf"><p className="muted">Loading your bag…</p></div></section>
   );
 
   if (!cart.lines.length) return (
-    <section className="screen" data-screen="checkout"><div className="wrap nf">
+    <section className="screen" data-screen="checkout" data-clarity-mask="true"><div className="wrap nf">
       <h1 className="h2">Your bag is empty</h1><p className="muted">Add something you love, then come back to check out.</p>
       <Go to="shop" cat="All" className="btn btn-wine">Explore the collection</Go>
     </div></section>
@@ -98,7 +98,7 @@ export default function Checkout() {
   const couponOff = Math.max(0, Math.round((cart.discount - onlineOff) * 100) / 100);
 
   return (
-    <section className="screen" data-screen="checkout"><div className="wrap">
+    <section className="screen" data-screen="checkout" data-clarity-mask="true"><div className="wrap">
       <div className="ck-steps"><span className="d">✓ Bag</span><hr /><span className={step === 1 ? 'c' : 'd'}>{step === 2 ? '✓ ' : ''}Address</span><hr /><span className={step === 2 ? 'c' : ''}>Delivery & payment</span></div>
       <div className="ck-grid">
         <div className="ck-main">

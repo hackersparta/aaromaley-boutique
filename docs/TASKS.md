@@ -114,7 +114,7 @@ Today the site has no tracking at all. Product pages already tell Google the nam
 Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Google's verification takes days).
 
 ### ⭐ Must-haves
-- **T1 Microsoft Clarity:** screen recordings and heatmaps. Payment and address fields are masked. ⏳ Needed from you: project ID from clarity.microsoft.com.
+- ✅ **T1 Microsoft Clarity (done 28 Nov 2026):** project zkpdpdfuyy is live on every page. Checkout, sign-in, account, tracking, order-success and review screens are masked. With it, part of **T11**: a cookie notice (OK / No thanks; Clarity stays cookie-free until OK) and a privacy policy section "Cookies and site analytics".
 - **T2 Google Search Console:** verify the domain and submit the sitemap. ⏳ Needed from you: one DNS TXT record in Hostinger (I give the exact line).
 - **T3 Google Merchant Center (free product listings):** products in Google Shopping and image results. I build an automatic product feed and add shipping and return details to each product. ⏳ Needed from you: a Merchant Center account and business details.
 - **T4 Google Business Profile:** Google Maps listing with phone, photos and Google reviews. ⏳ Needed from you: create it at business.google.com and complete Google's address verification.

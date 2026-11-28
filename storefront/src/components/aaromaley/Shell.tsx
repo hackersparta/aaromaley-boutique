@@ -48,6 +48,8 @@ function Announce() {
 }
 
 /** Client shell: global state, header/footer, overlays and the page transition curtain. */
+import Analytics from './Analytics';
+
 export default function Shell({ products, children }: { products: Product[]; children: ReactNode }) {
   useEffect(() => { capturePreviewKey(); }, []);
   return (
@@ -62,6 +64,7 @@ export default function Shell({ products, children }: { products: Product[]; chi
       <TabBar />
       <CartSheet /><SearchSheet /><MenuSheet /><SizeGuide />
       <Curtain />
+      <Analytics />
       <Toaster position="bottom-center" toastOptions={{ classNames: { toast: 'aar-toast', description: 'aar-toast-desc', actionButton: 'aar-toast-action' } }} />
     </StoreProvider>
   );

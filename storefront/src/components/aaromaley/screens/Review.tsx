@@ -103,7 +103,7 @@ export default function Review({ token }: { token: string }) {
   const left = data?.items.filter(i => !i.reviewed).length ?? 0;
 
   return (
-    <section className="screen" data-screen="review"><div className="wrap rv-page">
+    <section className="screen" data-screen="review" data-clarity-mask="true"><div className="wrap rv-page">
       <h1 className="h1">{data?.firstName ? `Thank you, ${data.firstName}` : 'Rate your purchase'}</h1>
       {err ? <div className="card"><b>{err}</b><p className="muted sm">If you need help, message us on WhatsApp.</p><Go to="home" className="btn btn-wine" style={{ justifySelf: 'start' }}>Go to the shop</Go></div>
         : !data ? <p className="muted">Loading your order…</p>

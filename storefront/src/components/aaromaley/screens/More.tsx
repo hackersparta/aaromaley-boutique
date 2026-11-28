@@ -43,7 +43,7 @@ export function Success({ id }: { id: string }) {
   const { placed } = useStore();
   const o = placed && placed.orderId === id ? placed : null;
   return (
-    <section className="screen" data-screen="success">
+    <section className="screen" data-screen="success" data-clarity-mask="true">
       <div className="sx on-dark"><div className="wrap">
         <div className="sx-mark"><span className="rp" /><span className="rp" /><span className="rp" />
           <span className="sx-check"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></div>
@@ -140,7 +140,7 @@ export function Track() {
   const { loading, customer, orders } = useAccount();
   const latest = orders[0];
   return (
-    <section className="screen" data-screen="track"><div className="wrap" style={{ paddingBottom: 80 }}>
+    <section className="screen" data-screen="track" data-clarity-mask="true"><div className="wrap" style={{ paddingBottom: 80 }}>
       <Crumbs items={[['Home', 'home'], ['Track order']]} />
       <div className="acc-head"><div><h1 className="h1">Track your order</h1><p className="muted">Once your order ships, live courier tracking appears here.</p></div></div>
       {loading ? <p className="muted">Loading your orders…</p> : !customer ? <GuestTrack /> : !latest ? (
@@ -178,7 +178,7 @@ export function Login() {
     } catch { toast('The store is unavailable right now. Please try again.'); } finally { setBusy(false); }
   }
   return (
-    <section className="screen" data-screen="login">
+    <section className="screen" data-screen="login" data-clarity-mask="true">
       <div className="login">
         <div className="login-art on-dark">
           {art && <div className="login-photo"><ProductImage p={art} /></div>}
@@ -212,15 +212,15 @@ export function Account() {
     setCart({ count: 0, lines: [], coupon: null, subtotal: 0, discount: 0, tax: 0, shipping: 0, grandTotal: 0, shippingMethod: null, paymentMethod: null });
     toast('Signed out'); go('home');
   }
-  if (loading) return <section className="screen" data-screen="account"><div className="wrap" style={{ padding: '60px 0' }}><p className="muted">Loading your account…</p></div></section>;
+  if (loading) return <section className="screen" data-screen="account" data-clarity-mask="true"><div className="wrap" style={{ padding: '60px 0' }}><p className="muted">Loading your account…</p></div></section>;
   if (!customer) return (
-    <section className="screen" data-screen="account"><div className="wrap nf">
+    <section className="screen" data-screen="account" data-clarity-mask="true"><div className="wrap nf">
       <h1 className="h2">Sign in to your account</h1><p className="muted">See your orders, save addresses and check out faster.</p>
       <Go to="login" className="btn btn-wine">Sign in or create an account</Go>
     </div></section>
   );
   return (
-    <section className="screen" data-screen="account"><div className="wrap">
+    <section className="screen" data-screen="account" data-clarity-mask="true"><div className="wrap">
       <div className="acc-head">
         <div className="row" style={{ gap: 16 }}><div className="avatar">{customer.firstName[0]}</div><div><h1 className="h1" style={{ fontSize: 'clamp(28px,3.4vw,40px)' }}>Namaste, {customer.firstName}</h1><p className="muted sm">{customer.email} · {orders.length} {orders.length === 1 ? 'order' : 'orders'}</p></div></div>
         <button className="btn btn-line" onClick={logout}>Sign out</button>

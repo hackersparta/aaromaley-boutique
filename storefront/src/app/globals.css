@@ -1109,3 +1109,13 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .rv-add{width:72px;height:72px;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--muted);cursor:pointer;text-align:center}
 .rv-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .rv-photos img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block}
+
+/* Cookie notice (Analytics.tsx) */
+.cookie-note{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;max-width:420px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgb(11 35 29/.18);display:grid;gap:10px}
+.cookie-note p{margin:0}
+.cookie-note a{text-decoration:underline}
+.cookie-btns{display:flex;gap:8px;justify-content:flex-end}
+.cookie-btns .btn{min-height:38px;padding:0 18px}
+@media (max-width:900px){
+  .cookie-note{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
