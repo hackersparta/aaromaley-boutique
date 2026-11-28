@@ -34,8 +34,6 @@ const OCCASION_TILES: Tile[] = [
   { label: 'Festive and puja', to: 'shop', cat: 'All', q: 'occasion=Festive', occ: 'Festive', sku: 'AAR-021' },
   { label: 'Party and sangeet', to: 'shop', cat: 'All', q: 'occasion=Party', occ: 'Party', sku: 'AAR-014' },
   { label: 'Everyday grace', to: 'shop', cat: 'All', q: 'occasion=Everyday', occ: 'Everyday', sku: 'AAR-004' },
-  { label: 'Bridal', to: 'bridal', sku: 'AAR-020', pick: l => l.filter(p => p.bridal) },
-  { label: 'New in', to: 'shop', cat: 'All', q: 'sort=new', sku: 'AAR-003', pick: l => l.filter(p => p.tag === 'New') },
 ];
 // H1: one photo tile per category (shown only when the category has pieces).
 const CATEGORY_TILES: [label: string, cat: string][] = [
