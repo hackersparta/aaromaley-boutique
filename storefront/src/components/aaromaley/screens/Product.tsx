@@ -6,6 +6,7 @@ import { COD_FEE, fmt, FREE_SHIPPING_FROM, offP, ONLINE_DISCOUNT } from '@/lib/f
 import { pushRecent } from '@/lib/recent';
 import { productStats, type Stats } from '@/lib/proof';
 import { useStore } from '@/lib/store';
+import { productItem, track } from '@/lib/track';
 import type { Product as P } from '@/lib/types';
 import { Go, Icon, ProductCard, ProductImage, TagPill } from '../brand';
 import { Crumbs } from '../layout';
@@ -53,6 +54,8 @@ export default function Product({ product: p }: { product: P }) {
   // Recently viewed: ids from this browser's storage, read after mount so the server and first client render match.
   const [recentIds, setRecentIds] = useState<number[]>([]);
   useEffect(() => { setRecentIds(pushRecent(p.id)); }, [p.id]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { track('view_item', { value: p.price, items: [productItem(p)] }); }, [p.id]);
   const [barOn, setBarOn] = useState(false);
   const ctaRef = useRef<HTMLDivElement>(null);
   const w = wish.includes(p.id);

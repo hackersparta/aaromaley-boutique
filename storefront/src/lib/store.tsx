@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import type { Cart, Product } from './types';
 import { EMPTY_CART } from './types';
+import { productItem, track } from './track';
 
 export const RM = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -120,6 +121,7 @@ function useStoreValue(products: Product[]) {
     if (!p.inStock) { toast('This piece is sold out right now.'); return false; }
     const [c] = await Promise.all([bag({ action: 'add', productId: p.id, quantity }), flyToBag(p, from)]);
     if (!c) return false;
+    track('add_to_cart', { value: p.price * quantity, items: [productItem(p, quantity)] });
     setBagBump(b => b + 1);
     toast('Added to bag', { description: p.name, action: { label: 'View bag', onClick: () => setOverlay('cart') } });
     return true;

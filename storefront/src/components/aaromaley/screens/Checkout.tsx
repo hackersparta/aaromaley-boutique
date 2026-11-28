@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { COD_FEE, fmt, INDIA_STATES, multiBuyTier, ONLINE_DISCOUNT } from '@/lib/format';
 import { useStore } from '@/lib/store';
+import { lineItem, rememberOrder, track } from '@/lib/track';
 import type { Address, Cart, PaymentMethod, ShippingRate } from '@/lib/types';
 import { Go, Icon, ProductImage } from '../brand';
 
@@ -34,6 +35,13 @@ export default function Checkout() {
 
   // remember the address on this device for repeat orders
   useEffect(() => { try { const s = localStorage.getItem('aar_addr'); if (s) setAddr({ ...EMPTY, ...JSON.parse(s) }); } catch { /* ignore */ } }, []);
+
+  const begun = useRef(false);
+  useEffect(() => {
+    if (!cartReady || !cart.lines.length || begun.current) return;
+    begun.current = true;
+    track('begin_checkout', { value: cart.subtotal - cart.discount, ...(cart.coupon ? { coupon: cart.coupon } : {}), items: cart.lines.map(lineItem) });
+  }, [cartReady, cart]);
 
   // back from Razorpay without paying: say why (the bag is still here)
   useEffect(() => {
@@ -79,6 +87,7 @@ export default function Checkout() {
   async function place() {
     setBusy(true);
     try {
+      rememberOrder({ value: cart.grandTotal, tax: cart.tax, shipping: cart.shipping, coupon: cart.coupon, items: cart.lines.map(lineItem) });
       const o = await post({ step: 'place' });
       if (o.redirectUrl) { window.location.href = o.redirectUrl; return; }
       const payTitle = payments.find(m => m.method === pay)?.title ?? pay;

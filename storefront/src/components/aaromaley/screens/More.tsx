@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { fmt } from '@/lib/format';
 import { useStore } from '@/lib/store';
+import { reportPurchase } from '@/lib/track';
 import { AMark, Go, Icon, ProductCard, ProductImage } from '../brand';
 import { Crumbs } from '../layout';
 
@@ -42,6 +43,7 @@ const when = (s: string) => { const d = new Date(s.replace(' ', 'T')); return is
 export function Success({ id }: { id: string }) {
   const { placed } = useStore();
   const o = placed && placed.orderId === id ? placed : null;
+  useEffect(() => { reportPurchase(id); }, [id]);
   return (
     <section className="screen" data-screen="success" data-clarity-mask="true">
       <div className="sx on-dark"><div className="wrap">

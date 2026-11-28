@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { startGA } from '@/lib/track';
 
 /*
  * Microsoft Clarity (heatmaps and session recordings) plus a small cookie notice.
@@ -37,19 +38,21 @@ export default function Analytics() {
     }
     const c = readChoice();
     consent(c === 'yes');
+    if (c === 'yes') startGA();
     if (!c) setAsk(true);
   }, []);
 
   const choose = (yes: boolean) => {
     try { localStorage.setItem(KEY, yes ? 'yes' : 'no'); } catch { /* private mode: ask again next visit */ }
     consent(yes);
+    if (yes) startGA();
     setAsk(false);
   };
 
   if (!ask) return null;
   return (
     <div className="cookie-note" role="region" aria-label="Cookie notice">
-      <p className="sm">We use cookies and Microsoft Clarity to see how the site is used and make it better. We never record what you type at checkout. <Link href="/privacy-policy">Privacy policy</Link></p>
+      <p className="sm">We use cookies, Google Analytics and Microsoft Clarity to see how the site is used and make it better. We never record what you type at checkout. <Link href="/privacy-policy">Privacy policy</Link></p>
       <div className="cookie-btns">
         <button type="button" className="btn btn-line" onClick={() => choose(false)}>No thanks</button>
         <button type="button" className="btn btn-wine" onClick={() => choose(true)}>OK</button>
