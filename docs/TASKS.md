@@ -108,6 +108,29 @@ Ideas H1–H6 above, plus:
 
 ---
 
+## 🅿️ Tracking, Google and listings (agreed 28 Nov 2026)
+
+Today the site has no tracking at all. Product pages already tell Google the name, price, SKU and stock.
+Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Google's verification takes days).
+
+### ⭐ Must-haves
+- **T1 Microsoft Clarity:** screen recordings and heatmaps. Payment and address fields are masked. ⏳ Needed from you: project ID from clarity.microsoft.com.
+- **T2 Google Search Console:** verify the domain and submit the sitemap. ⏳ Needed from you: one DNS TXT record in Hostinger (I give the exact line).
+- **T3 Google Merchant Center (free product listings):** products in Google Shopping and image results. I build an automatic product feed and add shipping and return details to each product. ⏳ Needed from you: a Merchant Center account and business details.
+- **T4 Google Business Profile:** Google Maps listing with phone, photos and Google reviews. ⏳ Needed from you: create it at business.google.com and complete Google's address verification.
+- **T5 Google Analytics 4 with sales tracking:** visitors, sources (Instagram, Google, WhatsApp), and view → add to bag → checkout → purchase. ⏳ Needed from you: a GA4 measurement ID.
+- **T6 Star ratings in Google results:** add the real review rating and count to the product data on each page.
+
+### When ads or social selling start
+- **T7 Meta Pixel + Conversions API:** for Instagram and Facebook ads.
+- **T8 Instagram / Facebook Shop:** tag products in reels and posts. Uses the T3 product feed.
+- **T9 Uptime alert (free UptimeRobot):** email if the site goes down.
+- **T10 Bing Webmaster Tools:** import from Search Console.
+- **T11 Cookie and tracking notice, plus a privacy policy update:** expected under the DPDP Act 2023 once trackers are added. Do it together with T1/T5/T7.
+- **T12 WhatsApp order updates (WhatsApp Business API):** "shipped" and "delivered" messages. Paid per message; later.
+
+---
+
 ## 🅿️ Phase 3: virtual try-on
 
 - **How it works:** OpenRouter AI, with email OTP sign-in and a consent step.
