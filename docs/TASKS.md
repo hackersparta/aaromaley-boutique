@@ -173,7 +173,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 - **Shiprocket go-live:**
   - Say when, and I'll switch booking on.
   - Check the shipping charge against the box size first: the Shiprocket quote was about ₹150 vs the ₹99 we charge.
-- **Real products (started 29 Nov 2026):** AAR-S-001 Emerald Royale and AAR-S-002 Royal Red Tissue Silk are live (₹850, MRP ₹1,133 = 25% off, stock 15 each, 6 photos each). They replaced the samples AAR-001/002. SKU format AAR-S-### for sarees, AAR-C-### for chudidhars. Saree pages no longer mention a blouse unless the description does. Next: replace the remaining sample products and photos.
+- **Real products (started 29 Nov 2026):** AAR-S-001 Emerald Royale (tissue silk) and AAR-S-002 Royal Red Tissue Silk are live (₹850, MRP ₹1,133 = 25% off, stock 15 each, 6 photos each). They replaced the samples AAR-001/002. SKU format AAR-S-### for sarees, AAR-C-### for chudidhars. Saree pages no longer mention a blouse unless the description does. Next: replace the remaining sample products and photos.
 - **Real products:** replace the sample products and photos. Suja to confirm the size guide.
 - **YouTube** link for the footer.
 - **Reels:** add each product's SKU in the Instagram caption (e.g. `AAR-035` or `#AAR035`) so the reel links to the product. `#nosite` hides a reel.
