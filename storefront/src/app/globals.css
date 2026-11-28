@@ -1177,3 +1177,5 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 /* "Save ₹…" in green instead of "% off" (owner, 29 Nov 2026). */
 .price .save-badge{font-size:11.5px;padding:2px 7px;align-self:center}
 .bar-save{font-style:normal;color:var(--ok);font-weight:700}
+/* Discounted selling price in green (owner, 29 Nov 2026). */
+.now,.pbig b.now,.bar-price b.now{color:var(--ok)}

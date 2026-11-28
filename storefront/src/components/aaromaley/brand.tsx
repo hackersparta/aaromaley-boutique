@@ -89,8 +89,9 @@ export function ProductImage({ p, v = 0, className = '', eager = false }: { p: P
 export function Price({ p, qty = 1 }: { p: Product; qty?: number }) {
   return (
     <div className="price">
-      {fmt(p.price * qty)}
-      {p.mrp ? <><s>{fmt(p.mrp * qty)}</s><span className="save-badge">Save {fmt((p.mrp - p.price) * qty)}</span></> : null}
+      {p.mrp
+        ? <><s>{fmt(p.mrp * qty)}</s><span className="now">{fmt(p.price * qty)}</span><span className="save-badge">Save {fmt((p.mrp - p.price) * qty)}</span></>
+        : fmt(p.price * qty)}
     </div>
   );
 }

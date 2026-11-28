@@ -39,7 +39,7 @@ function ProductMini({ p, onNavigate }: { p: Product; onNavigate?: () => void })
   return (
     <Go to="product" slug={p.slug} className="reel-prod" ariaLabel={`${p.name}, ${fmt(p.price)}`} onNavigate={onNavigate}>
       <span className="reel-prod-th"><ProductImage p={p} /></span>
-      <span className="reel-prod-t"><b>{p.name}</b><span>{fmt(p.price)}{p.mrp ? <> <s>{fmt(p.mrp)}</s> <em>Save {fmt(p.mrp - p.price)}</em></> : null}</span></span>
+      <span className="reel-prod-t"><b>{p.name}</b><span>{p.mrp ? <span className="now">{fmt(p.price)}</span> : fmt(p.price)}{p.mrp ? <> <s>{fmt(p.mrp)}</s> <em>Save {fmt(p.mrp - p.price)}</em></> : null}</span></span>
     </Go>
   );
 }
