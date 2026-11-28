@@ -33,7 +33,7 @@ export default function Product({ product: p }: { product: P }) {
   const [pinRes, setPinRes] = useState<{ s: 'loading' | 'invalid' | 'ok' | 'none' | 'unknown'; v: string; d?: Delivery } | null>(null);
   const [adding, setAdding] = useState(false);
   const [allReviews, setAllReviews] = useState(false);
-  // Customers' photos on approved reviews (sent from the "rate your purchase" page).
+  // Customers' photos on published reviews (sent from the "rate your purchase" page).
   const [rvPhotos, setRvPhotos] = useState<Record<string, string[]>>({});
   useEffect(() => {
     let live = true;

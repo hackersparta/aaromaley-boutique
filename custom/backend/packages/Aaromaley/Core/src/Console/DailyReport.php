@@ -47,7 +47,7 @@ class DailyReport extends Command
             "New customers: {$newCustomers}",
             $top->isNotEmpty() ? "Top pieces:\n".$top->map(fn ($t) => "  • {$t->name} × {$t->qty}")->implode("\n") : 'Top pieces: —',
             'Low stock: '.($low->isNotEmpty() ? $low->implode(', ') : 'none'),
-            'Reviews waiting for your approval: '.\Illuminate\Support\Facades\DB::table('product_reviews')->where('status', 'pending')->count().' (Admin → Customers → Reviews)',
+            'New customer reviews (last 24 hours): '.\Illuminate\Support\Facades\DB::table('product_reviews')->where('created_at', '>=', now()->subDay())->count().' (live on the site; hide one in Admin → Customers → Reviews)',
             'Newsletter sign-ups: '.($signups->isNotEmpty() ? $signups->count().' ('.$signups->implode(', ').')' : 'none'),
             'Last health check: '.(cache('aaromaley:last-health-check') ?? 'not run yet'),
         ]));

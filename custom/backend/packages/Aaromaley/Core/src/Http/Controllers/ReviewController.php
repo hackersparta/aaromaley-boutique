@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 /**
  * Storefront review page (/review/{token}) and customer review photos.
- * Reviews come in as "pending"; the shop approves them in Admin → Customers → Reviews before they show.
+ * Reviews go live straight away (owner's choice, 28 Nov 2026). To hide one, set it to Disapproved in Admin → Customers → Reviews.
  */
 class ReviewController
 {
@@ -79,7 +79,7 @@ class ReviewController
 
         $reviewId = DB::table('product_reviews')->insertGetId([
             'name' => $name ?: 'Verified buyer', 'title' => $title, 'rating' => $rating, 'comment' => $comment,
-            'status' => 'pending', 'product_id' => $pid, 'customer_id' => $order->customer_id,
+            'status' => 'approved', 'product_id' => $pid, 'customer_id' => $order->customer_id,
             'created_at' => now(), 'updated_at' => now(),
         ]);
 
@@ -89,6 +89,8 @@ class ReviewController
                 'review_id' => $reviewId, 'type' => 'image', 'mime_type' => $file->getMimeType(), 'path' => $path,
             ]);
         }
+
+        Cache::forget("aaromaley:review-photos:{$pid}");
 
         $done[] = $pid;
         DB::table('aaromaley_review_requests')->where('id', $req->id)->update(['reviewed' => json_encode(array_values(array_unique($done))), 'updated_at' => now()]);

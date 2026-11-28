@@ -9,7 +9,7 @@ import { Go, Icon } from '../brand';
 
 /*
  * "Rate your purchase" page, opened from the email sent a few days after delivery (/review/{token}).
- * The token identifies the order; each piece can be reviewed once. Reviews wait for the shop's approval.
+ * The token identifies the order; each piece can be reviewed once. Reviews go live on the product page straight away.
  */
 type Item = { productId: number; name: string; image: string | null; reviewed: boolean };
 type Data = { order: string; firstName: string; items: Item[] };
@@ -55,7 +55,7 @@ function ItemForm({ token, it, start, onDone }: { token: string; it: Item; start
       const r = await fetch(`/api/aaromaley/review/${token}`, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { toast(j.error ?? 'Couldn’t send your review. Please try again.'); return; }
-      toast('Thank you! Your review will appear once we’ve checked it.');
+      toast('Thank you! Your review is now on the product page.');
       onDone();
     } catch { toast('Couldn’t send your review. Please try again.'); } finally { setBusy(false); }
   }
