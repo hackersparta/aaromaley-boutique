@@ -35,7 +35,7 @@ _Last updated: 28 Nov 2026_
 We'll go through these one by one.
 
 ### ✅ H1 + H2 done (29 Nov 2026)
-- Right under New arrivals: **Shop by category** photo tiles (Sarees, Lehengas, Kurtis and sets, Co-ords, Jewellery; 5 in a row on desktop, swipeable on phones), then **Shop by price** emerald cards (Under ₹2,999 · ₹3,000–4,999 · ₹5,000–9,999 · ₹10,000 & above, the same bands as the menu). Shop by occasion is kept further down.
+- Right under New arrivals: **Shop by category** photo tiles (Sarees, Lehengas, Kurtis and sets, Co-ords, Jewellery; 5 in a row on desktop, swipeable on phones), then **Shop by price** photo tiles (Under ₹2,999 · ₹3,000–4,999 · ₹5,000–9,999 · ₹10,000 & above, the same bands as the menu). Each tile fades through up to 5 real pieces from its range, one every 3 s, starting at different moments; it pauses on touch or hover. Shop by occasion is kept further down.
 - The shop page now also takes a "from" price (?min=), shown as a "From ₹…" chip.
 
 ### H1. "Shop by category" instead of "Shop by occasion"
