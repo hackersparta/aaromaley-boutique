@@ -221,6 +221,50 @@ class StorefrontController
         return response()->json($out)->header('Cache-Control', 'no-store');
     }
 
+    /** Names of the two Bagisto "Image Carousel" sections that hold the homepage banners. */
+    private const BANNERS_DESKTOP = 'Homepage banners - desktop (1920x735)';
+
+    private const BANNERS_PHONE = 'Homepage banners - phone (1080x1350)';
+
+    /**
+     * GET /api/aaromaley/banners[?preview=1]
+     *
+     * Homepage banners as pairs: desktop image n with phone image n, plus the link and title entered for the
+     * desktop image. Published sections only; ?preview=1 also shows unpublished drafts so a new banner can be
+     * checked on the live site before it goes up.
+     */
+    public function banners(Request $request): JsonResponse
+    {
+        $preview = $request->boolean('preview');
+        $read = function (string $name) use ($preview): array {
+            $s = DB::table('theme_sections')->where('type', 'image_carousel')->where('name', $name)->first();
+            if (! $s || (! $preview && ! $s->status)) {
+                return [];
+            }
+            $t = DB::table('theme_section_translations')->where('section_id', $s->id)->where('locale', 'en')->first();
+            $raw = $t ? (($preview && $t->draft_options) ? $t->draft_options : $t->options) : null;
+            $images = (json_decode((string) $raw, true) ?: [])['images'] ?? [];
+
+            return array_values(array_filter($images, fn ($i) => ! empty($i['image'])));
+        };
+        $url = fn (string $path) => '/'.ltrim($path, '/');
+
+        $desktop = $read(self::BANNERS_DESKTOP);
+        $phone = $read(self::BANNERS_PHONE);
+        $out = [];
+        foreach (array_slice($desktop, 0, 5) as $k => $d) {
+            $link = trim((string) ($d['link'] ?? ''));
+            $out[] = [
+                'desktop' => $url($d['image']),
+                'mobile'  => isset($phone[$k]) ? $url($phone[$k]['image']) : null,
+                'link'    => str_starts_with($link, '/') ? $link : '/shop',   // only links inside our own site
+                'title'   => trim((string) ($d['title'] ?? '')),
+            ];
+        }
+
+        return response()->json($out)->header('Cache-Control', $preview ? 'no-store' : 'public, max-age=60');
+    }
+
     /**
      * GET /api/aaromaley/reels[?product=ID][&limit=N]
      *

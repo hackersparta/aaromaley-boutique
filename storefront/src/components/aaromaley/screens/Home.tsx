@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { fabricGroups, fmt, FREE_SHIPPING_FROM, pieces, PRICE_BANDS, topPiece } from '@/lib/format';
 import { RM, useStore } from '@/lib/store';
-import type { Product } from '@/lib/types';
+import type { Banner, Product } from '@/lib/types';
+import HeroSlider from '../HeroSlider';
 import { Go, Icon, ProductCard, ProductImage } from '../brand';
 import { WatchAndBuy } from '../Reels';
 
@@ -117,8 +118,15 @@ function NewArrivals({ list }: { list: Product[] }) {
   );
 }
 
-export default function Home() {
+export default function Home({ banners: published = [] }: { banners?: Banner[] }) {
   const { products } = useStore();
+  // ?preview=banners shows banners saved as drafts in the admin, before they are published.
+  const [banners, setBanners] = useState<Banner[]>(published);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('preview') !== 'banners') return;
+    fetch('/api/aaromaley/banners?preview=1', { headers: { Accept: 'application/json' } })
+      .then(r => (r.ok ? r.json() : null)).then(b => { if (Array.isArray(b) && b.length) setBanners(b); }).catch(() => {});
+  }, []);
   const sku = (s?: string) => products.find(p => p.sku === s && p.images.length);
   const hero = sku('AAR-012'), craft = sku('AAR-023'), bridal = sku('AAR-007');
 
@@ -156,14 +164,14 @@ export default function Home() {
   return (
     <section className="screen" data-screen="home">
       <div className="wrap h-top">
-        <div className="h-hero">
+        {banners.length > 0 ? <HeroSlider banners={banners} /> : <div className="h-hero">
           <div className="h-hero-text">
             <h1><span>Wear elegance.</span><span className="gold-line">Live grace.</span></h1>
             <p>Handwoven silks, festive kurtis and bridal lehengas, chosen from master weavers across India.</p>
             <Go to="shop" cat="All" className="btn btn-wine">Shop the collection</Go>
           </div>
           <div className="h-hero-photo">{hero && <ProductImage p={hero} eager />}</div>
-        </div>
+        </div>}
         <ul className="trust" aria-label="Shopping with Aaromaley">
           {TRUST.map(([ic, t]) => <li key={ic}><Icon n={ic} s={20} />{t}</li>)}
         </ul>

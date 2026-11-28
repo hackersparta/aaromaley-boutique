@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- GraphQL responses are dynamic JSON; every value is mapped into typed objects (Product, Cart, ...) before leaving this file. */
 import 'server-only';
-import type { Address, Cart, CartLine, PaymentMethod, Product, Review, ShippingRate } from './types';
+import type { Address, Banner, Cart, CartLine, PaymentMethod, Product, Review, ShippingRate } from './types';
 import { EMPTY_CART } from './types';
 
 /**
@@ -94,6 +94,16 @@ function mapProduct(n: any): Product {
     shortDescription: stripHtml(n.shortDescription),
     c1, c2, z,
   };
+}
+
+/** Published homepage banners (Admin → Settings → Themes). Empty when none are published. */
+export async function getBanners(): Promise<Banner[]> {
+  try {
+    const res = await fetch(`${new URL(ENDPOINT).origin}/api/aaromaley/banners`, { headers: { Accept: 'application/json' }, next: { revalidate: 60 } });
+    return res.ok ? ((await res.json()) as Banner[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 export async function getProducts(): Promise<Product[]> {

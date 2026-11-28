@@ -34,6 +34,11 @@ Route::get('api/aaromaley/recent-buys', [StorefrontController::class, 'recentBuy
     ->middleware('throttle:60,1')
     ->name('aaromaley.recent-buys');
 
+// Homepage banners (Admin → Settings → Themes → "Homepage banners - desktop/phone"). ?preview=1 shows unpublished drafts.
+Route::get('api/aaromaley/banners', [StorefrontController::class, 'banners'])
+    ->middleware('throttle:120,1')
+    ->name('aaromaley.banners');
+
 // Instagram reels ("Watch and Buy" on the homepage, floating reel on matching product pages).
 Route::get('api/aaromaley/reels', [StorefrontController::class, 'reels'])
     ->middleware('throttle:120,1')

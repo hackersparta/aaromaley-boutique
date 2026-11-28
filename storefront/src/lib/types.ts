@@ -26,6 +26,9 @@ export type Product = {
   c1: string; c2: string; z: string;
 };
 
+/** Homepage banner: the phone image (4:5) is optional; link is a path inside the site. */
+export type Banner = { desktop: string; mobile: string | null; link: string; title: string };
+
 export type Review = { id: number; name: string; title: string; rating: number; comment: string; date: string };
 
 export type CartLine = {

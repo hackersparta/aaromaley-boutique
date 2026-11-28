@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import type { Cart, Product } from './types';
 import { EMPTY_CART } from './types';
 import { productItem, track } from './track';
+import { takeOffer } from '@/components/aaromaley/HeroSlider';
 
 export const RM = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -122,6 +123,14 @@ function useStoreValue(products: Product[]) {
     const [c] = await Promise.all([bag({ action: 'add', productId: p.id, quantity }), flyToBag(p, from)]);
     if (!c) return false;
     track('add_to_cart', { value: p.price * quantity, items: [productItem(p, quantity)] });
+    const offer = takeOffer();
+    if (offer && !c.coupon && !c.discount) {
+      try {
+        const r = await fetch('/api/bag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'coupon', code: offer }) });
+        const j = await r.json();
+        if (!j.error) { setCart(j); toast('Launch offer applied', { description: `${offer}: 10% off your first order` }); }
+      } catch { /* the shopper can still apply it in the bag */ }
+    }
     setBagBump(b => b + 1);
     toast('Added to bag', { description: p.name, action: { label: 'View bag', onClick: () => setOverlay('cart') } });
     return true;
