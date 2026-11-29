@@ -175,7 +175,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
   - Check the shipping charge against the box size first: the Shiprocket quote was about ₹150 vs the ₹99 we charge.
 - ✅ **Order email tracking link (29 Nov 2026):** every order confirmation email has a "Track your order" button, and the order number is a link. It opens /track/<order>-<code>: a secure link that never expires, showing status, items and courier tracking only (no address or phone). Order number + mobile on /track stays as a backup. The email greets the customer by the billing name (it said "Dear ," for guest orders), and the contact address is support@aaromaleyboutique.com (was hello@aaromaley.local).
 - ✅ **Invoice and email names (29 Nov 2026):** the invoice PDF is redesigned with the Aaromaley logo, business details, Billed to / Shipped to, an items table with SKU, totals and "includes GST". The Bagisto logo is gone. Orders now save the customer's name, so no email says "Dear ," (existing orders backfilled). ⏳ If you have a GSTIN, send it and it will print on every invoice (server setting AAROMALEY_GSTIN).
-- **Real products (started 29 Nov 2026):** AAR-S-001 Emerald Royale (tissue silk) and AAR-S-002 Royal Red Tissue Silk are live (₹850, MRP ₹1,133 = 25% off, stock 15 each, 6 photos each). They replaced the samples AAR-001/002. SKU format AAR-S-### for sarees, AAR-C-### for chudidhars. Saree pages no longer mention a blouse unless the description does. Next: replace the remaining sample products and photos.
+- **Real products (started 29 Nov 2026):** AAR-S-001 Emerald Royale (tissue silk) and AAR-S-002 Royal Red Tissue Silk are live (₹850, MRP ₹1,133 = 25% off, stock 15 each, 6 photos each). They replaced the samples AAR-001/002. **29 Nov: 7 more are live:** AAR-S-003 Royal Blue, 004 Bronze Brown, 005 Pink, 006 Black (tissue silk, ₹850/MRP ₹1,133), 007 Sage Green and 008 Sage Yellow Bridal Stone Work (₹1,499/MRP ₹1,999, free shipping, also on the Bridal page), and 012 Coffee Brown Katan Banarasi (₹999/MRP ₹1,332). Stock 15 each (assumed). ⏳ AAR-S-009 has photos but no text; 010 and 011 are empty folders. SKU format AAR-S-### for sarees, AAR-C-### for chudidhars. Saree pages no longer mention a blouse unless the description does. Next: replace the remaining sample products and photos.
 - **Real products:** replace the sample products and photos. Suja to confirm the size guide.
 - **YouTube** link for the footer.
 - **Reels:** add each product's SKU in the Instagram caption (e.g. `AAR-035` or `#AAR035`) so the reel links to the product. `#nosite` hides a reel.
@@ -190,7 +190,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 
 ## 🅿️ Smaller open items
 
-- (none right now)
+- **Product photo gallery with thumbnails (parked 29 Nov 2026, like the Madras Sarees reference):** one big photo (4:5, uncut) with a row of small thumbnails below, ‹ › arrows when they don't fit, a gold outline on the current one, and the reel as the last thumbnail with ▶. Phone: tap a thumbnail or swipe the big photo, kept in step. Computer: replaces today's stacked column; click thumbnails, arrows or keyboard. Price and Add to bag stay beside the photo.
 
 ---
 
