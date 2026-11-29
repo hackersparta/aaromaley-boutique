@@ -10,7 +10,7 @@ import { WatchAndBuy } from '../Reels';
 
 /*
  * Home, structured like a boutique storefront: banner, occasions, bestsellers, fabrics, collections, then the
- * bridal band (the page's one emerald band), the brand story, customer words and a closing line.
+ * bridal band (the page's one emerald band), the brand story and a closing line. (Customer words come back with real reviews.)
  * Content sits on soft white cards over the airy page surface; pills for chips and buttons.
  * Nothing moves by itself except the hero photo settling in on load; rows scroll only when the shopper scrolls them.
  */
@@ -18,11 +18,6 @@ const CRAFT: [string, string][] = [
   ['Sourced from the loom', 'Sarees come straight from weavers in Kanchipuram, Varanasi and Chanderi, who are paid when the piece leaves the loom.'],
   ['Checked by hand', 'Each piece is checked for its zari, colour fastness and length before it is photographed.'],
   ['Sent ready to wear', 'Gift-ready packing, free shipping above ₹1,499, cash on delivery and a 7-day size exchange.'],
-];
-const WORDS: [string, string][] = [
-  ['The Kanjivaram I wore for my wedding was even more beautiful in person. The packaging felt like a gift.', 'Lakshmi R., Chennai'],
-  ['Ordered on Monday, wore it to Diwali on Thursday. Cash on delivery and the exchange were easy.', 'Ananya K., Bengaluru'],
-  ['Finally a boutique that gets blouse sizing right. The size guide is spot on.', 'Meera S., Hyderabad'],
 ];
 const TRUST: [icon: string, text: string][] = [
   ['cash', 'Cash on delivery across India'], ['truck', `Free shipping above ${fmt(FREE_SHIPPING_FROM)}`], ['refresh', '7-day size exchange'],
@@ -166,7 +161,10 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       .then(r => (r.ok ? r.json() : null)).then(b => { if (Array.isArray(b) && b.length) setBanners(b); }).catch(() => {});
   }, []);
   const sku = (s?: string) => products.find(p => p.sku === s && p.images.length);
-  const hero = sku('AAR-012'), craft = sku('AAR-023'), bridal = sku('AAR-007');
+  // Photo spots: a chosen piece if it exists, else real pieces from the catalogue (never left empty).
+  const shown = products.filter(p => p.images.length);
+  const hero = sku('AAR-012') ?? shown[0], craft = sku('AAR-023') ?? shown[1] ?? shown[0];
+  const bridal = sku('AAR-007') ?? shown.find(p => p.bridal) ?? shown[2] ?? shown[0];
 
   const data = useMemo(() => {
     // Each photo tile shows a different piece where the catalogue allows it.
@@ -305,14 +303,6 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
           </div>
           <div className="story-photo">{craft && <ProductImage p={craft} />}</div>
         </div>
-      </div>
-
-      <div className="sec wrap">
-        <SecHead title="Customer words" />
-        <div className="h-words">
-          {WORDS.map(([q, who]) => <figure key={who} className="soft"><span className="qmark" aria-hidden="true">“</span><blockquote>{q}</blockquote><figcaption>{who}</figcaption></figure>)}
-        </div>
-        <p className="muted sm" style={{ marginTop: 20 }}>Sample reviews. Replace with real ones after launch.</p>
       </div>
 
       <div className="wrap closing">

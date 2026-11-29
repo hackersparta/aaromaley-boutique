@@ -205,6 +205,7 @@ class StorefrontController
 
         $build = fn () => $this->realOrders($preview)
             ->join('order_items as i', 'i.order_id', '=', 'o.id')->whereNull('i.parent_id')
+            ->join('products as p', 'p.id', '=', 'i.product_id')   // only pieces still in the shop
             ->join('addresses as a', fn ($j) => $j->on('a.order_id', '=', 'o.id')->where('a.address_type', 'order_shipping'))
             ->where('o.created_at', '>=', now()->subHours(72))
             ->orderByDesc('o.created_at')->limit(6)
