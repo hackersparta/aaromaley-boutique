@@ -6,7 +6,7 @@ export const sizesOf = (p: Product) => p.cat === 'Sarees' ? ['32', '34', '36', '
 export const defSize = (p: Product) => p.cat === 'Sarees' ? '36' : p.cat === 'Jewellery' ? 'One size' : 'M';
 export const colourName = (p: Product) => p.name.split('–')[1]?.trim() || p.tone;
 
-export const TONES: Record<string, string> = { Red: '#8E2A38', Green: '#3F7A5E', Pink: '#E4A9B5', Purple: '#7E5576', Blue: '#22577A', Ivory: '#EFE6DA', Yellow: '#D8A23B', Gold: '#C9A46A', Silver: '#B9BDC3' };
+export const TONES: Record<string, string> = { Red: '#8E2A38', Green: '#3F7A5E', Pink: '#E4A9B5', Purple: '#7E5576', Blue: '#22577A', Ivory: '#EFE6DA', Yellow: '#D8A23B', Gold: '#C9A46A', Silver: '#B9BDC3', Brown: '#7A4E2D', Black: '#1F1F1F' };
 export const CAT_SLUGS: Record<string, string> = { sarees: 'Sarees', lehengas: 'Lehengas', kurtis: 'Kurtis', 'co-ords': 'Co-ords', jewellery: 'Jewellery' };
 export const CATS = ['All', 'Sarees', 'Lehengas', 'Kurtis', 'Co-ords', 'Jewellery'];
 export const OCCASIONS = ['Wedding', 'Festive', 'Party', 'Everyday'];
