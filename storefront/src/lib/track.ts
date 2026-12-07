@@ -122,6 +122,17 @@ export function rememberOrder(p: Pending) {
   try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch { /* storage blocked */ }
 }
 
+/** Server copy of the Purchase for Meta's Conversions API (same-origin call, so ad blockers don't stop it). */
+function sendMetaServerPurchase(orderId: string) {
+  if (!adsConsented()) return;
+  const cookie = (n: string) => document.cookie.split('; ').find(c => c.startsWith(n + '='))?.slice(n.length + 1) ?? '';
+  fetch('/api/aaromaley/meta-purchase', {
+    method: 'POST', keepalive: true,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ order: orderId, fbp: cookie('_fbp'), fbc: cookie('_fbc'), url: location.href.split('?')[0] }),
+  }).catch(() => { /* best effort */ });
+}
+
 /** On the thank-you page: report the purchase once per order number. */
 export function reportPurchase(orderId: string) {
   try {
@@ -132,6 +143,7 @@ export function reportPurchase(orderId: string) {
     if (sent.includes(orderId)) return;
     const p: Pending = JSON.parse(raw);
     track('purchase', { transaction_id: orderId, value: p.value, tax: p.tax, shipping: p.shipping, ...(p.coupon ? { coupon: p.coupon } : {}), items: p.items });
+    sendMetaServerPurchase(orderId);
     if (consented()) localStorage.setItem(SENT_KEY, JSON.stringify([...sent, orderId].slice(-20)));
   } catch { /* storage blocked */ }
 }

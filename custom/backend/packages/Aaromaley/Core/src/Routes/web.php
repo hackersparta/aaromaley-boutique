@@ -34,6 +34,11 @@ Route::get('api/aaromaley/recent-buys', [StorefrontController::class, 'recentBuy
     ->middleware('throttle:60,1')
     ->name('aaromaley.recent-buys');
 
+// Meta Conversions API: server copy of a Purchase, sent from the thank-you page (only after cookie consent).
+Route::post('api/aaromaley/meta-purchase', [StorefrontController::class, 'metaPurchase'])
+    ->middleware('throttle:20,1')
+    ->name('aaromaley.meta-purchase');
+
 // Homepage banners (Admin → Settings → Themes → "Homepage banners - desktop/phone"). ?preview=1 shows unpublished drafts.
 Route::get('api/aaromaley/banners', [StorefrontController::class, 'banners'])
     ->middleware('throttle:120,1')

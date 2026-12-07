@@ -129,6 +129,82 @@ class StorefrontController
         return response()->json(app(Shiprocket::class)->deliveryInfo($pin));
     }
 
+    /**
+     * POST /api/aaromaley/meta-purchase { order, fbp?, fbc?, url? }  (browser, thank-you page, after cookie consent)
+     *
+     * Sends Meta a server-side copy of the Purchase so ad blockers and iPhone privacy don't lose the sale.
+     * Value and items come from the order in the database, never from the browser. Each order is sent at most
+     * once, only real orders from the last 2 days, and only IP, browser and Meta's own cookies are shared
+     * (no name, email, phone or address, as the privacy policy says).
+     */
+    public function metaPurchase(Request $request): JsonResponse
+    {
+        $cfg = config('aaromaley.meta');
+        $ref = trim((string) $request->input('order', ''));
+        if (! $cfg['pixel_id'] || ! $cfg['capi_token'] || $ref === '' || ! preg_match('/^[0-9A-Za-z-]{1,40}$/', $ref)) {
+            return response()->json(['ok' => false], 422);
+        }
+
+        $order = $this->realOrders(false)
+            ->where(fn ($q) => $q->where('o.increment_id', $ref)->orWhere('o.id', ctype_digit($ref) ? (int) $ref : 0))
+            ->where('o.created_at', '>=', now()->subDays(2))
+            ->first(['o.id', 'o.increment_id', 'o.base_grand_total']);
+        if (! $order) {
+            return response()->json(['ok' => false], 404);
+        }
+        if (! Cache::add('aar_meta_capi_'.$order->id, 1, now()->addDays(30))) {
+            return response()->json(['ok' => true, 'sent' => 'already']);
+        }
+
+        $items = DB::table('order_items')->where('order_id', $order->id)->whereNull('parent_id')
+            ->get(['sku', 'qty_ordered', 'base_price']);
+        $cookie = fn (string $v) => preg_match('/^fb\.\d\.\d+\.[A-Za-z0-9_.-]{1,500}$/', $v) ? $v : null;
+        $url = (string) $request->input('url', '');
+
+        $event = array_filter([
+            'event_name'       => 'Purchase',
+            'event_time'       => time(),
+            // Must match the browser pixel's eventID (lib/track.ts) so Meta keeps one of the two.
+            'event_id'         => 'order-'.$ref,
+            'action_source'    => 'website',
+            'event_source_url' => str_starts_with($url, 'https://aaromaleyboutique.com/') ? $url : 'https://aaromaleyboutique.com/',
+            'user_data'        => array_filter([
+                'client_ip_address' => $request->ip(),
+                'client_user_agent' => substr((string) $request->userAgent(), 0, 500),
+                'fbp'               => $cookie((string) $request->input('fbp', '')),
+                'fbc'               => $cookie((string) $request->input('fbc', '')),
+            ]),
+            'custom_data'      => [
+                'currency'     => 'INR',
+                'value'        => round((float) $order->base_grand_total, 2),
+                'order_id'     => (string) $order->increment_id,
+                'content_type' => 'product',
+                'content_ids'  => $items->pluck('sku')->values()->all(),
+                'contents'     => $items->map(fn ($i) => ['id' => $i->sku, 'quantity' => (int) $i->qty_ordered, 'item_price' => round((float) $i->base_price, 2)])->values()->all(),
+                'num_items'    => (int) $items->sum('qty_ordered'),
+            ],
+        ]);
+
+        try {
+            $res = \Illuminate\Support\Facades\Http::timeout(8)->asJson()
+                ->post("https://graph.facebook.com/{$cfg['graph_version']}/{$cfg['pixel_id']}/events?access_token=".urlencode($cfg['capi_token']),
+                    array_filter(['data' => [$event], 'test_event_code' => $cfg['test_code'] ?: null]));
+            if (! $res->successful()) {
+                Cache::forget('aar_meta_capi_'.$order->id);
+                \Illuminate\Support\Facades\Log::warning('Meta CAPI purchase failed', ['order' => $order->increment_id, 'status' => $res->status(), 'body' => substr($res->body(), 0, 500)]);
+
+                return response()->json(['ok' => false], 502);
+            }
+        } catch (\Throwable $e) {
+            Cache::forget('aar_meta_capi_'.$order->id);
+            \Illuminate\Support\Facades\Log::warning('Meta CAPI purchase error', ['order' => $order->increment_id, 'error' => $e->getMessage()]);
+
+            return response()->json(['ok' => false], 502);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
     /* ------------------------- social proof (real orders only) ------------------------- */
 
     /** Preview mode (owner's browser, ?preview=KEY once): test orders count too, so you can see the messages work. */

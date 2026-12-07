@@ -65,6 +65,15 @@ return [
         'repeat_after_minutes' => (int) env('AAROMALEY_ALERT_REPEAT_MINUTES', 60),
     ],
 
+    // Meta Pixel + Conversions API: the server sends its own copy of each Purchase (same event id as the
+    // browser pixel, so Meta counts it once). Only for visitors who said OK on the cookie notice. Token in .env only.
+    'meta' => [
+        'pixel_id'      => env('META_PIXEL_ID'),
+        'capi_token'    => env('META_CAPI_TOKEN'),
+        'graph_version' => env('META_GRAPH_VERSION', 'v23.0'),
+        'test_code'     => env('META_TEST_EVENT_CODE'), // set only while testing in Events Manager → Test events
+    ],
+
     'thresholds' => [
         'disk_free_percent_min'   => 15,   // alert below this much free disk
         'queue_backlog_max'       => 100,  // jobs waiting in the queue
