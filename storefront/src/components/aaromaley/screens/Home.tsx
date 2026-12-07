@@ -15,12 +15,12 @@ import { WatchAndBuy } from '../Reels';
  * Nothing moves by itself except the hero photo settling in on load; rows scroll only when the shopper scrolls them.
  */
 const CRAFT: [string, string][] = [
-  ['Sourced from the loom', 'Sarees come straight from weavers in Kanchipuram, Varanasi and Chanderi, who are paid when the piece leaves the loom.'],
-  ['Checked by hand', 'Each piece is checked for its zari, colour fastness and length before it is photographed.'],
-  ['Sent ready to wear', 'Gift-ready packing, free shipping above ₹1,499, cash on delivery and a 7-day size exchange.'],
+  ['Chosen by hand', 'Every saree is picked by our founder, Suja, from trusted weavers and suppliers.'],
+  ['Checked before it ships', 'Each piece is checked for its colour, weave and finish, so what reaches you is the saree you chose.'],
+  ['Easy to order', 'Free shipping above ₹1,499, cash on delivery, dispatch in 1–2 working days and a 7-day return or exchange.'],
 ];
 const TRUST: [icon: string, text: string][] = [
-  ['cash', 'Cash on delivery across India'], ['truck', `Free shipping above ${fmt(FREE_SHIPPING_FROM)}`], ['refresh', '7-day size exchange'],
+  ['cash', 'Cash on delivery across India'], ['truck', `Free shipping above ${fmt(FREE_SHIPPING_FROM)}`], ['refresh', '7-day return or exchange'],
   ['box', 'Ships in 1–2 days from Chennai'], ['needle', 'Blouse stitching on request'],
 ];
 type Tile = { label: string; to: string; cat?: string; q?: string; sku?: string; occ?: string; pick?: (l: Product[]) => Product[] };
@@ -43,12 +43,12 @@ const STORY_TILES: Story[] = [
 const CATEGORY_TILES: [label: string, cat: string][] = [
   ['Sarees', 'Sarees'], ['Lehengas', 'Lehengas'], ['Kurtis and sets', 'Kurtis'], ['Co-ords', 'Co-ords'], ['Jewellery', 'Jewellery'],
 ];
-// H2: price bands, the same ceilings as the header's "Shop by price" menu (PRICE_BANDS 2,999 / 4,999 / 9,999).
+// H2: price bands, in step with the header's "Shop by price" menu (PRICE_BANDS).
+// Fits today's ₹850–₹1,499 range. Old bands (Under ₹2,999 / ₹3,000–₹4,999 / ₹5,000–₹9,999 / ₹10,000 & above) are noted in TASKS.md to bring back.
 const PRICE_TILES: { label: string; min?: number; max?: number }[] = [
-  { label: 'Under ₹2,999', max: 2999 },
-  { label: '₹3,000 – ₹4,999', min: 3000, max: 4999 },
-  { label: '₹5,000 – ₹9,999', min: 5000, max: 9999 },
-  { label: '₹10,000 & above', min: 10000 },
+  { label: 'Under ₹1,000', max: 1000 },
+  { label: '₹1,001 – ₹1,299', min: 1001, max: 1299 },
+  { label: '₹1,300 & above', min: 1300 },
 ];
 type PriceTileData = { label: string; q: string; n: number; items: Product[] };
 
@@ -229,7 +229,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
         {banners.length === 0 && <div className="h-hero">
           <div className="h-hero-text">
             <h1><span>Wear elegance.</span><span className="gold-line">Live grace.</span></h1>
-            <p>Handwoven silks, festive kurtis and bridal lehengas, chosen from master weavers across India.</p>
+            <p>Tissue silks, Banarasi, Narayanpet and Kanchi cottons, and bridal stone-work sarees, each chosen by hand.</p>
             <Go to="shop" cat="All" className="btn btn-wine">Shop the collection</Go>
           </div>
           <div className="h-hero-photo">{hero && <ProductImage p={hero} eager />}</div>
@@ -271,7 +271,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
 
       {data.prices.length > 0 && <div className="sec wrap">
         <SecHead title="Shop by price" side={<Go to="shop" cat="All" q="sort=low" className="link">View all</Go>} />
-        <div className="price-tiles">
+        <div className={`price-tiles n${data.prices.length}`}>
           {data.prices.map((t, k) => <PriceTile key={t.label} t={t} delay={800 + k * 750} />)}
         </div>
       </div>}
@@ -291,7 +291,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       {data.best.length > 0 && <div className="sec wrap"><Row list={data.best} label="Bestsellers" /></div>}
 
       {feat && <div className="sec wrap">
-        <SecHead title="Every weave has its own story" intro="Silk from Kanchipuram, zari from Varanasi, cotton from the handlooms of Chanderi and Kota. Start with the fabric." />
+        <SecHead title="Every weave has its own story" intro="Shimmering tissue silk, Banarasi zari, and soft Narayanpet, silk cotton and Kanchi cotton. Start with the fabric." />
         <div className="weaves">
           <Go to="shop" cat="All" q={feat.q} className="wv wv-feat" ariaLabel={`${feat.label}, ${pieces(feat.n)}`}>
             {feat.p && <ProductImage p={feat.p} />}
@@ -314,8 +314,8 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
         {bridal && <div className="h-bridal-photo"><ProductImage p={bridal} /></div>}
         <div className="wrap h-bridal-in">
           <h2>The bridal edit</h2>
-          <p>Heirloom silks and lehengas for the wedding, with a stylist who stays with you until the day.</p>
-          <Go to="bridal" className="btn btn-gold">Book a styling session</Go>
+          <p>Stone-work bridal sarees in soft, graceful shades, for your wedding day and every celebration around it.</p>
+          <Go to="shop" cat="Bridal" className="btn btn-gold">Shop the bridal edit</Go>
         </div>
       </div>
 

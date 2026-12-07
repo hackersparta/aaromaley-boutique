@@ -16,13 +16,13 @@ import type { Reel } from '@/lib/reels';
 const enc = (v: string[]) => v.map(encodeURIComponent).join(',');
 /** One line under the category title in the banner. */
 const BLURB: Record<string, string> = {
-  All: 'Handwoven sarees, lehengas, kurtis, co-ords and jewellery, chosen from weavers across India.',
+  All: 'Tissue silk, Banarasi, cotton and bridal sarees, each chosen by hand.',
   Sarees: 'Silk, tissue and everyday handloom sarees, chosen for every occasion.',
   Lehengas: 'Lehengas for the wedding, the sangeet and every festive evening in between.',
   Kurtis: 'Kurtas and kurta sets in cotton, chikankari and silk, for work days and festive ones.',
   'Co-ords': 'Easy two-piece sets in linen, cotton and silk blends.',
   Jewellery: 'Temple, kundan and oxidised pieces to finish the look.',
-  Bridal: 'Heirloom silks, lehengas and jewellery for the wedding day.',
+  Bridal: 'Stone-work bridal sarees for your wedding day and every celebration around it.',
 };
 
 export default function Shop({ cat, init }: { cat: string; init?: ShopParams }) {

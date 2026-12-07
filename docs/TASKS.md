@@ -30,6 +30,19 @@ _Last updated: 28 Nov 2026_
 
 ---
 
+## ↩️ Bring back when those products arrive (changed 8 Dec 2026 to fit today's saree-only, ₹850–₹1,499 catalogue)
+Today's site only shows what we actually sell. When pricier sarees, lehengas, kurtis, co-ords or jewellery are added, restore these:
+- **Price bands** (`PRICE_BANDS` in lib/format.ts, header "Shop by price" menu): now Under ₹1,000 / ₹1,299 / ₹1,499. Old: Under ₹2,999 / ₹4,999 / ₹9,999.
+- **Homepage "Shop by price" tiles** (Home.tsx `PRICE_TILES`): now Under ₹1,000 · ₹1,001–₹1,299 · ₹1,300 & above. Old: Under ₹2,999 · ₹3,000–₹4,999 · ₹5,000–₹9,999 · ₹10,000 & above. Better: pick bands to fit the price range at that time.
+- **Footer "Popular" links** (layout.tsx `POPULAR`): now tissue silk, Banarasi, Narayanpet, silk cotton, Kanchi cotton, under ₹1,000, wedding / festive / everyday sarees. Old: Kanchipuram silk, Banarasi, wedding lehengas, party wear under ₹4,999, sarees under ₹2,999, everyday cotton, festive kurta sets, everyday co-ords, wedding jewellery.
+- **Search "Trending" chips**: now Tissue · Bridal · Cotton · Banarasi · Narayanpet. Old: Kanjivaram · Bridal · Cotton · Organza · Jhumkas. Search hint was "Search sarees, lehengas, fabrics…".
+- **Wording**: homepage hero line, "Every weave" intro, shop page lines (All, Bridal) and the site description no longer mention lehengas, kurtis, jewellery or Kanchipuram / Varanasi / Chanderi / Kota weavers. Add them back only when true.
+- **Bridal band**: button now "Shop the bridal edit" (/shop/bridal). Old: "Book a styling session" (/bridal page) with "a stylist who stays with you until the day". ❓ Owner: is a styling session offered? If yes, we can add it back. The header "Bridal" link still opens the /bridal page.
+- **Craft section**: now "Chosen by hand" (Suja picks every saree from trusted weavers and suppliers) · "Checked before it ships" · "Easy to order" (free shipping ₹1,499+, COD, dispatch 1–2 working days, 7-day return or exchange). Old: weavers in Kanchipuram/Varanasi/Chanderi paid at the loom, zari/colour-fastness checks, gift-ready packing, 7-day size exchange.
+- Kept as true (owner, 8 Dec 2026): **"Blouse stitching on request"** in the trust strip.
+
+---
+
 ## 🅿️ Parked: homepage ideas from the benchmark (madrassarees.com)
 
 We'll go through these one by one.

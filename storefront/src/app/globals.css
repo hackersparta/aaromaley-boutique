@@ -1218,3 +1218,12 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .st-tile .glass{flex-direction:column;align-items:center;gap:3px;border-radius:18px}
 .st-tile .glass b{font:500 clamp(17px,1.5vw,21px)/1.15 var(--f-d)}
 @media (max-width:760px){.st-tile .glass{border-radius:14px}.st-tile .glass b{font-size:15px}.st-tile .glass span{font-size:11.5px;line-height:1.3}}
+
+/* Bridal band: product photos are portrait, so a narrower panel anchored near the top keeps the face and drape in view. */
+.h-bridal-photo{width:44%}
+.h-bridal-photo .pimg{object-position:50% 14%}
+@media (max-width:760px){.h-bridal-photo{width:100%}.h-bridal-photo .pimg{object-position:50% 10%}}
+
+/* Three price bands: one even row on every screen. */
+.price-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.price-tiles.n3{gap:8px}.price-tiles.n3 .glass{left:5px;right:5px;bottom:6px;padding:6px 4px;font-size:11.5px}.price-tiles.n3 .glass span{font-size:10.5px}}

@@ -52,7 +52,7 @@ function useNav(): NavItem[] {
     const fabrics = fabricGroups(products);
     const bands = PRICE_BANDS.map(m => ({ m, n: products.filter(p => p.price <= m).length })).filter(b => b.n > 0);
     return [
-      { key: 'cat', label: 'Shop by category', to: 'shop', cat: 'All', feature: topPiece(products.filter(p => p.cat === 'Lehengas')), cols: [
+      { key: 'cat', label: 'Shop by category', to: 'shop', cat: 'All', feature: topPiece(products.filter(p => p.cat === 'Lehengas')) ?? topPiece(products.filter(p => p.bridal)) ?? topPiece(products), cols: [
         { h: 'Category', links: [...cats.map(([label, cat]) => ({ label, to: 'shop', cat, n: catN(cat) })).filter(l => l.n > 0),
           { label: `Shop all ${products.length} pieces`, to: 'shop', cat: 'All', all: true }] },
         { h: 'Occasion', links: OCCASIONS.map(o => ({ label: o, to: 'shop', cat: 'All', q: `occasion=${o}`, n: occN(o) })).filter(l => l.n > 0) },
@@ -165,11 +165,12 @@ export function TabBar() {
 
 // Footer links to useful shop filters, for shoppers and for search engines. Fabric names match the catalogue.
 const POPULAR: [label: string, cat: string, q: string][] = [
-  ['Kanchipuram silk sarees', 'Sarees', 'fabric=Kanchipuram%20silk'], ['Banarasi sarees', 'Sarees', 'fabric=Banarasi%20silk,Banarasi%20georgette'],
-  ['Wedding lehengas', 'Lehengas', 'occasion=Wedding'], [`Party wear under ${fmt(4999)}`, 'All', 'occasion=Party&max=4999'],
-  [`Sarees under ${fmt(2999)}`, 'Sarees', 'max=2999'], ['Everyday cotton sarees', 'Sarees', 'fabric=Handloom%20cotton,Kota%20doria%20cotton'],
-  ['Festive kurta sets', 'Kurtis', 'occasion=Festive'], ['Everyday co-ords', 'Co-ords', 'occasion=Everyday'],
-  ['Wedding jewellery', 'Jewellery', 'occasion=Wedding'], ['New arrivals', 'All', 'sort=new'],
+  // Today's catalogue (sarees only). The old list (lehengas, kurtis, jewellery, Kanchipuram silk…) is in TASKS.md to bring back.
+  ['Tissue silk sarees', 'Sarees', 'fabric=Tissue%20silk'], ['Banarasi silk sarees', 'Sarees', 'fabric=Katan%20Banarasi%20silk'],
+  ['Narayanpet cotton sarees', 'Sarees', 'fabric=Narayanpet%20cotton'], ['Silk cotton sarees', 'Sarees', 'fabric=Silk%20cotton'],
+  ['Kanchi cotton sarees', 'Sarees', 'fabric=Kanchi%20cotton'], [`Sarees under ${fmt(1000)}`, 'Sarees', 'max=1000'],
+  ['Wedding sarees', 'Sarees', 'occasion=Wedding'], ['Festive sarees', 'Sarees', 'occasion=Festive'],
+  ['Everyday sarees', 'Sarees', 'occasion=Everyday'], ['New arrivals', 'All', 'sort=new'],
 ];
 
 /** Floating WhatsApp chat about the current page. Hidden without a number, and on checkout. */
@@ -434,11 +435,11 @@ export function SearchSheet() {
         <div className="wrap" style={{ paddingBlock: '20px 28px', display: 'grid', gap: 18, maxHeight: '88vh', overflow: 'auto' }}>
           <SheetHeader className="sr-only"><SheetTitle>Search</SheetTitle><SheetDescription>Search the Aaromaley collection</SheetDescription></SheetHeader>
           <div className="search-in"><Icon n="search" s={26} /><label htmlFor="q" className="sr-only">Search</label>
-            <input id="q" autoFocus placeholder="Search sarees, lehengas, fabrics…" autoComplete="off" enterKeyHint="search" value={q} onChange={e => setQ(e.target.value)}
+            <input id="q" autoFocus placeholder="Search sarees, fabrics, colours…" autoComplete="off" enterKeyHint="search" value={q} onChange={e => setQ(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' && q.trim()) { e.preventDefault(); setOverlay(null); go('shop', { cat: 'All', q: 'q=' + encodeURIComponent(q.trim()) }); } }} /></div>
           <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
             <span className="muted sm">Trending:</span>
-            {['Kanjivaram', 'Bridal', 'Cotton', 'Organza', 'Jhumkas'].map(t => <button key={t} className="chip" onClick={() => setQ(t === 'Kanjivaram' ? 'Kan' : t)}>{t}</button>)}
+            {['Tissue', 'Bridal', 'Cotton', 'Banarasi', 'Narayanpet'].map(t => <button key={t} className="chip" onClick={() => setQ(t)}>{t}</button>)}
           </div>
           <div className="sres">
             {res.length ? res.map(p => (

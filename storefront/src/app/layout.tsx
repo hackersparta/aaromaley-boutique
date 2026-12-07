@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   // Meta Business Manager domain verification (Brand safety → Domains). Keep this tag.
   other: { 'facebook-domain-verification': '50ia9y1wh8trbfwkhssweknu8h91vo' },
   title: { default: 'Aaromaley Boutique — Wear Elegance. Live Grace.', template: '%s | Aaromaley Boutique' },
-  description: 'Handwoven Kanchipuram silks, festive kurtis and bridal lehengas from India’s finest weavers. Free shipping above ₹1,499 and cash on delivery across India.',
+  description: 'Handpicked sarees: tissue silk, Banarasi, Narayanpet, silk cotton and Kanchi cotton, and bridal stone-work sarees. Free shipping above ₹1,499 and cash on delivery across India.',
   icons: {
     icon: [{ url: '/icon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/icon-48.png', sizes: '48x48', type: 'image/png' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
     apple: '/apple-icon.png',

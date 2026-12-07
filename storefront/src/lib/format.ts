@@ -21,7 +21,7 @@ export const multiBuyTier = (qty: number) => [...MULTI_BUY].reverse().find(t => 
 // Razorpay public key id (safe in the browser); the secret stays on the server.
 export const RAZORPAY_KEY_ID = 'rzp_live_U2tNYAbtTPz7VA';
 /** Price ceilings (incl. GST) used by the "Shop by price" menu, the home collection tabs and footer links. */
-export const PRICE_BANDS = [2999, 4999, 9999];
+export const PRICE_BANDS = [1000, 1299, 1499]; // fits today's ₹850–₹1,499 range; was [2999, 4999, 9999] (TASKS.md: restore when pricier pieces arrive)
 export const SORTS = ['pop', 'new', 'low', 'high', 'rating'];
 
 /**
