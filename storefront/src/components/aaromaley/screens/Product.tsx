@@ -139,8 +139,8 @@ export default function Product({ product: p }: { product: P }) {
               <div className="lbl"><span>{p.cat === 'Sarees' ? 'Blouse' : 'Size'}</span><button className="link sm" onClick={() => setOverlay('size')}>Size guide</button></div>
               <p className="sm muted">{fit}</p>
             </div>}
-            {p.inStock && stats?.left != null && stats.left > 0 && <div className="stock-left" role="status">
-              <p>Please hurry! Only {stats.left} left in stock</p>
+            {p.inStock && stats?.left != null && <div className="stock-left" role="status">
+              <p>{stats.left > 0 ? <>Please hurry! Only {stats.left} left in stock</> : <>0 left in stock</>}</p>
               <div className="stock-bar"><i style={{ width: Math.max(8, Math.min(100, stats.left * 10)) + '%' }} /></div>
             </div>}
             {p.inStock && <div className="qty-card soft">
