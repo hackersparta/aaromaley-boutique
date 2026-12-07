@@ -75,7 +75,7 @@ We'll go through these one by one.
 
 ### H6. More ideas from the benchmark, if wanted later
 - "Spotlight: style for every day" row.
-- "Message from our founder" section with Suja's photo and a few lines.
+- ✅ **"Message from our founder" live (7 Dec 2026):** homepage section after "From the loom to your wardrobe": Suja's photo (lavender cotton saree, public/brand/founder-suja.jpg, 4:5, 252 KB) and a drafted note "Every saree, chosen by hand", signed Suja, Founder. ⏳ Suja to approve or change the words (they're in Home.tsx).
 - Real customer reviews to replace the sample ones (once real orders come in).
 
 ---

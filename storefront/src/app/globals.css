@@ -747,6 +747,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
 .h-words figcaption{font-size:14px;color:var(--muted)}
 .qmark{font:500 76px/.5 var(--f-d);color:var(--blush);height:26px}
 
+/* Founder note: photo left, words right (photo on top on phones) */
+.founder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);padding:clamp(12px,1.4vw,18px);align-items:center}
+.founder-photo{border-radius:var(--r-md);overflow:hidden;background:var(--sand);aspect-ratio:4/5}
+.founder-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.founder-text{padding:clamp(18px,3.4vw,48px);display:flex;flex-direction:column}
+.founder-text .h2{font-size:clamp(30px,3.2vw,44px);color:var(--brand);max-width:13em}
+.founder-text>p:not(.eyebrow):not(.founder-sign){color:var(--muted);font-size:16px;line-height:1.8;margin-top:16px;max-width:36em}
+.founder-sign{margin-top:26px;font:500 30px/1 var(--f-d);color:var(--brand);display:flex;flex-direction:column;gap:8px}
+.founder-sign span{font:500 12px/1.2 var(--f-c);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+@media (max-width:760px){.founder{grid-template-columns:1fr}.founder-text{padding:12px 8px 18px}}
 .closing{text-align:center;padding-block:clamp(64px,8vw,112px);display:grid;gap:18px;justify-items:center}
 .closing p{font:500 clamp(30px,3.6vw,50px)/1.15 var(--f-d);color:var(--brand);max-width:16em;text-wrap:balance}
 

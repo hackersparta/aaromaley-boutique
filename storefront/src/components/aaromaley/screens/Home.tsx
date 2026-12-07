@@ -10,7 +10,7 @@ import { WatchAndBuy } from '../Reels';
 
 /*
  * Home, structured like a boutique storefront: banner, occasions, bestsellers, fabrics, collections, then the
- * bridal band (the page's one emerald band), the brand story and a closing line. (Customer words come back with real reviews.)
+ * bridal band (the page's one emerald band), the brand story, a note from the founder and a closing line. (Customer words come back with real reviews.)
  * Content sits on soft white cards over the airy page surface; pills for chips and buttons.
  * Nothing moves by itself except the hero photo settling in on load; rows scroll only when the shopper scrolls them.
  */
@@ -302,6 +302,25 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
             <div className="story-list">{CRAFT.map(([t, d]) => <div key={t}><b>{t}</b><p>{d}</p></div>)}</div>
           </div>
           <div className="story-photo">{craft && <ProductImage p={craft} />}</div>
+        </div>
+      </div>
+
+      {/* Message from our founder (H6). Photo: public/brand/founder-suja.jpg. Words drafted 7 Dec 2026 for Suja to approve. */}
+      <div className="sec wrap">
+        <div className="founder soft">
+          <div className="founder-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/founder-suja.jpg" alt="Suja, founder of Aaromaley Boutique, in a lavender cotton saree" loading="lazy" width={960} height={1200} />
+          </div>
+          <div className="founder-text">
+            <p className="eyebrow">A note from our founder</p>
+            <h2 className="h2">Every saree, chosen by hand</h2>
+            <span className="zari" aria-hidden="true" />
+            <p>Vanakkam! I&rsquo;m Suja. Aaromaley began with a simple love: the joy of draping a saree that feels just right.</p>
+            <p>I choose every piece you see here myself, and check the colour, the weave and the finish, so what reaches you is the saree you fell in love with.</p>
+            <p>A festival, a wedding, or an ordinary day that deserves a little grace: I hope you find a saree here that feels like it was waiting for you. Thank you for letting Aaromaley be part of your story.</p>
+            <p className="founder-sign">Suja<span>Founder, Aaromaley Boutique</span></p>
+          </div>
         </div>
       </div>
 
