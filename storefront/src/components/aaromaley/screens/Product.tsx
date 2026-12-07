@@ -233,7 +233,7 @@ export default function Product({ product: p }: { product: P }) {
                   {(rvPhotos[r.id] ?? []).length > 0 && <div className="rv-photos">{rvPhotos[r.id].map((u, k) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <a key={u} href={u} target="_blank" rel="noopener noreferrer"><img src={u} alt={`Customer photo ${k + 1} from ${r.name}`} loading="lazy" /></a>))}</div>}
-                  <p className="muted sm">{r.name}, {new Date(r.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                  <p className="muted sm">{r.name}</p>
                 </li>))}
               {p.reviews.length > 3 && !allReviews && <li><button className="link" onClick={() => setAllReviews(true)}>Show all {p.reviews.length} reviews</button></li>}
             </ul>
