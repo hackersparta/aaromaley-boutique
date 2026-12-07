@@ -831,9 +831,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
 /* ---------- Product page ---------- */
 .pdp{align-items:start}
 .gal-wrap{position:relative;min-width:0}
-.gal{display:grid;gap:12px}
-.gal-img{position:relative;aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;background:var(--sand);box-shadow:var(--soft-shadow)}
+/* Gallery: one big 4:5 photo (whole, never cut) + thumbnail strip, kept in step */
+.gal-main{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-md);box-shadow:var(--soft-shadow);background:var(--sand);outline:none}
+.gal::-webkit-scrollbar{display:none}
+.gal:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gal-img{position:relative;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
 .gal-dots{display:none}
+.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.9);border:1px solid var(--soft-line);color:var(--ink);box-shadow:0 6px 18px -8px rgb(11 35 29/.4);cursor:pointer;transition:opacity .2s}
+.gal-arrow.prev{left:14px}.gal-arrow.next{right:14px}
+.gal-arrow:disabled{opacity:0;pointer-events:none}
+.gal-count{position:absolute;right:14px;bottom:14px;z-index:2;padding:5px 10px;border-radius:999px;background:rgb(11 35 29/.55);color:#fff;font:500 12px/1 var(--f-b)}
+.gal-thumbs{position:relative;margin-top:12px}
+.th-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:3px;scroll-behavior:smooth}
+.th-strip::-webkit-scrollbar{display:none}
+.th-btn{position:relative;flex:0 0 76px;aspect-ratio:4/5;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sand);cursor:pointer;opacity:.72;outline:2px solid transparent;outline-offset:1px;transition:opacity .2s,outline-color .2s}
+.th-btn .pimg,.th-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.th-btn:hover{opacity:1}
+.th-btn.on{opacity:1;outline-color:var(--gold)}
+.th-btn:focus-visible{outline-color:var(--gold-d)}
+.th-reel{background:var(--wine)}
+.th-reel-bg{position:absolute;inset:0;background:var(--wine)}
+.th-play{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgb(11 35 29/.6);color:#fff}
+.th-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink);box-shadow:0 4px 12px -6px rgb(11 35 29/.4);cursor:pointer}
+.th-arrow.l{left:-6px}.th-arrow.r{right:-6px}
+@media (hover:none){.gal-arrow{display:none}}
 .info{align-self:start;gap:20px}
 .info>*{min-width:0}
 .info-head{display:grid;gap:10px}
@@ -869,12 +891,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
 .pdp-dock .btn-line{color:var(--brand)}
 @media (max-width:900px){
   .pdp-dock{display:none}
-  .gal{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,5vw,80px))}
-  .gal::-webkit-scrollbar{display:none}
-  .gal-img{flex:0 0 100%;scroll-snap-align:start;border-radius:0;box-shadow:none;aspect-ratio:4/5;height:auto} /* same 4:5 shape as the photos: shown whole, never cut */
-  .gal-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-  .gal-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}
-  .gal-dots i.on{background:var(--ink)}
+  .gal-main{margin-inline:calc(-1*clamp(16px,5vw,80px))}
+  .gal{border-radius:0;box-shadow:none}
+  .gal-img{aspect-ratio:4/5;height:auto} /* same 4:5 shape as the photos: shown whole, never cut */
+  .th-btn{flex-basis:60px;border-radius:8px}
+  .th-strip{gap:8px}
   .spec{padding:16px 18px;gap:14px 16px}
 }
 .sheet-foot{position:sticky;bottom:calc(-1*(20px + env(safe-area-inset-bottom,0px)));display:grid;grid-template-columns:1fr 2fr;gap:10px;background:var(--ivory);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin-top:-8px}

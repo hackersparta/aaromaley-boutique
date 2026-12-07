@@ -190,7 +190,8 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 
 ## 🅿️ Smaller open items
 
-- **Product photo gallery with thumbnails (parked 29 Nov 2026, like the Madras Sarees reference):** one big photo (4:5, uncut) with a row of small thumbnails below, ‹ › arrows when they don't fit, a gold outline on the current one, and the reel as the last thumbnail with ▶. Phone: tap a thumbnail or swipe the big photo, kept in step. Computer: replaces today's stacked column; click thumbnails, arrows or keyboard. Price and Add to bag stay beside the photo.
+- (none right now)
+- ✅ **Done 7 Dec 2026: Product photo gallery with thumbnails** (was parked 29 Nov 2026, like the Madras Sarees reference): one big photo (4:5, uncut) with a row of small thumbnails below, ‹ › arrows when they don't fit, a gold outline on the current one, and the reel as the last thumbnail with ▶. Phone: tap a thumbnail or swipe the big photo, kept in step. Computer: replaces today's stacked column; click thumbnails, arrows or keyboard. Price and Add to bag stay beside the photo.
 
 ---
 

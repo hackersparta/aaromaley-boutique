@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type UIEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type UIEvent } from 'react';
+import type { Reel } from '@/lib/reels';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { COD_FEE, fmt, FREE_SHIPPING_FROM, ONLINE_DISCOUNT } from '@/lib/format';
 import { pushRecent } from '@/lib/recent';
@@ -88,10 +89,42 @@ export default function Product({ product: p }: { product: P }) {
     } catch { setPinRes({ s: 'unknown', v }); }
   };
   // The product's reel (caption has its SKU) is added as the last gallery slide.
-  const [hasReel, setHasReel] = useState(false);
-  useEffect(() => { setHasReel(false); }, [p.id]);
+  const [reel, setReel] = useState<Reel | null>(null);
+  const hasReel = !!reel;
   const slideCount = imgCount + (hasReel ? 1 : 0);
+  // Gallery: one big photo (swipe / arrows / keys) kept in step with the thumbnail strip below it.
+  const galRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [stripEnds, setStripEnds] = useState({ l: false, r: false });
+  useEffect(() => { setReel(null); setShown(0); galRef.current?.scrollTo({ left: 0 }); }, [p.id]);
   const onSwipe = (e: UIEvent<HTMLDivElement>) => { const el = e.currentTarget; setShown(Math.round(el.scrollLeft / el.clientWidth)); };
+  const goTo = (i: number) => {
+    const el = galRef.current; if (!el) return;
+    const n = Math.max(0, Math.min(slideCount - 1, i));
+    el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' });
+    setShown(n);
+  };
+  const onGalKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(shown + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(shown - 1); }
+  };
+  const checkStrip = () => {
+    const s = stripRef.current; if (!s) return;
+    setStripEnds({ l: s.scrollLeft > 2, r: s.scrollLeft + s.clientWidth < s.scrollWidth - 2 });
+  };
+  useEffect(() => {
+    checkStrip();
+    window.addEventListener('resize', checkStrip);
+    return () => window.removeEventListener('resize', checkStrip);
+  }, [slideCount]);
+  // Keep the current thumbnail in view inside the strip (sideways only, the page itself doesn't jump).
+  useEffect(() => {
+    const s = stripRef.current; const t = s?.children[shown] as HTMLElement | undefined;
+    if (!s || !t) return;
+    if (t.offsetLeft < s.scrollLeft) s.scrollTo({ left: t.offsetLeft - 4, behavior: 'smooth' });
+    else if (t.offsetLeft + t.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollTo({ left: t.offsetLeft + t.offsetWidth - s.clientWidth + 4, behavior: 'smooth' });
+  }, [shown]);
+  const moveStrip = (dir: number) => { const s = stripRef.current; if (s) s.scrollBy({ left: dir * s.clientWidth * 0.8, behavior: 'smooth' }); };
   // The bag API takes a quantity, so the stepper's value goes through in one request.
   const add = async () => { setAdding(true); await addToCart(p, document.getElementById('pdpMain'), qty); setAdding(false); };
   const buy = async () => { setAdding(true); const ok = await addToCart(p, null, qty); setAdding(false); if (ok) go('checkout'); };
@@ -111,13 +144,35 @@ export default function Product({ product: p }: { product: P }) {
         <Crumbs items={[['Home', 'home'], [p.cat, 'shop', p.cat], [p.name]]} />
         <div className="pdp">
           <div className="gal-wrap">
-            <div className="gal" onScroll={onSwipe} aria-label={`${p.name} photos`}>
-              {Array.from({ length: imgCount }, (_, v) => (
-                <div key={v} className="gal-img" id={v === 0 ? 'pdpMain' : undefined}><ProductImage p={p} v={v} eager={v === 0} /></div>
-              ))}
-              <GalleryReel product={p} onFound={setHasReel} />
+            <div className="gal-main" onKeyDown={onGalKey}>
+              <div className="gal" ref={galRef} onScroll={onSwipe} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={`${p.name} photos, use the arrow keys to move`}>
+                {Array.from({ length: imgCount }, (_, v) => (
+                  <div key={v} className="gal-img" id={v === 0 ? 'pdpMain' : undefined}><ProductImage p={p} v={v} eager={v === 0} /></div>
+                ))}
+                <GalleryReel product={p} onFound={setReel} />
+              </div>
+              {slideCount > 1 && <>
+                <button className="gal-arrow prev" aria-label="Previous photo" disabled={shown <= 0} onClick={() => goTo(shown - 1)}><Icon n="back" s={20} /></button>
+                <button className="gal-arrow next" aria-label="Next photo" disabled={shown >= slideCount - 1} onClick={() => goTo(shown + 1)}><Icon n="chev" s={20} /></button>
+                <span className="gal-count" aria-live="polite">{shown + 1} / {slideCount}</span>
+              </>}
             </div>
-            {slideCount > 1 && <div className="gal-dots" aria-hidden="true">{Array.from({ length: slideCount }, (_, v) => <i key={v} className={v === shown ? 'on' : ''} />)}</div>}
+            {slideCount > 1 && <div className="gal-thumbs">
+              {stripEnds.l && <button className="th-arrow l" aria-label="Scroll thumbnails left" onClick={() => moveStrip(-1)}><Icon n="back" s={16} /></button>}
+              <div className="th-strip" ref={stripRef} onScroll={checkStrip}>
+                {Array.from({ length: imgCount }, (_, v) => (
+                  <button key={v} className={`th-btn ${v === shown ? 'on' : ''}`} aria-label={`Show photo ${v + 1} of ${imgCount}`} aria-current={v === shown} onClick={() => goTo(v)}>
+                    <ProductImage p={p} v={v} />
+                  </button>
+                ))}
+                {reel && <button className={`th-btn th-reel ${shown === imgCount ? 'on' : ''}`} aria-label="Show the reel" aria-current={shown === imgCount} onClick={() => goTo(imgCount)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {reel.cover ? <img src={reel.cover} alt="" loading="lazy" /> : <span className="th-reel-bg" />}
+                  <span className="th-play" aria-hidden="true"><Icon n="play" s={14} /></span>
+                </button>}
+              </div>
+              {stripEnds.r && <button className="th-arrow r" aria-label="Scroll thumbnails right" onClick={() => moveStrip(1)}><Icon n="chev" s={16} /></button>}
+            </div>}
           </div>
 
           <div className="info">

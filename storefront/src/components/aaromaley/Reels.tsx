@@ -227,14 +227,14 @@ export function FloatingReel({ product }: { product: Product }) {
  * The product's own reel as the last slide of the product photo gallery (only when a reel's caption has this
  * product's SKU). Plays silently while on screen; a tap opens the full-screen player with sound.
  */
-export function GalleryReel({ product, onFound }: { product: Product; onFound?: (found: boolean) => void }) {
+export function GalleryReel({ product, onFound }: { product: Product; onFound?: (reel: Reel | null) => void }) {
   const [reels, setReels] = useState<Reel[]>([]);
   const [open, setOpen] = useState(false);
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     let live = true;
     setReels([]);
-    fetchReels({ product: product.id, limit: 5 }).then(l => { if (live) { setReels(l); onFound?.(l.length > 0); } });
+    fetchReels({ product: product.id, limit: 5 }).then(l => { if (live) { setReels(l); onFound?.(l[0] ?? null); } });
     return () => { live = false; };
   }, [product.id, onFound]);
   const r = reels[0];
