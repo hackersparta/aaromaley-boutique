@@ -243,6 +243,8 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
         </div>
       </div>
 
+      <NewArrivals list={data.fresh} />
+
       {data.stories.length > 0 && <div className="sec wrap">
         <SecHead title="Find your saree" side={<Go to="shop" cat="All" className="link">View all</Go>} />
         <div className="occ story-tiles">
@@ -254,8 +256,6 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
           ))}
         </div>
       </div>}
-
-      <NewArrivals list={data.fresh} />
 
       {data.categories.length > 0 && <div className="sec wrap">
         <SecHead title="Shop by category" side={<Go to="shop" cat="All" className="link">View all</Go>} />
