@@ -29,7 +29,7 @@ export const SORTS = ['pop', 'new', 'low', 'high', 'rating'];
  * values; each family gathers the ones that match, first match wins. Jewellery materials are left out.
  */
 const FABRIC_FAMILIES: [label: string, test: RegExp][] = [
-  ['Kanchipuram silk', /kanchipuram/i], ['Banarasi', /banarasi/i], ['Chanderi', /chanderi/i],
+  ['Tissue silk', /tissue/i], ['Kanchipuram silk', /kanchipuram/i], ['Banarasi', /banarasi/i], ['Silk cotton', /silk cotton/i], ['Chanderi', /chanderi/i],
   ['Paithani, Mysore and ikat silk', /paithani|mysore|ikat/i], ['Organza', /organza/i], ['Georgette and chiffon', /georgette|chiffon/i],
   ['Cotton and handloom', /cotton/i], ['Linen', /linen/i],
 ];

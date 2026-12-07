@@ -1227,3 +1227,22 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 /* Three price bands: one even row on every screen. */
 .price-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.price-tiles.n3{gap:8px}.price-tiles.n3 .glass{left:5px;right:5px;bottom:6px;padding:6px 4px;font-size:11.5px}.price-tiles.n3 .glass span{font-size:10.5px}}
+
+.h-bridal-btns{gap:12px;flex-wrap:wrap}
+.h-bridal-in .btn-line{color:var(--on-dark)}
+
+/* Product photos are full-length portraits: when a frame crops them, keep the top (face) in view. */
+.pimg{object-position:50% 12%}
+/* Weaves grid with fewer than six small tiles: no empty slots. */
+.weaves.r1,.weaves.r2,.weaves.r3{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.weaves.r1 .wv-feat,.weaves.r2 .wv-feat{grid-row:span 2}
+.weaves.r1{grid-auto-rows:clamp(300px,29vw,420px)}
+.weaves.r1 .wv-feat{grid-row:span 1}
+.weaves.r2{grid-auto-rows:clamp(220px,22vw,310px)}
+.weaves.r4{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));grid-auto-rows:clamp(220px,22vw,310px)}
+.weaves.r4 .wv-feat{grid-row:span 2}
+@media (max-width:900px){
+  .weaves.r1,.weaves.r2,.weaves.r3,.weaves.r4{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .weaves .wv-feat{grid-row:auto}
+  .weaves.r1 .wv:last-child:not(.wv-feat),.weaves.r3 .wv:last-child:not(.wv-feat){grid-column:1/-1;aspect-ratio:16/10}
+}

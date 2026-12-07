@@ -292,7 +292,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
 
       {feat && <div className="sec wrap">
         <SecHead title="Every weave has its own story" intro="Shimmering tissue silk, Banarasi zari, and soft Narayanpet, silk cotton and Kanchi cotton. Start with the fabric." />
-        <div className="weaves">
+        <div className={`weaves r${rest.length}`}>
           <Go to="shop" cat="All" q={feat.q} className="wv wv-feat" ariaLabel={`${feat.label}, ${pieces(feat.n)}`}>
             {feat.p && <ProductImage p={feat.p} />}
             <span className="glass glass-lg"><b>{feat.label}</b><span>{pieces(feat.n)}</span></span>
@@ -314,8 +314,11 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
         {bridal && <div className="h-bridal-photo"><ProductImage p={bridal} /></div>}
         <div className="wrap h-bridal-in">
           <h2>The bridal edit</h2>
-          <p>Stone-work bridal sarees in soft, graceful shades, for your wedding day and every celebration around it.</p>
-          <Go to="shop" cat="Bridal" className="btn btn-gold">Shop the bridal edit</Go>
+          <p>Stone-work bridal sarees in soft, graceful shades, chosen with a personal stylist on a free video call.</p>
+          <div className="row h-bridal-btns">
+            <Go to="bridal" className="btn btn-gold">Book a styling session</Go>
+            <Go to="shop" cat="Bridal" className="btn btn-line">Shop the bridal edit</Go>
+          </div>
         </div>
       </div>
 

@@ -11,6 +11,7 @@ import { useStore } from '@/lib/store';
 import { reportPurchase } from '@/lib/track';
 import { AMark, Go, Icon, ProductCard, ProductImage } from '../brand';
 import { Crumbs } from '../layout';
+import { BIZ } from './Policies';
 
 type Customer = { id: number; firstName: string; lastName: string; email: string; phone: string };
 type CourierEvent = { code: string; label: string; text: string; place: string; at: string };
@@ -291,15 +292,38 @@ export function Wishlist() {
 }
 
 /* ---------------- Bridal ---------------- */
-const DATES: [string, string][] = [['Sat', '17'], ['Sun', '18'], ['Mon', '19'], ['Tue', '20'], ['Wed', '21']];
 const TIMES = ['11:00 AM', '1:00 PM', '4:00 PM', '6:30 PM'];
+const CHECKLIST = ['Wedding saree (Muhurtham)', 'Reception saree', 'Engagement saree', 'Mehendi and haldi outfits', 'Blouse stitching and fall-pico'];
+/** The next seven days, starting tomorrow (worked out in the browser, so they are always current). */
+const nextDays = () => Array.from({ length: 7 }, (_, i) => { const x = new Date(); x.setDate(x.getDate() + i + 1); return x; });
+const dayParts = (x: Date) => [x.toLocaleDateString('en-IN', { weekday: 'short' }), String(x.getDate()), x.toLocaleDateString('en-IN', { month: 'short' })];
 export function Bridal() {
   const { products } = useStore();
+  const [days, setDays] = useState<Date[]>([]);
+  useEffect(() => setDays(nextDays()), []);
   const [d, setD] = useState(0);
   const [t, setT] = useState(2);
+  const [have, setHave] = useState<string[]>([CHECKLIST[0]]);
   const [done, setDone] = useState('');
   const bridal = products.filter(p => p.bridal).concat(products.filter(p => !p.bridal && p.silk)).slice(0, 4);
-  const book = (e: FormEvent) => { e.preventDefault(); const s = `${DATES[d][0]}, ${DATES[d][1]} Oct at ${TIMES[t]}`; setDone(s); toast(`Session request noted for ${s}. Booking goes live once the stylist calendar is connected.`); };
+  // The request goes to the shop on WhatsApp, as a ready-written message the customer sends.
+  const book = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const day = days[d];
+    const s = `${day ? dayParts(day).join(' ') : ''} at ${TIMES[t]}`;
+    const msg = [
+      'Hello Aaromaley! I would like to book a bridal styling session.',
+      `Name: ${String(f.get('bName') ?? '').trim()}`,
+      `Wedding date: ${String(f.get('bWed') ?? '').trim() || 'not fixed yet'}`,
+      `Preferred session: ${s} (IST)`,
+      `WhatsApp: ${String(f.get('bPhone') ?? '').trim()}`,
+      have.length ? `Already have: ${have.join(', ')}` : '',
+    ].filter(Boolean).join('\n');
+    window.open(`${BIZ.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    setDone(s);
+    toast('WhatsApp is open with your request. Press send and we will confirm your session.');
+  };
   const scroll = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
   return (
     <section className="screen" data-screen="bridal">
@@ -307,7 +331,7 @@ export function Bridal() {
         <div className="wrap" style={{ position: 'relative' }}>
           
           <h1>For the day<br />you’ll remember.</h1>
-          <p>Kanjivarams, lehengas and trousseau sets, chosen with a personal stylist over video call. Blouse stitching and fall-pico included.</p>
+          <p>Bridal sarees for your wedding and every function around it, chosen with a personal stylist over video call. Blouse stitching and fall-pico included.</p>
           <div className="row" style={{ justifyContent: 'center', marginTop: 30, flexWrap: 'wrap' }}>
             <a className="btn btn-gold" href="#bookSec" onClick={scroll('bookSec')}>Book a styling session</a>
             <a className="btn btn-line" href="#bridalGrid" onClick={scroll('bridalGrid')}>See the collection</a>
@@ -330,22 +354,24 @@ export function Bridal() {
             <h2 className="h2">Book a free session</h2>
             <p className="muted">Sessions run on Google Meet or WhatsApp video in English, Tamil, Hindi or Telugu. Bring your mother along.</p>
             <div className="card" style={{ gap: 6 }}><b>Your trousseau checklist</b><p className="muted sm" style={{ marginBottom: 8 }}>Tick off what you already have</p>
-              <div className="clist">{['Wedding saree (Muhurtham)', 'Reception lehenga', 'Mehendi and haldi outfits', 'Blouse stitching and fall-pico', 'Temple jewellery set'].map((l, i) => (
-                <label key={l} htmlFor={'cl' + i}><Checkbox id={'cl' + i} defaultChecked={i === 0} /><span>{l}</span></label>
+              <div className="clist">{CHECKLIST.map((l, i) => (
+                <label key={l} htmlFor={'cl' + i}><Checkbox id={'cl' + i} checked={have.includes(l)}
+                  onCheckedChange={v => setHave(h => (v ? [...h.filter(x => x !== l), l] : h.filter(x => x !== l)))} /><span>{l}</span></label>
               ))}</div>
             </div>
           </div>
           <form className="card" onSubmit={book} style={{ gap: 18 }}>
-            <div><div className="lbl">Choose a date</div><div className="slots">{DATES.map(([a, b], i) => <button type="button" key={b} className={`slot ${d === i ? 'on' : ''}`} onClick={() => setD(i)}><small>{a}</small><b>{b}</b><small>Oct</small></button>)}</div></div>
+            <div><div className="lbl">Choose a date</div><div className="slots">{days.map((x, i) => { const [a, b, m] = dayParts(x); return <button type="button" key={x.toDateString()} className={`slot ${d === i ? 'on' : ''}`} onClick={() => setD(i)}><small>{a}</small><b>{b}</b><small>{m}</small></button>; })}</div></div>
             <div><div className="lbl">Choose a time (IST)</div><div className="slots">{TIMES.map((x, i) => <button type="button" key={x} className={`slot ${t === i ? 'on' : ''}`} onClick={() => setT(i)}><b style={{ font: '600 14px var(--f-b)' }}>{x}</b></button>)}</div></div>
-            <div className="two"><div className="field"><Label htmlFor="bName">Your name</Label><Input id="bName" required /></div><div className="field"><Label htmlFor="bWed">Wedding date</Label><Input id="bWed" placeholder="e.g. 12 Feb 2027" /></div></div>
-            <div className="field"><Label htmlFor="bPhone">WhatsApp number</Label><Input id="bPhone" type="tel" required /></div>
-            <button className="btn btn-wine btn-block" type="submit">{done ? `Requested · ${done}` : 'Book session'}</button>
+            <div className="two"><div className="field"><Label htmlFor="bName">Your name</Label><Input id="bName" name="bName" required /></div><div className="field"><Label htmlFor="bWed">Wedding date</Label><Input id="bWed" name="bWed" placeholder="e.g. 12 Feb 2027" /></div></div>
+            <div className="field"><Label htmlFor="bPhone">WhatsApp number</Label><Input id="bPhone" name="bPhone" type="tel" required /></div>
+            <button className="btn btn-wine btn-block" type="submit">{done ? `Sent on WhatsApp · ${done}` : 'Book on WhatsApp'}</button>
+            <p className="muted sm" style={{ margin: 0 }}>This opens WhatsApp with your request ready to send to us. We reply to confirm the time.</p>
           </form>
         </div>
       </div>
       <div className="sec wrap" id="bridalGrid" style={{ paddingTop: 0 }}>
-        <div className="sec-head"><div><h2 className="h2">Bridal favourites</h2></div><Go to="shop" cat="All" className="link">View all</Go></div>
+        <div className="sec-head"><div><h2 className="h2">Bridal favourites</h2></div><Go to="shop" cat="Bridal" className="link">View all</Go></div>
         <div className="grid4">{bridal.map(p => <ProductCard key={p.id} p={p} />)}</div>
       </div>
     </section>
