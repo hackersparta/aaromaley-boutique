@@ -8,6 +8,8 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  // Meta Business Manager domain verification (Brand safety → Domains). Keep this tag.
+  other: { 'facebook-domain-verification': '50ia9y1wh8trbfwkhssweknu8h91vo' },
   title: { default: 'Aaromaley Boutique — Wear Elegance. Live Grace.', template: '%s | Aaromaley Boutique' },
   description: 'Handwoven Kanchipuram silks, festive kurtis and bridal lehengas from India’s finest weavers. Free shipping above ₹1,499 and cash on delivery across India.',
   icons: {
