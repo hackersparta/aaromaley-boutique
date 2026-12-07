@@ -142,7 +142,7 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 - 🅿️ **T6 Star ratings in Google results — parked until real reviews come in:** all 128 current reviews are sample reviews. Google's rules and India's online-review standard (IS 19000:2022) don't allow those in star ratings. When built, count only reviews from real customers.
 
 ### When ads or social selling start
-- **T7 Meta Pixel + Conversions API:** for Instagram and Facebook ads.
+- 🔨 **T7 Meta Pixel + Conversions API:** for Instagram and Facebook ads. ✅ **Pixel live 7 Dec 2026** (ID 1486259236780622): loads only after "OK" on the cookie notice (notice re-asked once for people who said OK before Meta was added; "No thanks" = never loads). Events: PageView on every page, ViewContent, AddToCart, InitiateCheckout, Purchase (value in ₹, SKUs as content_ids, order number as event ID). Automatic advanced matching left OFF. Cookie notice and privacy policy name Meta. ⏳ Conversions API (server copy of Purchase): needs an access token from Events Manager → Settings → Conversions API.
 - **T8 Instagram / Facebook Shop:** tag products in reels and posts. Uses the T3 product feed.
 - ✅ **T9 Uptime alert (done 28 Nov 2026):** UptimeRobot checks every 5 minutes: home, /admin (→ /admin/login), /login and /search (→ /shop); all return 200.
 - ✅ **T10 Bing Webmaster Tools (done 28 Nov 2026):** imported from Search Console. You still need to submit the sitemap there (Sitemaps → https://aaromaleyboutique.com/sitemap.xml).

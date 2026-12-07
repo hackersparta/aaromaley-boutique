@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { startGA } from '@/lib/track';
+import { adsConsented, CONSENT_VERSION, metaPageView, saveConsentVersion, startGA } from '@/lib/track';
 
 /*
- * Microsoft Clarity (heatmaps and session recordings) plus a small cookie notice.
+ * Microsoft Clarity (heatmaps and session recordings) plus a small cookie notice (which also gates GA4 and the Meta Pixel).
  * Until the visitor taps "OK", Clarity runs without cookies (consent denied); "OK" grants analytics
  * cookies and "No thanks" keeps it cookie-free. Checkout, account, login, tracking and review screens
  * carry data-clarity-mask, so what people type there is never recorded.
@@ -26,6 +27,9 @@ function readChoice(): string | null {
 
 export default function Analytics() {
   const [ask, setAsk] = useState(false);
+  const path = usePathname();
+  // Meta page view on every page change (only once the visitor has said yes to the current notice).
+  useEffect(() => { if (adsConsented()) metaPageView(); }, [path]);
 
   useEffect(() => {
     if (!window.clarity) {
@@ -39,20 +43,24 @@ export default function Analytics() {
     const c = readChoice();
     consent(c === 'yes');
     if (c === 'yes') startGA();
-    if (!c) setAsk(true);
+    // Ask again if they never answered, or said yes before the notice covered Meta.
+    let v: string | null = null;
+    try { v = localStorage.getItem('aar_consent_v'); } catch { /* blocked */ }
+    if (!c || (c === 'yes' && v !== CONSENT_VERSION)) setAsk(true);
   }, []);
 
   const choose = (yes: boolean) => {
     try { localStorage.setItem(KEY, yes ? 'yes' : 'no'); } catch { /* private mode: ask again next visit */ }
+    saveConsentVersion();
     consent(yes);
-    if (yes) startGA();
+    if (yes) { startGA(); metaPageView(); }
     setAsk(false);
   };
 
   if (!ask) return null;
   return (
     <div className="cookie-note" role="region" aria-label="Cookie notice">
-      <p className="sm">We use cookies, Google Analytics and Microsoft Clarity to see how the site is used and make it better. We never record what you type at checkout. <Link href="/privacy-policy">Privacy policy</Link></p>
+      <p className="sm">We use cookies, Google Analytics, Microsoft Clarity and the Meta Pixel to see how the site is used, make it better and measure our Instagram and Facebook ads. We never record what you type at checkout. <Link href="/privacy-policy">Privacy policy</Link></p>
       <div className="cookie-btns">
         <button type="button" className="btn btn-line" onClick={() => choose(false)}>No thanks</button>
         <button type="button" className="btn btn-wine" onClick={() => choose(true)}>OK</button>
