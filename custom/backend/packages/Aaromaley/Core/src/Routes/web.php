@@ -1,6 +1,7 @@
 <?php
 
 use Aaromaley\Core\Http\Controllers\CourierController;
+use Aaromaley\Core\Http\Controllers\FeedController;
 use Aaromaley\Core\Http\Controllers\RazorpayBridgeController;
 use Aaromaley\Core\Http\Controllers\StorefrontController;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,11 @@ Route::get('api/aaromaley/recent-buys', [StorefrontController::class, 'recentBuy
 Route::post('api/aaromaley/meta-purchase', [StorefrontController::class, 'metaPurchase'])
     ->middleware('throttle:20,1')
     ->name('aaromaley.meta-purchase');
+
+// Product catalogue for Meta Commerce Manager (Instagram/Facebook Shop, product tags, dynamic ads).
+Route::get('api/aaromaley/meta-feed.csv', [FeedController::class, 'meta'])
+    ->middleware('throttle:30,1')
+    ->name('aaromaley.meta-feed');
 
 // Homepage banners (Admin → Settings → Themes → "Homepage banners - desktop/phone"). ?preview=1 shows unpublished drafts.
 Route::get('api/aaromaley/banners', [StorefrontController::class, 'banners'])
