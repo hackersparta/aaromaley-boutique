@@ -30,6 +30,15 @@ const OCCASION_TILES: Tile[] = [
   { label: 'Party and sangeet', to: 'shop', cat: 'All', q: 'occasion=Party', occ: 'Party', sku: 'AAR-014' },
   { label: 'Everyday grace', to: 'shop', cat: 'All', q: 'occasion=Everyday', occ: 'Everyday', sku: 'AAR-004' },
 ];
+// H3 story boxes: four ways in, each opening the shop already filtered. Photos are real pieces (preferred SKU first).
+type Story = { label: string; line: string; sku: string; cat: string; q?: string; pick: (l: Product[]) => Product[] };
+const COTTONS = ['Narayanpet cotton', 'Silk cotton', 'Kanchi cotton'];
+const STORY_TILES: Story[] = [
+  { label: 'Bridal Edit', line: 'For your big day', sku: 'AAR-S-010', cat: 'Bridal', pick: l => l.filter(p => p.bridal) },
+  { label: 'Tissue Silk', line: 'Festive shine, light to wear', sku: 'AAR-S-001', cat: 'All', q: 'fabric=' + encodeURIComponent('Tissue silk'), pick: l => l.filter(p => p.fab.toLowerCase() === 'tissue silk') },
+  { label: 'Cotton Classics', line: 'Soft, breathable, everyday elegance', sku: 'AAR-S-020', cat: 'All', q: 'fabric=' + COTTONS.map(encodeURIComponent).join(','), pick: l => l.filter(p => COTTONS.some(c => c.toLowerCase() === p.fab.toLowerCase())) },
+  { label: 'Under ₹1,000', line: 'Beautiful sarees, easy on the pocket', sku: 'AAR-S-012', cat: 'All', q: 'max=1000&sort=low', pick: l => l.filter(p => p.price <= 1000) },
+];
 // H1: one photo tile per category (shown only when the category has pieces).
 const CATEGORY_TILES: [label: string, cat: string][] = [
   ['Sarees', 'Sarees'], ['Lehengas', 'Lehengas'], ['Kurtis and sets', 'Kurtis'], ['Co-ords', 'Co-ords'], ['Jewellery', 'Jewellery'],
@@ -174,6 +183,10 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
       if (p) used.add(p.id);
       return p;
     };
+    const stories = STORY_TILES.map(t => {
+      const list = t.pick(products);
+      return { ...t, n: list.length, p: take(products.find(p => p.sku === t.sku && p.images.length), list) };
+    }).filter(t => t.n > 0);
     const categories = CATEGORY_TILES.map(([label, cat]) => {
       const list = products.filter(p => p.cat === cat);
       return { label, cat, n: list.length, p: take(undefined, list) };
@@ -204,7 +217,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
     ].filter(t => t.list.length);
     // Pieces tagged New first, then the most recently added (higher id = added later).
     const fresh = products.filter(p => p.images.length).sort((a, b) => Number(b.tag === 'New') - Number(a.tag === 'New') || b.id - a.id);
-    return { categories, prices, occasions, fabrics, best, tabs, fresh };
+    return { stories, categories, prices, occasions, fabrics, best, tabs, fresh };
   }, [products, hero, craft, bridal]);
 
   const [feat, ...rest] = data.fabrics;
@@ -229,6 +242,18 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
           </ul>
         </div>
       </div>
+
+      {data.stories.length > 0 && <div className="sec wrap">
+        <SecHead title="Find your saree" side={<Go to="shop" cat="All" className="link">View all</Go>} />
+        <div className="occ story-tiles">
+          {data.stories.map(s => (
+            <Go key={s.label} to="shop" cat={s.cat} q={s.q} className="occ-tile st-tile" ariaLabel={`${s.label}: ${s.line}, ${pieces(s.n)}`}>
+              {s.p && <ProductImage p={s.p} />}
+              <span className="glass"><b>{s.label}</b><span>{s.line}</span></span>
+            </Go>
+          ))}
+        </div>
+      </div>}
 
       <NewArrivals list={data.fresh} />
 

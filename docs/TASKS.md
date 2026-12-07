@@ -47,7 +47,8 @@ We'll go through these one by one.
 - Each tile opens the shop already filtered to that price.
 - To decide: which price bands to use.
 
-### H3. Four-box story collections (like the benchmark's "A Symphony of Heritage Weaves")
+### H3. Four-box story collections (like the benchmark's "A Symphony of Heritage Weaves") ✅ DONE 7 Dec 2026
+- Live as "Find your saree" under the trust strip: **Bridal Edit** (/shop/bridal, 5) · **Tissue Silk** (fabric filter, 6) · **Cotton Classics** (Narayanpet + Silk + Kanchi cotton, 8) · **Under ₹1,000** (max=1000, 7). They fill automatically from product data (bridal category, fabric, price); photos are real pieces. Added /shop/bridal as a shop page.
 - Four large photo boxes with a title, for example **Founder's drapes · Above ₹4,999 · Power dressing · Family functions**.
 - To decide: the four names, and which products go in each. This could be a Bagisto category or a tag, so you can manage it from the admin.
 
