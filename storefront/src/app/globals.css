@@ -554,6 +554,8 @@ table.sg th{font:600 11px var(--f-b);letter-spacing:.12em;text-transform:upperca
 .rv-list li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .rv-list li:first-child{padding-top:0}
 .rv-head{display:flex;gap:10px;align-items:center}
+.rv-by{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rv-ver{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:600;font-size:12px}
 @media (max-width:760px){.rv-wrap{grid-template-columns:1fr;gap:20px}}
 
 /* ===== Airy boutique surface (27 Oct 2026) =====
