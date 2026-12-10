@@ -214,7 +214,7 @@ export default function Product({ product: p }: { product: P }) {
             <ul className="trust-row">
               <li><Icon n="truck" s={16} /><span>Free shipping above {fmt(FREE_SHIPPING_FROM)}</span></li>
               <li><Icon n="cash" s={16} /><span>Cash on delivery</span></li>
-              <li><Icon n="refresh" s={16} /><span>7-day size exchange</span></li>
+              <li><Icon n="refresh" s={16} /><span>7-day return or exchange</span></li>
               <li><Icon n="lock" s={16} /><span>Secure payments</span></li>
             </ul>
             <ShareProduct p={p} />
@@ -258,7 +258,7 @@ export default function Product({ product: p }: { product: P }) {
                   {pinRes.s === 'ok' && pinRes.d && !pinRes.d.cod
                     ? <div><Icon n="cash" s={16} /> Cash on delivery isn’t available here. Pay online with UPI, card or net banking.</div>
                     : <div><Icon n="cash" s={16} /> Cash on delivery on orders up to ₹10,000 · {fmt(COD_FEE)} fee</div>}
-                  <div><Icon n="refresh" s={16} /> 7-day size exchange</div>
+                  <div><Icon n="refresh" s={16} /> 7-day return or exchange</div>
                 </>}
               </div>}
             </div>

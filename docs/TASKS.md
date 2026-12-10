@@ -71,6 +71,7 @@ We'll go through these one by one.
 - To decide: whether you have real celebrity or influencer photos and permission to use them. We must not use anyone's photo or name without permission.
 
 ### H5. Separate main banner for desktop and mobile — 🔨 slider built 28 Nov 2026, ⏳ waiting for your images
+- 10 Dec 2026: **desktop banners replaced** with the owner's new art (Winter Sale up to 30% off; Buy 2 get 5% / Buy 3+ get 10%), 1600×677 → WebP, same shape as before so nothing is trimmed. Phone banners unchanged. Both offers match live cart rules ("Buy 2, save 5%", "Buy 3 or more, save 10%"). Backup: /root/db-before-desktop-banners-20261210152240.sql.gz; old files kept in sections/14/.
 - Built and tested with stand-in images: 2 banners, a new one every 5 s (pauses on touch/hover; still for reduced motion), dots, swipe. Phones load only the phone image.
 - Decided: **text inside the image** (not written by the site). Banner 1 = Launch sale, 10% off your first order (no coupon code on it), small line "Wear elegance. Live grace."; banner 2 = New festive collection → /shop.
 - Sizes: desktop **1920×735**, phone **1080×1350**. Banner 1 links to /shop?offer=AAROMALEY10, which applies the code after the first add to bag.

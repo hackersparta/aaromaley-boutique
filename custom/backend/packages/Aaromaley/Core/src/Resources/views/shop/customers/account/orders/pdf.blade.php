@@ -136,7 +136,7 @@
         <td style="width: 52%;" class="note">
             All prices include GST.<br>
             Questions about this order? WhatsApp +91 6380 195879 or email support@aaromaleyboutique.com.<br>
-            7-day size exchange: see aaromaleyboutique.com/refund-policy.
+            7-day return or exchange: see aaromaleyboutique.com/refund-policy.
         </td>
         <td style="width: 48%;">
             <table class="totals">

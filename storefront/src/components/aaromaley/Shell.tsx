@@ -12,7 +12,7 @@ import { CartSheet, Curtain, Footer, Header, MenuSheet, RecentBuys, RevealObserv
 const MESSAGES = [
   `Free shipping above ${fmt(FREE_SHIPPING_FROM)}`,
   'Cash on delivery across India',
-  '7-day size exchange',
+  '7-day return or exchange',
   'Use AAROMALEY10 for 10% off your first order',
   `Pay online and save ${fmt(ONLINE_DISCOUNT)}`,
   'Buy 2, save 5% · Buy 3 or more, save 10%',
