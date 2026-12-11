@@ -28,6 +28,8 @@ _Last updated: 28 Nov 2026_
 | 16 | Reviews publish straight away (no admin approval). **Bagisto updated 2.4.13 → 2.4.14** (security and bug fixes; no database changes). Tested: pages, reels, pincode check, bag, checkout totals (1 and 3 pieces, online and COD), coupon. Backup: /opt/aaromaley-upgrade/. 2.5 waits until Bagisto's API package supports it. | 28 Nov 2026 |
 | 11 | C5 EMI line: built, but **hidden until Razorpay switches on the Affordability Widget** for your account. Card EMI (12 banks) already works at payment. | 28 Nov 2026 |
 
+- **11 Dec 2026: new flat-lay first photos** (owner's Gemini images, green background) set as photo 1 for AAR-S-002, 004, 006, 007, 008, 009, 010, 011, 012. Old photos kept after them. Skipped AAR-S-003 (new image was dark indigo, real saree is bright royal blue: ask owner for a brighter version) and AAR-S-020 (already had the same image). Still without a flat-lay: AAR-S-001, 003, 005, 013–019. Backup: /root/db-before-first-images-20261211-150620.sql.gz.
+
 ---
 
 ## ↩️ Bring back when those products arrive (changed 8 Dec 2026 to fit today's saree-only, ₹850–₹1,499 catalogue)
