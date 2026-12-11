@@ -99,8 +99,11 @@ class StorefrontController
             return response()->json(['error' => 'Please enter a valid email or 10-digit mobile number.'], 422);
         }
 
+        // Where the customer said yes: the footer box or the unticked offers box at checkout.
+        $source = in_array($request->input('source'), ['footer', 'checkout'], true) ? $request->input('source') : 'footer';
+
         DB::table('aaromaley_subscribers')->insertOrIgnore([
-            'contact' => $contact, 'kind' => $kind, 'source' => 'footer',
+            'contact' => $contact, 'kind' => $kind, 'source' => $source,
             'created_at' => now(), 'updated_at' => now(),
         ]);
 

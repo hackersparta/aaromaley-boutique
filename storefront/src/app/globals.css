@@ -1246,3 +1246,8 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
   .weaves .wv-feat{grid-row:auto}
   .weaves.r1 .wv:last-child:not(.wv-feat),.weaves.r3 .wv:last-child:not(.wv-feat){grid-column:1/-1;aspect-ratio:16/10}
 }
+
+/* Checkout: marketing opt-in (unticked by default) */
+.ck-optin{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;margin-top:-4px}
+.ck-optin input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--wine)}
+.ck-optin .muted{font-size:13px}
