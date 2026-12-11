@@ -32,8 +32,8 @@ export default function Checkout() {
   const [pay, setPay] = useState('');
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState('');
-  // Marketing consent: unticked by default, only saved when the customer ticks it (DPDP / WhatsApp opt-in).
-  const [offers, setOffers] = useState(false);
+  // Marketing consent box. Pre-ticked by the owner's choice (11 Dec 2026, told DPDP prefers unticked); saved only if still ticked.
+  const [offers, setOffers] = useState(true);
   const offersSaved = useRef(false);
 
   // remember the address on this device for repeat orders
@@ -136,7 +136,7 @@ export default function Checkout() {
                 <div className="field"><Label htmlFor="ph">Mobile number</Label><Input id="ph" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile" required value={addr.phone} onChange={set('phone')} /></div>
                 <div className="field"><Label htmlFor="em">Email (for your invoice)</Label><Input id="em" type="email" autoComplete="email" required value={addr.email} onChange={set('email')} /></div>
               </div>
-              <label className="ck-optin"><input type="checkbox" checked={offers} onChange={e => setOffers(e.target.checked)} /><span>Send me new arrivals and offers on WhatsApp and email. <span className="muted">You can stop anytime.</span></span></label>
+              <label className="ck-optin"><input type="checkbox" checked={offers} onChange={e => setOffers(e.target.checked)} /><span>Notify me about updates &amp; offers</span></label>
               <div className="field"><Label htmlFor="ad">House, street and area</Label><Input id="ad" autoComplete="street-address" required value={addr.address} onChange={set('address')} /></div>
               <div className="two">
                 <div className="field"><Label htmlFor="ci">City</Label><Input id="ci" autoComplete="address-level2" required value={addr.city} onChange={set('city')} /></div>
