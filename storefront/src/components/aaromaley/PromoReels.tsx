@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 /*
  * TEMPORARY: only shown at /?promo=reels, for recording the "website is live" video. Customers never see it.
- * Three founder reels play side by side in place of the banner. Remove after the video is made.
+ * Three founder reels fill the banner edge to edge, side by side. Remove after the video is made.
  */
 const REELS = [
   { video: '/storage/promo/royal-blue.mp4', cover: '/storage/reels/17990889516095833.jpg', label: 'Royal Blue tissue silk' },
@@ -14,20 +14,15 @@ const REELS = [
 
 export default function PromoReels() {
   return (
-    <div className="pr-banner">
-      <div className="pr-text">
-        <p className="pr-kicker">Aaromaley Boutique</p>
-        <h2>Our website<br />is live now</h2>
-        <p className="pr-sub">Your favourite sarees, now just a click away.</p>
-        <Link href="/shop" className="pr-btn">Shop now →</Link>
-      </div>
-      <div className="pr-reels">
-        {REELS.map(r => (
-          <div key={r.video} className="pr-reel">
-            <video src={r.video} poster={r.cover} autoPlay muted loop playsInline preload="auto" aria-label={r.label} />
-          </div>
-        ))}
-      </div>
-    </div>
+    <Link href="/shop" className="pr-banner" aria-label="Our website is live now. Shop now">
+      {REELS.map(r => (
+        <video key={r.video} src={r.video} poster={r.cover} autoPlay muted loop playsInline preload="auto" aria-label={r.label} />
+      ))}
+      <span className="pr-overlay">
+        <span className="pr-kicker">Aaromaley Boutique</span>
+        <span className="pr-title">Our website is live now</span>
+        <span className="pr-btn">Shop now →</span>
+      </span>
+    </Link>
   );
 }
