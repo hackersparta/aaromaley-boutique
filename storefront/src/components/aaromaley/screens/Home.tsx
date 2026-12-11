@@ -5,6 +5,7 @@ import { fabricGroups, fmt, FREE_SHIPPING_FROM, pieces, PRICE_BANDS, topPiece } 
 import { RM, useStore } from '@/lib/store';
 import type { Banner, Product } from '@/lib/types';
 import HeroSlider from '../HeroSlider';
+import PromoReels from '../PromoReels'; // TEMPORARY promo video banner
 import { Go, Icon, ProductCard, ProductImage } from '../brand';
 import { WatchAndBuy } from '../Reels';
 
@@ -169,6 +170,9 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
     fetch('/api/aaromaley/banners?preview=1', { headers: { Accept: 'application/json' } })
       .then(r => (r.ok ? r.json() : null)).then(b => { if (Array.isArray(b) && b.length) setBanners(b); }).catch(() => {});
   }, []);
+  // TEMPORARY: /?promo=reels shows three founder reels in place of the banner (for recording a video).
+  const [promo, setPromo] = useState(false);
+  useEffect(() => { setPromo(new URLSearchParams(window.location.search).get('promo') === 'reels'); }, []);
   const sku = (s?: string) => products.find(p => p.sku === s && p.images.length);
   // Photo spots: a chosen piece if it exists, else real pieces from the catalogue (never left empty).
   const shown = products.filter(p => p.images.length);
@@ -224,7 +228,7 @@ export default function Home({ banners: published = [] }: { banners?: Banner[] }
 
   return (
     <section className="screen" data-screen="home">
-      {banners.length > 0 && <HeroSlider banners={banners} />}
+      {promo ? <PromoReels /> : banners.length > 0 && <HeroSlider banners={banners} />}
       <div className="wrap h-top">
         {banners.length === 0 && <div className="h-hero">
           <div className="h-hero-text">
