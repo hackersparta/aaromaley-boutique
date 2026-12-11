@@ -15,15 +15,10 @@ const REELS = [
 
 export default function PromoReels() {
   return (
-    <Link href="/shop" className="pr-banner" aria-label="Wear Elegance. Live Grace. Explore the collection">
+    <Link href="/shop" className="pr-banner" aria-label="Shop the collection">
       {REELS.map(r => (
         <video key={r.video} src={r.video} poster={r.cover} autoPlay muted loop playsInline preload="auto" aria-label={r.label} />
       ))}
-      <span className="pr-overlay">
-        <span className="pr-title">Wear Elegance.<br />Live Grace.</span>
-        <span className="pr-sub">Sarees by Aaromaley Boutique, now online</span>
-        <span className="pr-btn">Explore the collection</span>
-      </span>
     </Link>
   );
 }
