@@ -1253,11 +1253,11 @@ body:has(.pdp-dock.on) .freel{bottom:166px}
 .ck-optin .muted{font-size:13px}
 
 /* TEMPORARY: /?promo=reels banner with three founder reels (remove after the promo video is recorded) */
-.pr-banner{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1920/735;max-height:calc(100vh - 110px);width:100%;overflow:hidden;background:#111}
+.pr-banner{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;aspect-ratio:1920/735;max-height:calc(100vh - 110px);width:100%;overflow:hidden;background:rgba(255,255,255,.35)}
 .pr-banner video{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
-.pr-overlay{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:70px 20px 26px;
-  background:linear-gradient(to top,rgba(10,30,22,.78),rgba(10,30,22,.35) 60%,transparent);color:#fff;text-align:center;pointer-events:none}
-.pr-kicker{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#e9cf8f}
-.pr-title{font-family:var(--serif,Georgia,serif);font-size:clamp(26px,3vw,48px);line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.pr-btn{margin-top:6px;background:#0f4a36;border:2px solid #c9a24a;border-radius:999px;padding:9px 24px;font-weight:600;letter-spacing:.06em;font-size:14px}
-@media (max-width:700px){.pr-banner{aspect-ratio:3/2.4;max-height:none}.pr-overlay{padding:40px 10px 14px}}
+.pr-overlay{position:absolute;top:0;bottom:0;right:0;width:33.33%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 4%;
+  padding-top:6%;text-align:center;color:#fff;pointer-events:none;background:radial-gradient(ellipse 70% 45% at 50% 58%,rgba(0,0,0,.28),transparent 75%)}
+.pr-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,54px);line-height:1.02;letter-spacing:.01em;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.pr-sub{font-family:'Jost',sans-serif;font-weight:400;font-size:clamp(10px,.85vw,13px);letter-spacing:.06em;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.pr-btn{margin-top:8px;background:rgba(196,160,72,.92);color:#fff;font-family:'Jost',sans-serif;font-weight:500;font-size:clamp(9px,.75vw,11px);letter-spacing:.22em;text-transform:uppercase;padding:9px 20px;border-radius:2px}
+@media (max-width:700px){.pr-banner{aspect-ratio:3/2.4;max-height:none}.pr-overlay{width:50%}}
