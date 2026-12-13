@@ -207,10 +207,9 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 - **Reels:** add each product's SKU in the Instagram caption (e.g. `AAR-035` or `#AAR035`) so the reel links to the product. `#nosite` hides a reel.
 - **Instagram token:** renew before **26 Feb 2027** if Meta asks. An email reminder goes to support@ 14 days before.
 - **Security:** change the passwords shared in chat (VPS root, Shiprocket, mailbox, Razorpay secret, Meta app secret).
-- **Test data clean-up**, when you say so:
-  - test orders #52–#59;
-  - test customers;
-  - Shiprocket test bookings.
+- ✅ **Owner's WhatsApp number removed from subscribers (13 Dec 2026):** the subscriber list is now empty, ready for real sign-ups. Backup: /root/db-subscribers-before-delete-20261213-201345.sql.gz.
+- ✅ **www redirect (13 Dec 2026):** www.aaromaleyboutique.com (http and https) now 301-redirects to https://aaromaleyboutique.com, keeping the path, in /etc/nginx/sites-available/aaromaleyboutique.com (backup /root/nginx-aaromaleyboutique.com.bak-…).
+- ⏳ **Shiprocket panel test orders:** cancel any left there (owner).
 
 ---
 
