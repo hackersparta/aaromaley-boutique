@@ -54,6 +54,9 @@ class CoreServiceProvider extends ServiceProvider
 
         // Our own copies of some Bagisto shop views (e.g. the order email with the tracking link) win over the core ones.
         $this->app['view']->prependNamespace('shop', __DIR__.'/../Resources/views/shop');
+        // Same for a few admin views (the green sign-in page), and our admin wording (no 'Powered by Bagisto' credit).
+        $this->app['view']->prependNamespace('admin', __DIR__.'/../Resources/views/admin');
+        $this->app['translation.loader']->addPath(__DIR__.'/../Resources/lang');
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
 
         // Cash-on-delivery fee on top of the delivery charge (after Bagisto has worked out the totals).
