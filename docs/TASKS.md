@@ -210,6 +210,16 @@ Suggested order: T1 → T2 → T3 → T5 + T6 + T11 together. Start T4 early (Go
 - ✅ **Owner's WhatsApp number removed from subscribers (13 Dec 2026):** the subscriber list is now empty, ready for real sign-ups. Backup: /root/db-subscribers-before-delete-20261213-201345.sql.gz.
 - ✅ **www redirect (13 Dec 2026):** www.aaromaleyboutique.com (http and https) now 301-redirects to https://aaromaleyboutique.com, keeping the path, in /etc/nginx/sites-available/aaromaleyboutique.com (backup /root/nginx-aaromaleyboutique.com.bak-…).
 - ⏳ **Shiprocket panel test orders:** cancel any left there (owner).
+- 🔨 **Social Posts module (built 14 Dec 2026, first real post to be done with the owner):** Admin sidebar → Social Posts. Posts a product's photos (default 1 and 2, as a swipe post) with a ready-made caption to Instagram and the Facebook Page, using the existing Page token (it already has instagram_content_publish + pages_manage_posts).
+  - **Products tab:** every saree with status (never posted / queued / posted with links / has a reel / out of stock); Preview & post opens photos (choose up to 10), an editable caption with character and hashtag count, Instagram/Facebook ticks, and **Post now**, **Add to queue** (next free slot) or **Schedule** (pick a time). "Queue all not posted" and "Check Instagram for earlier posts" buttons.
+  - **Queue tab:** waiting posts with ↑ ↓ reorder, edit (caption, time, photos, platforms), Post now, Remove. **Pause / Resume** button at the top.
+  - **History tab:** every post with Instagram/Facebook links, likes and comments (refreshed 08:30 daily), errors in plain words, Retry (only redoes the platform that failed).
+  - **Settings tab:** posting days and times (default daily 19:00 IST), most posts per day (default 1, counts Post now too; Instagram's own 100/24 h is checked as well), platforms, photos per post, no-repeat days (60), auto-queue new products (on, from 14 Dec 20:13), skip out of stock (on), caption template with fill-ins, return wording, hashtags (#AaromaleyBoutique #SareeLove #SareesOfInstagram #ChennaiSarees + one fabric tag + #BridalSaree for bridal).
+  - Caption: short description, "Perfect for…" from the description, price line (₹ price, MRP, "Free shipping" or "Free shipping above ₹1,499", 7-day return or exchange), Code, shop link, hashtags. Untouched captions are rebuilt with the live price at posting time; edited ones get only the prices refreshed.
+  - Photos go out as JPEG copies padded (never cropped) to 4:5 with the photo's own edge pixels (storage/app/public/social/), because Instagram refuses WebP and photos taller than 4:5 (ours are 3:4).
+  - Runs every 5 minutes (`aaromaley:social-posts`; `--dry`, `--import`, `--stats`). Failures alert by Telegram/email; daily report has an "Instagram/Facebook posts" line.
+  - Earlier Instagram posts found: AAR-S-020 photo post (11 Dec) + reels for AAR-S-020, 003, 012, 028.
+  - Code: packages/Aaromaley/Core/src (Support/Social*.php, Console/SocialPosts.php, Http/Controllers/Admin/SocialPostController.php, Routes/admin.php, Config/menu.php + acl.php, Resources/views/admin/social/index.blade.php, migration 2026_12_14_000001). Backup before install: /root/db-before-social-posts-20261214-144152.sql.gz.
 
 ---
 

@@ -9,6 +9,7 @@ use Aaromaley\Core\Console\DailyReport;
 use Aaromaley\Core\Console\HealthCheck;
 use Aaromaley\Core\Console\InstagramSync;
 use Aaromaley\Core\Console\ReviewRequests;
+use Aaromaley\Core\Console\SocialPosts;
 use Aaromaley\Core\Payment\CashOnDelivery;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
@@ -22,6 +23,10 @@ class CoreServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../Config/aaromaley.php', 'aaromaley');
+
+        // Admin sidebar item + role permission for Social Posts (Instagram + Facebook).
+        $this->mergeConfigFrom(__DIR__.'/../Config/menu.php', 'menu.admin');
+        $this->mergeConfigFrom(__DIR__.'/../Config/acl.php', 'acl');
 
         // Razorpay: same verification, but shoppers return to the storefront (see Http/Controllers).
         $this->app->bind(\Webkul\Razorpay\Http\Controllers\RazorpayController::class, \Aaromaley\Core\Http\Controllers\RazorpayController::class);
@@ -37,6 +42,9 @@ class CoreServiceProvider extends ServiceProvider
 
         // Hand-over from the headless storefront's cart to Razorpay's payment page.
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        // Admin → Social Posts pages.
+        $this->loadRoutesFrom(__DIR__.'/../Routes/admin.php');
+        $this->loadViewsFrom(__DIR__.'/../Resources/views', 'aaromaley');
 
         // Guest orders from the headless storefront have no customer name, so every email said "Dear ,".
         // Take it from the cart's billing address while the order is being created.
@@ -63,7 +71,7 @@ class CoreServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Event::listen('checkout.cart.collect.totals.after', [\Aaromaley\Core\Listeners\CodFee::class, 'handle']);
 
         if ($this->app->runningInConsole()) {
-            $this->commands([HealthCheck::class, BusinessCheck::class, DailyReport::class, Backup::class, CourierSync::class, InstagramSync::class, ReviewRequests::class]);
+            $this->commands([HealthCheck::class, BusinessCheck::class, DailyReport::class, Backup::class, CourierSync::class, InstagramSync::class, ReviewRequests::class, SocialPosts::class]);
         }
 
         // Monitoring, reports and backups (run by the `scheduler` container: php artisan schedule:work).
@@ -74,6 +82,9 @@ class CoreServiceProvider extends ServiceProvider
             $schedule->command('aaromaley:courier-sync')->everyThirtyMinutes()->withoutOverlapping();
             $schedule->command('aaromaley:instagram-sync')->everyFourHours()->withoutOverlapping(20);
             $schedule->command('aaromaley:instagram-sync --check-token')->dailyAt('10:00')->timezone('Asia/Kolkata');
+            // Social Posts: post what is due (queue times are checked every 5 minutes), likes/comments each morning.
+            $schedule->command('aaromaley:social-posts')->everyFiveMinutes()->withoutOverlapping(30);
+            $schedule->command('aaromaley:social-posts --stats')->dailyAt('08:30')->timezone('Asia/Kolkata')->withoutOverlapping();
             $schedule->command('aaromaley:review-requests')->dailyAt('11:00')->timezone('Asia/Kolkata')->withoutOverlapping();
             $schedule->command('aaromaley:backup')->dailyAt('02:00')->timezone('Asia/Kolkata')->withoutOverlapping();
         });

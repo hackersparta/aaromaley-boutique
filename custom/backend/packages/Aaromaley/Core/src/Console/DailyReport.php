@@ -49,6 +49,7 @@ class DailyReport extends Command
             'Low stock: '.($low->isNotEmpty() ? $low->implode(', ') : 'none'),
             'New customer reviews (last 24 hours): '.\Illuminate\Support\Facades\DB::table('product_reviews')->where('created_at', '>=', now()->subDay())->count().' (live on the site; hide one in Admin → Customers → Reviews)',
             'Newsletter sign-ups: '.($signups->isNotEmpty() ? $signups->count().' ('.$signups->implode(', ').')' : 'none'),
+            $this->socialLine($from, $to),
             'Last health check: '.(cache('aaromaley:last-health-check') ?? 'not run yet'),
         ]));
         $subject = 'Daily report · '.$day->format('D, j M Y');
@@ -63,5 +64,25 @@ class DailyReport extends Command
         $this->line("{$subject}\n{$body}\n\nDelivered: ".json_encode($sent));
 
         return self::SUCCESS;
+    }
+
+    /** "Instagram/Facebook posts: AAR-S-014 · next: AAR-S-015 Mon 15 Dec, 7:00 pm" (Admin → Social Posts). */
+    protected function socialLine($from, $to): ?string
+    {
+        if (! \Illuminate\Support\Facades\Schema::hasTable('aaromaley_social_posts')) {
+            return null;
+        }
+        $rows = DB::table('aaromaley_social_posts')->where('source', '!=', 'imported')
+            ->where(fn ($q) => $q->whereBetween('posted_at', [$from, $to])
+                ->orWhere(fn ($q) => $q->whereIn('status', ['failed', 'skipped'])->whereBetween('updated_at', [$from, $to])))
+            ->get(['sku', 'status']);
+        $posted = $rows->whereIn('status', ['posted', 'partial'])->pluck('sku');
+        $failed = $rows->where('status', 'failed')->pluck('sku');
+        $next = DB::table('aaromaley_social_posts')->where('status', 'queued')->orderBy('scheduled_at')->first(['sku', 'scheduled_at']);
+        $paused = \Aaromaley\Core\Support\SocialSettings::get('paused');
+
+        return 'Instagram/Facebook posts: '.($posted->isNotEmpty() ? $posted->implode(', ') : 'none')
+            .($failed->isNotEmpty() ? ' · FAILED: '.$failed->implode(', ').' (Admin → Social Posts → History)' : '')
+            .($paused ? ' · posting is PAUSED' : ($next ? ' · next: '.$next->sku.' '.\Aaromaley\Core\Support\SocialSettings::label($next->scheduled_at) : ' · queue empty'));
     }
 }
