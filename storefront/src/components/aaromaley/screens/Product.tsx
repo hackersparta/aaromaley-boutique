@@ -18,8 +18,7 @@ import ShareProduct from '../Share';
 /*
  * Product page: decide → buy → reassure.
  * Desktop: photos stacked on the left, details stay in view on the right.
- * Mobile: swipeable photos (capped so the name and price show in the first screen),
- * and a buy bar fixed to the bottom.
+ * Mobile: the name on top, then swipeable photos, and a buy bar fixed to the bottom.
  * Order of details: name, rating, price, what's included or sizing, buttons, delivery check,
  * then the long-form details.
  */
@@ -143,6 +142,14 @@ export default function Product({ product: p }: { product: P }) {
       <div className="wrap">
         <Crumbs items={[['Home', 'home'], [p.cat, 'shop', p.cat], [p.name]]} />
         <div className="pdp">
+          {/* Name first: on phones it sits above the photo (Arun's fix, 18 Dec 2026); on desktop the CSS keeps it at the top of the right column. */}
+          <div className="info-head">
+            {p.fab && <p className="eyebrow">{p.fab}</p>}
+            <h1>{p.name}</h1>
+            {stats && stats.sold24h >= 2 && <p className="sold24"><span aria-hidden="true">🔥</span> {stats.sold24h} sold in last 24 hours</p>}
+            <p className="muted sm sku">SKU: {p.sku}</p>
+            {p.n > 0 && <a href="#reviews" className="rating"><span className="rpill">{p.r} ★</span><span>{p.n} {p.n === 1 ? 'review' : 'reviews'}</span></a>}
+          </div>
           <div className="gal-wrap">
             <div className="gal-main" onKeyDown={onGalKey}>
               <div className="gal" ref={galRef} onScroll={onSwipe} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={`${p.name} photos, use the arrow keys to move`}>
@@ -176,13 +183,6 @@ export default function Product({ product: p }: { product: P }) {
           </div>
 
           <div className="info">
-            <div className="info-head">
-              {p.fab && <p className="eyebrow">{p.fab}</p>}
-              <h1>{p.name}</h1>
-              {stats && stats.sold24h >= 2 && <p className="sold24"><span aria-hidden="true">🔥</span> {stats.sold24h} sold in last 24 hours</p>}
-              <p className="muted sm sku">SKU: {p.sku}</p>
-              {p.n > 0 && <a href="#reviews" className="rating"><span className="rpill">{p.r} ★</span><span>{p.n} {p.n === 1 ? 'review' : 'reviews'}</span></a>}
-            </div>
             <div>
               {p.tag && <div className="pdp-tags"><TagPill tag={p.tag} /></div>}
               <div className="pbig"><b className={p.mrp ? "now" : undefined}>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="save-badge">Save {fmt(p.mrp - p.price)}</span></> : null}</div>
