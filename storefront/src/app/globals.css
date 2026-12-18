@@ -878,6 +878,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--surfa
   .pdp>.info{grid-column:2;grid-row:2}
 }
 @media (max-width:900px){.pdp>.info-head{margin-bottom:-12px}}
+/* Return line under the price, linking to the refund policy page (18 Dec 2026). */
+.pdp-return{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--muted);line-height:1.5}
+.pdp-return .ic{flex:none;margin-top:3px;color:var(--brand)}
+.pdp-return .link{font-size:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .info-head .eyebrow{margin:0}
 .info-head .rating{justify-self:start;color:var(--muted)}
 .info-head .rating:hover span:last-child{color:var(--brand);text-decoration:underline}

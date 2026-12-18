@@ -19,8 +19,8 @@ import ShareProduct from '../Share';
  * Product page: decide → buy → reassure.
  * Desktop: photos stacked on the left, details stay in view on the right.
  * Mobile: the name on top, then swipeable photos, and a buy bar fixed to the bottom.
- * Order of details: name, rating, price, what's included or sizing, buttons, delivery check,
- * then the long-form details.
+ * Order of details: name, rating, price with the return line, delivery check, what's included
+ * or sizing, buttons, then the long-form details.
  */
 const PAIRS: Record<string, string[]> = { Sarees: ['Jewellery'], Lehengas: ['Jewellery'], Kurtis: ['Jewellery', 'Co-ords'], 'Co-ords': ['Kurtis', 'Jewellery'], Jewellery: ['Sarees', 'Lehengas'] };
 
@@ -187,7 +187,28 @@ export default function Product({ product: p }: { product: P }) {
               {p.tag && <div className="pdp-tags"><TagPill tag={p.tag} /></div>}
               <div className="pbig"><b className={p.mrp ? "now" : undefined}>{fmt(p.price)}</b>{p.mrp ? <><s>MRP {fmt(p.mrp)}</s><span className="save-badge">Save {fmt(p.mrp - p.price)}</span></> : null}</div>
               <p className="muted sm">Price includes GST{p.price >= FREE_SHIPPING_FROM ? '. This piece ships free.' : '.'}</p>
+              {/* Terms as written on the refund policy page (7 days of delivery; unused, unwashed, original tags). */}
+              <p className="pdp-return sm"><Icon n="refresh" s={14} /><span>Return or exchange within 7 days of delivery (unused, with original tags). <Go to="refund-policy" className="link">Return policy</Go></span></p>
               {p.inStock && p.price >= 1000 && <Affordability amount={p.price} />}
+            </div>
+            {/* Delivery check sits right under the price (Arun's list, 18 Dec 2026). */}
+            <div className="pdp-pin">
+              <div className="lbl">Check delivery to your pincode</div>
+              <form className="pin" onSubmit={check}><label htmlFor="pinIn" className="sr-only">Pincode</label>
+                <input id="pinIn" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} placeholder="6-digit pincode" /><button>Check</button></form>
+              {pinRes && <div className="pin-res" role="status">
+                {pinRes.s === 'loading' && <div className="muted">Checking {pinRes.v}…</div>}
+                {pinRes.s === 'invalid' && <div style={{ color: 'var(--err)' }}>Enter a valid 6-digit Indian pincode.</div>}
+                {pinRes.s === 'none' && <div style={{ color: 'var(--err)' }}>Sorry, we can’t deliver to {pinRes.v} yet. Message us on WhatsApp and we’ll see what we can do.</div>}
+                {(pinRes.s === 'ok' || pinRes.s === 'unknown') && <>
+                  {/* courier transit days + 1–2 days to pack and dispatch; if the courier can't be asked, our general promise */}
+                  <div className="ok-t"><Icon n="truck" s={16} /> Delivered in about {pinRes.s === 'ok' && pinRes.d?.days_min && pinRes.d.days_max ? `${pinRes.d.days_min + 1}–${pinRes.d.days_max + 2}` : '5–7'} working days to {pinRes.v}</div>
+                  {pinRes.s === 'ok' && pinRes.d && !pinRes.d.cod
+                    ? <div><Icon n="cash" s={16} /> Cash on delivery isn’t available here. Pay online with UPI, card or net banking.</div>
+                    : <div><Icon n="cash" s={16} /> Cash on delivery on orders up to ₹10,000 · {fmt(COD_FEE)} fee</div>}
+                  <div><Icon n="refresh" s={16} /> 7-day return or exchange</div>
+                </>}
+              </div>}
             </div>
             {p.shortDescription && <p className="info-lede">{p.shortDescription}</p>}
             {fit && <div className="fit">
@@ -244,24 +265,6 @@ export default function Product({ product: p }: { product: P }) {
                 ))}
               </div>
             </div>}
-            <div>
-              <div className="lbl">Check delivery to your pincode</div>
-              <form className="pin" onSubmit={check}><label htmlFor="pinIn" className="sr-only">Pincode</label>
-                <input id="pinIn" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} placeholder="6-digit pincode" /><button>Check</button></form>
-              {pinRes && <div className="pin-res" role="status">
-                {pinRes.s === 'loading' && <div className="muted">Checking {pinRes.v}…</div>}
-                {pinRes.s === 'invalid' && <div style={{ color: 'var(--err)' }}>Enter a valid 6-digit Indian pincode.</div>}
-                {pinRes.s === 'none' && <div style={{ color: 'var(--err)' }}>Sorry, we can’t deliver to {pinRes.v} yet. Message us on WhatsApp and we’ll see what we can do.</div>}
-                {(pinRes.s === 'ok' || pinRes.s === 'unknown') && <>
-                  {/* courier transit days + 1–2 days to pack and dispatch; if the courier can't be asked, our general promise */}
-                  <div className="ok-t"><Icon n="truck" s={16} /> Delivered in about {pinRes.s === 'ok' && pinRes.d?.days_min && pinRes.d.days_max ? `${pinRes.d.days_min + 1}–${pinRes.d.days_max + 2}` : '5–7'} working days to {pinRes.v}</div>
-                  {pinRes.s === 'ok' && pinRes.d && !pinRes.d.cod
-                    ? <div><Icon n="cash" s={16} /> Cash on delivery isn’t available here. Pay online with UPI, card or net banking.</div>
-                    : <div><Icon n="cash" s={16} /> Cash on delivery on orders up to ₹10,000 · {fmt(COD_FEE)} fee</div>}
-                  <div><Icon n="refresh" s={16} /> 7-day return or exchange</div>
-                </>}
-              </div>}
-            </div>
             <Accordion type="multiple" defaultValue={['details']} className="pdp-acc">
               <AccordionItem value="details"><AccordionTrigger>Product details</AccordionTrigger>
                 <AccordionContent><div className="rich" dangerouslySetInnerHTML={{ __html: p.description || '<p>Details coming soon.</p>' }} /></AccordionContent></AccordionItem>
